@@ -1,0 +1,46 @@
+app:
+  name: "Acme Project Hub"
+  slug: "acme-project-hub"
+  description: "Project management for teams"
+  domain: "app.acme.com"
+
+colors:
+  primary: "#7c3aed"
+  secondary: "#0ea5e9"
+  accent: "#f59e0b"
+
+fonts:
+  body: "Plus_Jakarta_Sans"
+  bodyVariable: "--font-jakarta"
+  serif: "Lora"
+  serifVariable: "--font-lora"
+
+login:
+  heading: "Welcome back"
+  subheading: "Sign in to your account"
+
+models:
+  - name: "Project"
+    fields:
+      - { name: "name", type: "String", required: true }
+      - { name: "description", type: "String", required: false }
+      - { name: "status", type: "String", default: "ACTIVE", enumValues: ["ACTIVE", "INACTIVE", "ARCHIVED"] }
+      - { name: "slug", type: "String", unique: true }
+    belongsTo:
+      - { model: "User", field: "creatorId", onDelete: "Cascade" }
+    navGroup: "Engage"
+    navIcon: "FolderKanban"
+    adminCrud: true
+
+  - name: "Task"
+    fields:
+      - { name: "title", type: "String", required: true }
+      - { name: "description", type: "String", required: false }
+      - { name: "status", type: "String", default: "TODO", enumValues: ["TODO", "IN_PROGRESS", "DONE"] }
+      - { name: "priority", type: "Int", default: 0 }
+    belongsTo:
+      - { model: "Project", field: "projectId", onDelete: "Cascade" }
+      - { model: "User", field: "assigneeId", onDelete: "SetNull" }
+    navGroup: "Engage"
+    navIcon: "CheckSquare"
+    adminCrud: true

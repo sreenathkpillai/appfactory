@@ -1,0 +1,23 @@
+{
+  "name": "appfactory",
+  "version": "1.0.0",
+  "description": "CLI tool that generates full Next.js CRUD apps from a YAML config",
+  "type": "module",
+  "bin": {
+    "appfactory": "./bin/appfactory.ts"
+  },
+  "scripts": {
+    "generate": "tsx bin/appfactory.ts generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
