@@ -1,0 +1,59 @@
+[
+  {
+    "id": "glassmorphism",
+    "file": "glassmorphism.tsx",
+    "description": "Frosted glass card centered on a vibrant gradient mesh background. Uses backdrop-blur and translucent surfaces for a modern, premium feel.",
+    "mood": "modern",
+    "style": "glassmorphism",
+    "bestFor": [
+      "SaaS products",
+      "creative tools",
+      "modern consumer apps",
+      "apps with strong brand colors"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-secondary-500",
+      "--color-accent-500"
+    ],
+    "compatibleWith": ["email-password-basic", "social-oauth", "hybrid"]
+  },
+  {
+    "id": "minimal-centered",
+    "file": "minimal-centered.tsx",
+    "description": "Clean, distraction-free layout with a simple centered card. No visual effects — relies on typography and spacing for elegance.",
+    "mood": "professional",
+    "style": "minimal",
+    "bestFor": [
+      "enterprise apps",
+      "admin panels",
+      "internal tools",
+      "apps prioritizing accessibility"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-surface"
+    ],
+    "compatibleWith": ["email-password-basic", "social-oauth", "hybrid"]
+  },
+  {
+    "id": "split-screen",
+    "file": "split-screen.tsx",
+    "description": "Two-column layout with branding panel on the left and login form on the right. The branding panel features the app name, tagline, and decorative gradient.",
+    "mood": "bold",
+    "style": "split-layout",
+    "bestFor": [
+      "marketing-focused apps",
+      "apps with strong brand identity",
+      "B2B SaaS",
+      "apps that want to showcase their value prop at login"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-primary-600",
+      "--color-secondary-500",
+      "--color-surface"
+    ],
+    "compatibleWith": ["email-password-basic", "social-oauth", "hybrid"]
+  }
+]

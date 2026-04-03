@@ -1,0 +1,49 @@
+[
+  {
+    "id": "email-password-basic",
+    "file": "email-password-basic.tsx",
+    "description": "Simple email and password login form with NextAuth credentials provider. Clean, focused interface with error handling and loading states.",
+    "whenToUse": "When only email/password authentication is needed. Best for internal tools, admin panels, or apps where social login adds unnecessary complexity.",
+    "capabilities": [
+      "email-password-signin",
+      "error-display",
+      "loading-state",
+      "form-validation"
+    ],
+    "complexity": "low",
+    "dependencies": ["next-auth", "bcryptjs"]
+  },
+  {
+    "id": "social-oauth",
+    "file": "social-oauth.tsx",
+    "description": "Social login buttons for Google and GitHub with an optional email fallback. One-click sign-in experience using OAuth providers.",
+    "whenToUse": "When frictionless sign-in is a priority. Best for consumer-facing apps, SaaS products, or when you want to minimize password management overhead.",
+    "capabilities": [
+      "google-oauth",
+      "github-oauth",
+      "email-fallback",
+      "provider-icons",
+      "loading-state"
+    ],
+    "complexity": "medium",
+    "dependencies": ["next-auth", "bcryptjs"]
+  },
+  {
+    "id": "hybrid",
+    "file": "hybrid.tsx",
+    "description": "Full authentication page with both email/password form and social OAuth buttons. Tabbed or combined interface giving users maximum flexibility.",
+    "whenToUse": "When you want to offer users every sign-in option. Best for apps serving diverse user bases where some prefer passwords and others prefer social login.",
+    "capabilities": [
+      "email-password-signin",
+      "google-oauth",
+      "github-oauth",
+      "error-display",
+      "loading-state",
+      "form-validation",
+      "provider-icons",
+      "divider-separator"
+    ],
+    "complexity": "high",
+    "dependencies": ["next-auth", "bcryptjs"]
+  }
+]

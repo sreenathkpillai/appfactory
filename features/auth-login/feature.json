@@ -1,0 +1,97 @@
+{
+  "id": "auth-login",
+  "name": "Login Authentication",
+  "version": "1.0.0",
+  "description": "Complete login experience with NextAuth v5, supporting email/password credentials, social OAuth providers, or hybrid authentication. Includes JWT sessions, bcrypt password hashing, role-based access control (ADMIN, MEMBER, VIEWER), and middleware protection. Ships with multiple visual treatments via skins.",
+  "useCases": [
+    "I need a login page for my app",
+    "I need user authentication with email and password",
+    "I want social login with Google and GitHub",
+    "I need both email/password and social login options",
+    "Users should be able to sign in and sign out",
+    "I need role-based access control",
+    "I want admin users and regular users",
+    "I need to protect pages so only logged-in users can access them"
+  ],
+  "keywords": ["auth", "login", "password", "credentials", "OAuth", "social", "Google", "GitHub", "JWT", "session", "RBAC", "roles", "NextAuth", "bcrypt"],
+  "category": "auth",
+  "requires": ["core-nextjs", "design-system"],
+  "enhances": [],
+  "conflicts": ["auth-credentials"],
+  "provides": {
+    "files": [
+      "src/lib/auth.ts",
+      "src/lib/auth.config.ts",
+      "src/lib/admin-auth.ts",
+      "src/app/api/auth/[...nextauth]/route.ts",
+      "src/types/next-auth.d.ts",
+      "middleware.ts",
+      "src/app/(public)/login/page.tsx",
+      "prisma/seed.ts"
+    ],
+    "npmDependencies": {
+      "next-auth": "^5.0.0",
+      "bcryptjs": "^2.4.3"
+    },
+    "npmDevDependencies": {
+      "@types/bcryptjs": "^2.4.0"
+    },
+    "prismaModels": ["User"],
+    "apiRoutes": ["/api/auth/[...nextauth]"],
+    "pages": ["/login"],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {
+    "appSlug": {
+      "type": "string",
+      "description": "Application slug for default admin email (admin@{slug}.com)",
+      "required": true
+    },
+    "appName": {
+      "type": "string",
+      "description": "Application display name shown on login page",
+      "required": false,
+      "default": "App"
+    },
+    "loginHeading": {
+      "type": "string",
+      "description": "Heading text on the login page",
+      "required": false,
+      "default": "Welcome back"
+    },
+    "loginSubheading": {
+      "type": "string",
+      "description": "Subheading text on the login page",
+      "required": false,
+      "default": "Sign in to your account"
+    },
+    "enableGoogle": {
+      "type": "boolean",
+      "description": "Enable Google OAuth provider (social-oauth and hybrid variants only)",
+      "required": false,
+      "default": true
+    },
+    "enableGitHub": {
+      "type": "boolean",
+      "description": "Enable GitHub OAuth provider (social-oauth and hybrid variants only)",
+      "required": false,
+      "default": true
+    }
+  },
+  "slots": {
+    "prismaModels": "server/user.prisma",
+    "middleware": "server/middleware.fragment.ts",
+    "envVars": {
+      "NEXTAUTH_SECRET": "Random secret for JWT signing",
+      "NEXTAUTH_URL": "Application URL",
+      "GOOGLE_CLIENT_ID": "Google OAuth client ID (if social/hybrid variant)",
+      "GOOGLE_CLIENT_SECRET": "Google OAuth client secret (if social/hybrid variant)",
+      "GITHUB_CLIENT_ID": "GitHub OAuth client ID (if social/hybrid variant)",
+      "GITHUB_CLIENT_SECRET": "GitHub OAuth client secret (if social/hybrid variant)"
+    }
+  },
+  "hasVariants": true,
+  "hasSkins": true,
+  "serverDir": "server"
+}
