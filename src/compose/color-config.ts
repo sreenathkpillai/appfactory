@@ -93,6 +93,11 @@ ${cssScaleVars("neutral", palettes.neutral)}
   --border-strong: ${palettes.neutral["300"]};
   --ring:          ${palettes.primary["500"]};
 
+  /* Surface variants */
+  --surface-hover: ${palettes.neutral["100"]};
+  --surface-alt:   ${palettes.neutral["50"]};
+  --text-muted:    var(--text-tertiary);
+
   /* Sidebar */
   --sidebar-bg:     ${palettes.neutral["950"]};
   --sidebar-text:   ${palettes.neutral["100"]};
@@ -130,6 +135,11 @@ ${darkInvertedScale("neutral", palettes.neutral)}
   --text-tertiary:  ${palettes.neutral["500"]};
   --text-inverse:   ${palettes.neutral["950"]};
 
+  /* Surface variants */
+  --surface-hover: ${palettes.neutral["800"]};
+  --surface-alt:   ${palettes.neutral["900"]};
+  --text-muted:    var(--text-tertiary);
+
   /* Borders */
   --border:        ${palettes.neutral["800"]};
   --border-strong: ${palettes.neutral["700"]};
@@ -144,6 +154,9 @@ ${darkInvertedScale("neutral", palettes.neutral)}
   --color-surface-elevated: var(--surface-elevated);
   --color-surface-glass: var(--surface-glass);
   --color-surface-overlay: var(--surface-overlay);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-alt: var(--surface-alt);
+  --color-text-muted: var(--text-muted);
 
 ${themeColorVars("primary", palettes.primary)}
 
