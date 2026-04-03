@@ -25,6 +25,9 @@ export const variantEntrySchema = z.object({
 
   /** npm packages or feature IDs this variant requires */
   dependencies: z.array(z.string()).default([]),
+
+  /** data-testid values that must appear in the variant's TSX implementation */
+  testIds: z.array(z.string()).min(1, "Variants must declare at least one data-testid"),
 });
 
 // --- variant.json: array of variant entries (one file per feature) ---

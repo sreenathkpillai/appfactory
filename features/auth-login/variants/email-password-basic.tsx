@@ -47,7 +47,7 @@ export default function EmailPasswordLogin() {
   }
 
   return (
-    <div className="w-full max-w-sm mx-auto">
+    <div className="w-full max-w-sm mx-auto" data-testid="auth-login-container">
       <div className="text-center mb-8">
         <h1 className="text-2xl font-bold text-text-primary">Welcome back</h1>
         <p className="mt-2 text-sm text-text-secondary">
@@ -55,9 +55,9 @@ export default function EmailPasswordLogin() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4" data-testid="auth-login-form">
         {error && (
-          <div className="rounded-lg bg-error/10 border border-error/20 px-4 py-3 text-sm text-error">
+          <div data-testid="auth-login-error" className="rounded-lg bg-error/10 border border-error/20 px-4 py-3 text-sm text-error">
             {error}
           </div>
         )}
@@ -76,7 +76,8 @@ export default function EmailPasswordLogin() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
             required
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
+            data-testid="auth-login-email-input"
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
           />
         </div>
 
@@ -94,13 +95,15 @@ export default function EmailPasswordLogin() {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
             required
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
+            data-testid="auth-login-password-input"
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
+          data-testid="auth-login-submit"
           className="w-full rounded-lg bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {loading ? (

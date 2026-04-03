@@ -11,7 +11,8 @@
       "form-validation"
     ],
     "complexity": "low",
-    "dependencies": ["next-auth", "bcryptjs"]
+    "dependencies": ["next-auth", "bcryptjs"],
+    "testIds": ["auth-login-container", "auth-login-form", "auth-login-email-input", "auth-login-password-input", "auth-login-submit", "auth-login-error"]
   },
   {
     "id": "social-oauth",
@@ -26,7 +27,8 @@
       "loading-state"
     ],
     "complexity": "medium",
-    "dependencies": ["next-auth", "bcryptjs"]
+    "dependencies": ["next-auth", "bcryptjs"],
+    "testIds": ["auth-login-container", "auth-login-google-btn", "auth-login-github-btn", "auth-login-email-input", "auth-login-submit", "auth-login-error"]
   },
   {
     "id": "hybrid",
@@ -44,6 +46,7 @@
       "divider-separator"
     ],
     "complexity": "high",
-    "dependencies": ["next-auth", "bcryptjs"]
+    "dependencies": ["next-auth", "bcryptjs"],
+    "testIds": ["auth-login-container", "auth-login-form", "auth-login-email-input", "auth-login-password-input", "auth-login-submit", "auth-login-google-btn", "auth-login-github-btn", "auth-login-error"]
   }
 ]

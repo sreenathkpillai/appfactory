@@ -94,7 +94,7 @@ export default function HybridLogin() {
   const isLoading = loading !== null;
 
   return (
-    <div className="w-full max-w-sm mx-auto">
+    <div className="w-full max-w-sm mx-auto" data-testid="auth-login-container">
       <div className="text-center mb-8">
         <h1 className="text-2xl font-bold text-text-primary">Welcome back</h1>
         <p className="mt-2 text-sm text-text-secondary">
@@ -104,7 +104,7 @@ export default function HybridLogin() {
 
       <div className="space-y-3">
         {error && (
-          <div className="rounded-lg bg-error/10 border border-error/20 px-4 py-3 text-sm text-error">
+          <div data-testid="auth-login-error" className="rounded-lg bg-error/10 border border-error/20 px-4 py-3 text-sm text-error">
             {error}
           </div>
         )}
@@ -113,7 +113,8 @@ export default function HybridLogin() {
         <button
           onClick={() => handleSocialSignIn("google")}
           disabled={isLoading}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          data-testid="auth-login-google-btn"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <GoogleIcon />
           {loading === "google" ? "Connecting..." : "Continue with Google"}
@@ -122,7 +123,8 @@ export default function HybridLogin() {
         <button
           onClick={() => handleSocialSignIn("github")}
           disabled={isLoading}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          data-testid="auth-login-github-btn"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <GitHubIcon />
           {loading === "github" ? "Connecting..." : "Continue with GitHub"}
@@ -134,14 +136,14 @@ export default function HybridLogin() {
             <div className="w-full border-t border-border" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-surface px-2 text-text-muted">
+            <span className="bg-surface px-2 text-text-tertiary">
               or sign in with email
             </span>
           </div>
         </div>
 
         {/* Credentials form */}
-        <form onSubmit={handleCredentialSignIn} className="space-y-4">
+        <form onSubmit={handleCredentialSignIn} className="space-y-4" data-testid="auth-login-form">
           <div className="space-y-1.5">
             <label
               htmlFor="email"
@@ -156,7 +158,8 @@ export default function HybridLogin() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               required
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
+              data-testid="auth-login-email-input"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
             />
           </div>
 
@@ -174,13 +177,15 @@ export default function HybridLogin() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
+              data-testid="auth-login-password-input"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-colors"
             />
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
+            data-testid="auth-login-submit"
             className="w-full rounded-lg bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {loading === "credentials" ? (
