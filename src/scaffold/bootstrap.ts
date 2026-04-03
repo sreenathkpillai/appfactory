@@ -1,70 +1,33 @@
 import { exec } from "../utils/exec.js";
 import * as log from "../utils/logger.js";
-import { existsSync, mkdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, cpSync } from "node:fs";
+import { join, dirname } from "node:path";
 import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-/** Run create-next-app to scaffold the base project */
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const TEMPLATE_DIR = join(__dirname, "../../template");
+
+/** Copy the bundled Next.js template to create the project scaffold */
 export async function scaffoldProject(outputDir: string, appSlug: string): Promise<string> {
-  // Ensure the output directory exists
   mkdirSync(outputDir, { recursive: true });
-
-  // Resolve symlinks (macOS /tmp → /private/tmp)
   const realOutputDir = realpathSync(outputDir);
   const projectDir = join(realOutputDir, appSlug);
 
-  // Check if project directory already exists
   if (existsSync(projectDir)) {
-    log.warn(`Directory ${projectDir} already exists, skipping create-next-app`);
+    log.warn(`Directory ${projectDir} already exists, skipping scaffold`);
     return projectDir;
   }
 
-  await exec(
-    `npx create-next-app@latest ${appSlug} ` +
-      `--typescript --tailwind --eslint --app --src-dir ` +
-      `--import-alias "@/*" --no-turbopack --yes`,
-    { cwd: realOutputDir }
-  );
+  cpSync(TEMPLATE_DIR, projectDir, { recursive: true });
 
   return projectDir;
 }
 
-/** Install all runtime + dev dependencies */
+/** Install all runtime + dev dependencies in the generated project */
 export async function installDependencies(projectDir: string): Promise<void> {
-  const runtimeDeps = [
-    "@neondatabase/serverless",
-    "@prisma/adapter-neon",
-    "@prisma/client",
-    "bcryptjs",
-    "class-variance-authority",
-    "clsx",
-    "dotenv",
-    "framer-motion",
-    "lucide-react",
-    "next-auth@beta",
-    "next-themes",
-    "react-hook-form",
-    "tailwind-merge",
-    "ws",
-    "zod",
-    "@hookform/resolvers",
-  ];
-
-  const devDeps = [
-    "@tailwindcss/postcss",
-    "@types/bcryptjs",
-    "@types/node",
-    "@types/react",
-    "@types/react-dom",
-    "@types/ws",
-    "eslint",
-    "eslint-config-next",
-    "prisma",
-    "tailwindcss",
-    "tsx",
-    "typescript",
-  ];
-
-  await exec(`npm install ${runtimeDeps.join(" ")}`, { cwd: projectDir });
-  await exec(`npm install -D ${devDeps.join(" ")}`, { cwd: projectDir });
+  // The template's package.json already has all standard deps declared.
+  // Features may have added additional deps via the assembler.
+  // Just run pnpm install to resolve everything.
+  await exec("pnpm install", { cwd: projectDir });
 }

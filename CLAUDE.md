@@ -2,6 +2,54 @@
 
 This is the **App Factory** — a CLI tool that generates complete Next.js CRUD applications from YAML config files. You may be working on the factory itself OR inside a project it generated.
 
+## Git Rules
+
+- Never mention or attribute Claude, AI, or any AI assistant in commit messages, PR descriptions, branch names, or any git-related content
+- No `Co-Authored-By` lines referencing Claude or AI
+- Commit messages should read as if a human developer wrote them
+- Use conventional commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`
+
+---
+
+## Phase Execution Protocol
+
+When executing the implementation plan (`.context/build/component-factory-implementation.md`), every phase requires three mandatory checkpoints:
+
+### 1. Pre-Phase Audit (Devil's Advocate)
+Before starting any phase:
+- Launch a subagent with adversarial instructions and **ultrathink depth**
+- Challenge all assumptions in the upcoming phase's tasks
+- Save findings to `.context/build/handoffs/<phase#>-pre-audit.md`
+- Incorporate findings before starting implementation
+
+### 2. Post-Phase Audit (Devil's Advocate)
+After completing a phase:
+- Launch a subagent with adversarial instructions and **ultrathink depth**
+- Read every file created/modified, verify correctness, check for regressions
+- Save findings to `.context/build/handoffs/<phase#>-post-audit.md`
+- **MANDATORY: Fix ALL critical and high findings before writing the handoff**
+- Medium findings: fix if under 30 min, else document as tech debt
+
+### 3. Phase Handoff
+After the post-audit (and after fixing findings):
+- Write `.context/build/handoffs/<phase#>-handoff.md` containing:
+  - What was built (files created/modified with paths)
+  - Key decisions made during implementation
+  - Deviations from the plan and why
+  - Audit findings summary (pre and post) and what was addressed
+  - Unresolved items (deferred tech debt with rationale)
+  - Codebase state (what works, what doesn't yet)
+  - Prerequisites for the next phase
+
+### Starting a New Phase
+Before beginning any phase:
+1. Read previous handoff: `.context/build/handoffs/<previous-phase#>-handoff.md`
+2. Check unresolved items — fix any deferred findings that affect this phase
+3. Read this phase's pre-audit: `.context/build/handoffs/<phase#>-pre-audit.md`
+4. Only then begin task implementation
+
+**Never skip audits or handoffs. Never proceed with unfixed critical/high findings.**
+
 ---
 
 ## If You're Running the Factory

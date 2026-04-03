@@ -39,7 +39,7 @@ export async function generate(opts: GenerateOptions): Promise<void> {
   const palettes = generatePalettes(config.colors);
   log.success(`Palettes generated for primary (${config.colors.primary}), secondary, accent`);
 
-  // Step 3: Scaffold with create-next-app
+  // Step 3: Copy bundled template
   log.step("Scaffolding Next.js project...");
   const projectDir = await scaffoldProject(outputDir, config.app.slug);
   log.success(`Project scaffolded at ${projectDir}`);
@@ -68,8 +68,8 @@ export async function generate(opts: GenerateOptions): Promise<void> {
 
   // Step 6: Write files to disk
   log.step("Writing files to disk...");
-  // Remove create-next-app's default page.tsx (we have our own in (public))
-  const defaultPage = join(projectDir, "src/app/page.tsx");
+  // Remove the template's placeholder layout (generators provide the real one)
+  const defaultPage = join(projectDir, "src/app/layout.tsx");
   try { await rm(defaultPage); } catch { /* doesn't exist */ }
   for (const file of allFiles) {
     const fullPath = join(projectDir, file.path);
@@ -102,7 +102,7 @@ export async function generate(opts: GenerateOptions): Promise<void> {
         "utf-8"
       );
     }
-    await exec("npx prisma generate", { cwd: projectDir });
+    await exec("pnpm exec prisma generate", { cwd: projectDir });
     log.success("Prisma client generated");
   } catch {
     log.warn("Prisma generate failed — run manually after setting DATABASE_URL");
