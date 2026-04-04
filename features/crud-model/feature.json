@@ -61,7 +61,10 @@
     }
   },
   "slots": {
-    "prismaModels": "prisma/model.prisma",
-    "middleware": "middleware.fragment.ts"
-  }
+    "prismaModels": "server/model.prisma",
+    "middleware": "server/middleware.fragment.ts"
+  },
+  "hasVariants": true,
+  "hasSkins": true,
+  "serverDir": "server"
 }

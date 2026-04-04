@@ -1,0 +1,80 @@
+[
+  {
+    "id": "table-view",
+    "file": "table-view.tsx",
+    "description": "Traditional data table with sortable columns, row actions, pagination, and a modal form for creating and editing records. Responsive with horizontal scroll on mobile.",
+    "whenToUse": "When users need to scan and compare many records at once. Best for admin panels, back-office tools, and data-heavy apps where density matters.",
+    "capabilities": [
+      "list-view",
+      "create-form",
+      "edit-form",
+      "delete-confirm",
+      "sort-controls",
+      "pagination",
+      "loading-state",
+      "error-display"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "crud-container",
+      "crud-table",
+      "crud-row",
+      "crud-add-btn",
+      "crud-form",
+      "crud-submit",
+      "crud-delete-btn"
+    ]
+  },
+  {
+    "id": "card-grid",
+    "file": "card-grid.tsx",
+    "description": "Card-based layout showing items in a responsive grid. Each card displays a summary with click-to-edit via modal form. Visual, scannable layout for browsing records.",
+    "whenToUse": "When records have a visual identity or when a less dense, more browseable layout is preferred. Best for content management, portfolios, and consumer-facing admin views.",
+    "capabilities": [
+      "list-view",
+      "create-form",
+      "edit-form",
+      "delete-confirm",
+      "loading-state",
+      "error-display"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "crud-container",
+      "crud-grid",
+      "crud-card",
+      "crud-add-btn",
+      "crud-form",
+      "crud-submit",
+      "crud-delete-btn"
+    ]
+  },
+  {
+    "id": "split-panel",
+    "file": "split-panel.tsx",
+    "description": "Master-detail layout with a scrollable item list on the left and a detail/edit panel on the right. Select an item to view and edit in-place without leaving the page.",
+    "whenToUse": "When users frequently switch between records and need to see details without navigation. Best for email-style interfaces, CRMs, and desktop-focused workflows.",
+    "capabilities": [
+      "list-view",
+      "detail-view",
+      "create-form",
+      "edit-form",
+      "delete-confirm",
+      "loading-state",
+      "error-display"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "crud-container",
+      "crud-list",
+      "crud-list-item",
+      "crud-detail-panel",
+      "crud-form",
+      "crud-submit",
+      "crud-add-btn"
+    ]
+  }
+]
