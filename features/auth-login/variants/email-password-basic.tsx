@@ -47,7 +47,8 @@ export default function EmailPasswordLogin() {
   }
 
   return (
-    <div className="w-full max-w-sm mx-auto" data-testid="auth-login-container">
+    <div className="flex min-h-screen items-center justify-center px-4" data-testid="auth-login-container">
+    <div className="w-full max-w-sm">
       <div className="text-center mb-8">
         <h1 className="text-2xl font-bold text-text-primary">Welcome back</h1>
         <p className="mt-2 text-sm text-text-secondary">
@@ -134,6 +135,7 @@ export default function EmailPasswordLogin() {
           )}
         </button>
       </form>
+    </div>
     </div>
   );
 }

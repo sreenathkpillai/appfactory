@@ -98,8 +98,8 @@ function HeroCenteredLanding({
   return (
     <div className="relative overflow-hidden" data-testid="landing-hero">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center">
-        <div className="relative z-10 max-w-4xl mx-auto px-6 py-24 text-center">
+      <section className="relative flex items-center justify-center pt-24 pb-16">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <h1
             data-testid="landing-heading"
             className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-text-primary"
