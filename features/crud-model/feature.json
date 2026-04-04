@@ -1,0 +1,67 @@
+{
+  "id": "crud-model",
+  "name": "CRUD Model",
+  "version": "1.0.0",
+  "description": "Complete CRUD implementation for a data model: Prisma schema fragment, RESTful API routes (GET list, POST create, GET detail, PUT update, DELETE) with Zod validation, server/client page split with list view and create/edit forms, and sidebar navigation entry.",
+  "useCases": [
+    "I need to manage a list of entities",
+    "I need create, read, update, delete functionality",
+    "I need a data model with an admin page",
+    "I need an API for a resource",
+    "I need a table/list view with forms",
+    "I need to track projects, tasks, items, or any entity"
+  ],
+  "keywords": ["CRUD", "model", "entity", "API", "routes", "forms", "list", "table", "Prisma", "Zod"],
+  "category": "data",
+  "requires": ["core-nextjs", "auth-credentials", "design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "multi": true,
+  "provides": {
+    "files": [],
+    "npmDependencies": {
+      "react-hook-form": "^7.50.0",
+      "@hookform/resolvers": "^3.9.0"
+    },
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": [],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {
+    "modelName": {
+      "type": "string",
+      "description": "PascalCase model name (e.g., 'Project', 'Task', 'Shelter')",
+      "required": true
+    },
+    "fields": {
+      "type": "string",
+      "description": "JSON array of field definitions: [{name, type, required?, unique?, default?, enumValues?}]",
+      "required": true
+    },
+    "belongsTo": {
+      "type": "string",
+      "description": "JSON array of relations: [{model, field, onDelete?}]",
+      "required": false,
+      "default": "[]"
+    },
+    "navGroup": {
+      "type": "string",
+      "description": "Sidebar navigation group heading",
+      "required": false,
+      "default": "Main"
+    },
+    "navIcon": {
+      "type": "string",
+      "description": "Lucide React icon name (PascalCase)",
+      "required": false,
+      "default": "FileText"
+    }
+  },
+  "slots": {
+    "prismaModels": "prisma/model.prisma",
+    "middleware": "middleware.fragment.ts"
+  }
+}

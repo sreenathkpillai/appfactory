@@ -1,0 +1,5 @@
+// Prisma Model Fragment — Dashboard
+//
+// The dashboard feature reads from existing models (User, etc.)
+// and does not require additional models of its own.
+// This file exists as a placeholder for the generation engine.

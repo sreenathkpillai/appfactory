@@ -1,0 +1,62 @@
+[
+  {
+    "id": "stats-grid",
+    "file": "stats-grid.tsx",
+    "description": "Grid of stat cards with animated counters showing total counts for each model. Clean, responsive layout with trend indicators.",
+    "whenToUse": "When you need a simple metrics overview without charts or activity feeds. Best for apps with a small number of key metrics to surface at a glance.",
+    "capabilities": [
+      "animated-counters",
+      "stat-cards",
+      "trend-indicators",
+      "responsive-grid"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "dashboard-container",
+      "dashboard-stats",
+      "dashboard-stat-card"
+    ]
+  },
+  {
+    "id": "stats-with-chart",
+    "file": "stats-with-chart.tsx",
+    "description": "Stats grid with an inline SVG line chart and activity feed sidebar. Combines metrics overview with trend visualization for richer data presentation.",
+    "whenToUse": "When you need both high-level metrics and trend visualization. Best for data-heavy apps, analytics dashboards, or apps where understanding trends matters.",
+    "capabilities": [
+      "animated-counters",
+      "stat-cards",
+      "trend-indicators",
+      "svg-line-chart",
+      "activity-sidebar",
+      "responsive-grid"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "dashboard-container",
+      "dashboard-stats",
+      "dashboard-chart-area"
+    ]
+  },
+  {
+    "id": "activity-feed",
+    "file": "activity-feed.tsx",
+    "description": "Activity-focused dashboard with a timeline layout showing recent actions, user avatars, action type badges, and relative timestamps.",
+    "whenToUse": "When the primary dashboard value is understanding what happened recently. Best for collaborative apps, CRMs, project management tools, or audit-focused systems.",
+    "capabilities": [
+      "activity-timeline",
+      "action-badges",
+      "user-avatars",
+      "relative-timestamps",
+      "model-tags"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "dashboard-container",
+      "dashboard-feed",
+      "dashboard-feed-item"
+    ]
+  }
+]

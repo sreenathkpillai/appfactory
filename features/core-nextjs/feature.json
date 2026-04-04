@@ -1,0 +1,93 @@
+{
+  "id": "core-nextjs",
+  "name": "Next.js Core",
+  "version": "1.0.0",
+  "description": "Base Next.js 15 project setup with App Router, TypeScript, Tailwind CSS 4, Prisma client singleton, utility functions, and Framer Motion presets.",
+  "useCases": [
+    "I need a web application",
+    "I need a Next.js project",
+    "I need a React application with server-side rendering",
+    "I need a TypeScript web app",
+    "Set up the base project infrastructure"
+  ],
+  "keywords": ["nextjs", "react", "typescript", "tailwind", "prisma", "base", "foundation"],
+  "category": "core",
+  "requires": [],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "next.config.ts",
+      "tsconfig.json",
+      "postcss.config.mjs",
+      "eslint.config.mjs",
+      "prisma.config.ts",
+      ".gitignore",
+      ".env.example",
+      "src/lib/prisma.ts",
+      "src/lib/utils.ts",
+      "src/lib/motion.ts",
+      "src/app/api/health/route.ts"
+    ],
+    "npmDependencies": {
+      "@neondatabase/serverless": "^1.0.0",
+      "@prisma/adapter-neon": "^6.0.0",
+      "@prisma/client": "^6.0.0",
+      "clsx": "^2.0.0",
+      "dotenv": "^16.0.0",
+      "framer-motion": "^11.0.0",
+      "tailwind-merge": "^3.0.0",
+      "ws": "^8.0.0",
+      "zod": "^3.24.0"
+    },
+    "npmDevDependencies": {
+      "@tailwindcss/postcss": "^4.0.0",
+      "@types/node": "^22.0.0",
+      "@types/react": "^19.0.0",
+      "@types/react-dom": "^19.0.0",
+      "@types/ws": "^8.0.0",
+      "eslint": "^9.0.0",
+      "eslint-config-next": "^15.0.0",
+      "prisma": "^6.0.0",
+      "tailwindcss": "^4.0.0",
+      "tsx": "^4.0.0",
+      "typescript": "^5.7.0"
+    },
+    "prismaModels": [],
+    "apiRoutes": ["/api/health"],
+    "pages": [],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {
+    "appName": {
+      "type": "string",
+      "description": "Human-readable application name",
+      "required": true
+    },
+    "appSlug": {
+      "type": "string",
+      "description": "URL-safe application slug (kebab-case)",
+      "required": true
+    },
+    "appDescription": {
+      "type": "string",
+      "description": "One-line app description for metadata",
+      "required": false,
+      "default": ""
+    },
+    "domain": {
+      "type": "string",
+      "description": "Production domain (no protocol)",
+      "required": false,
+      "default": "localhost"
+    }
+  },
+  "slots": {
+    "envVars": {
+      "DATABASE_URL": "PostgreSQL connection string (Neon recommended)",
+      "NEXTAUTH_SECRET": "Random secret for JWT signing (generate with: openssl rand -base64 32)",
+      "NEXTAUTH_URL": "Application URL (e.g., http://localhost:3000)"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "glassmorphism",
+    "file": "glassmorphism.tsx",
+    "description": "Glass cards on a gradient mesh background with frosted blur effects and decorative orbs. Uses backdrop-blur and translucent surfaces for a modern, premium feel.",
+    "mood": "modern",
+    "style": "glassmorphism",
+    "bestFor": [
+      "SaaS products",
+      "creative tools",
+      "modern consumer apps",
+      "apps with strong brand colors"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-secondary-500",
+      "--color-accent-500"
+    ],
+    "compatibleWith": ["stats-grid", "stats-with-chart", "activity-feed"]
+  },
+  {
+    "id": "minimal-clean",
+    "file": "minimal-clean.tsx",
+    "description": "White/dark surface cards with no visual effects, clean borders, and generous spacing. Relies on typography and layout for elegance.",
+    "mood": "professional",
+    "style": "minimal",
+    "bestFor": [
+      "enterprise apps",
+      "admin panels",
+      "internal tools",
+      "apps prioritizing accessibility"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-surface"
+    ],
+    "compatibleWith": ["stats-grid", "stats-with-chart", "activity-feed"]
+  },
+  {
+    "id": "gradient-accent",
+    "file": "gradient-accent.tsx",
+    "description": "Gradient header bar flowing from primary to secondary color with a content card that overlaps it. Bold visual identity with strong brand presence.",
+    "mood": "bold",
+    "style": "card",
+    "bestFor": [
+      "marketing-focused apps",
+      "apps with strong brand identity",
+      "B2B SaaS",
+      "apps that want a polished first impression"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-primary-600",
+      "--color-secondary-500",
+      "--color-surface"
+    ],
+    "compatibleWith": ["stats-grid", "stats-with-chart", "activity-feed"]
+  }
+]
