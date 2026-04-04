@@ -104,6 +104,15 @@ export async function assemble(options: AssembleOptions): Promise<AssembleResult
   mergePackageJson(projectDir, plan, appName, appSlug, appDescription);
   filesWritten++;
 
+  // Step 8b: Write .env with placeholders (enables next build without real DB)
+  const envContent = [
+    `DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/${appSlug}"`,
+    `NEXTAUTH_SECRET="placeholder-secret-replace-before-production"`,
+    `NEXTAUTH_URL="http://localhost:3000"`,
+  ].join("\n") + "\n";
+  writeFileSafe(join(projectDir, ".env"), envContent);
+  filesWritten++;
+
   // Step 9: Write generation manifest
   const manifest = buildGenerationManifest(plan);
   writeFileSafe(

@@ -13,5 +13,10 @@ features:
     variant: email-password-basic
     skin: glassmorphism
   - feature: dashboard
+    variant: stats-grid
+    skin: glassmorphism
   - feature: sidebar-nav
+    variant: sidebar-collapsible
   - feature: landing-page
+    variant: hero-centered
+    skin: glassmorphism

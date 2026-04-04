@@ -110,10 +110,7 @@ export function copyVariantFiles(
     if (!feature.manifest.hasVariants || !feature.variants) continue;
 
     const variantId = selection.variantId;
-    if (!variantId) {
-      // No variant selected — all components need AI generation
-      continue;
-    }
+    if (!variantId) continue;
 
     const variant = feature.variants.find((v) => v.id === variantId);
     if (!variant) continue;
@@ -121,30 +118,24 @@ export function copyVariantFiles(
     const variantSource = join(feature.dir, "variants", variant.file);
     if (!existsSync(variantSource)) continue;
 
-    // Map variant to target path(s) from provides.files
-    const targetFiles = feature.manifest.provides.files.filter(
-      (f) => f.endsWith(".tsx") && !f.includes("/api/"),
+    // Find the primary page/component target from provides.files
+    // Use the first .tsx file that matches a page or component pattern
+    const pageTarget = feature.manifest.provides.files.find(
+      (f) => f.endsWith("page.tsx"),
     );
-    const targetPages = feature.manifest.provides.pages;
+    const componentTarget = feature.manifest.provides.files.find(
+      (f) => f.endsWith(".tsx") && !f.includes("/api/") && !f.endsWith("page.tsx"),
+    );
 
-    // For page-level features (auth-login, dashboard), copy to the first page path
-    if (targetPages.length > 0) {
-      const pagePath = targetPages[0].startsWith("/")
-        ? `src/app/(public)${targetPages[0]}/page.tsx`
-        : `src/app/(portal)/${targetPages[0]}/page.tsx`;
-      const dest = join(projectDir, pagePath);
-      mkdirSync(dirname(dest), { recursive: true });
-      cpSync(variantSource, dest);
-      copied++;
-    } else if (targetFiles.length === 1) {
-      // Single file mapping (e.g., sidebar component)
-      const dest = join(projectDir, targetFiles[0]);
+    const target = pageTarget ?? componentTarget;
+    if (target) {
+      const dest = join(projectDir, target);
       mkdirSync(dirname(dest), { recursive: true });
       cpSync(variantSource, dest);
       copied++;
     }
     // For design-system with multiple components, we can't map a single variant
-    // to multiple files — these still need the generation manifest
+    // to multiple files — the template provides defaults instead
   }
 
   return { copied, remaining };

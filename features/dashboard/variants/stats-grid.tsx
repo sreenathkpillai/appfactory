@@ -128,7 +128,7 @@ function StatIcon({ type }: { type: string }) {
   }
 }
 
-export default function StatsGridDashboard({ stats = defaultStats, greeting = "Welcome back" }: StatsGridProps) {
+export function StatsGridDashboard({ stats = defaultStats, greeting = "Welcome back" }: StatsGridProps) {
   return (
     <div className="w-full space-y-6" data-testid="dashboard-container">
       <div>
@@ -167,4 +167,9 @@ export default function StatsGridDashboard({ stats = defaultStats, greeting = "W
       </div>
     </div>
   );
+}
+
+/** Page-compatible default export (no custom props) */
+export default function DashboardPage() {
+  return <StatsGridDashboard />;
 }

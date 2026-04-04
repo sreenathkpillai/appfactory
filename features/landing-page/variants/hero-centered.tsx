@@ -68,7 +68,7 @@ function AnimatedCounter({
   );
 }
 
-export default function HeroCenteredLanding({
+export function HeroCenteredLanding({
   appName = "App Factory",
   appDescription = "A modern platform built with the latest web technologies.",
   loginHref = "/login",
@@ -182,4 +182,9 @@ export default function HeroCenteredLanding({
       </section>
     </div>
   );
+}
+
+/** Page-compatible default export (no custom props) */
+export default function LandingPage() {
+  return <HeroCenteredLanding />;
 }
