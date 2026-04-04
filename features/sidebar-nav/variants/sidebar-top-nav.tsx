@@ -112,7 +112,7 @@ export default function SidebarTopNav({ user, role, navGroups }: SidebarProps) {
               href="/dashboard"
               className="text-sm font-bold tracking-tight whitespace-nowrap"
             >
-              {"{{appName}}"}
+              {"App"}
             </Link>
 
             {/* Desktop nav items */}
@@ -290,7 +290,7 @@ export default function SidebarTopNav({ user, role, navGroups }: SidebarProps) {
             >
               <div className="flex items-center justify-between p-4 border-b border-white/10">
                 <span className="text-sm font-bold tracking-tight">
-                  {"{{appName}}"}
+                  {"App"}
                 </span>
                 <button
                   onClick={closeMobile}

@@ -83,7 +83,7 @@ export default function SidebarCollapsible({ user, role, navGroups }: SidebarPro
       <div className="flex items-center justify-between p-4 border-b border-white/10">
         {!collapsed && (
           <span className="text-sm font-bold tracking-tight truncate">
-            {{appName}}
+            App
           </span>
         )}
         <button
