@@ -79,6 +79,14 @@ export async function resolve(
     const feature = catalog.byId.get(currentId)!;
 
     for (const depId of feature.manifest.requires) {
+      // Self-reference guard: skip if a feature requires itself
+      if (depId === currentId) {
+        warnings.push(
+          `Feature "${currentId}" lists itself in "requires" — skipping self-reference.`,
+        );
+        continue;
+      }
+
       if (selectedMap.has(depId)) continue;
 
       // Check if the dep conflicts with something already selected.
@@ -197,11 +205,18 @@ function findConflictingSelected(
     const depConflictsWithSelected =
       dep.manifest.conflicts.includes(selectedId);
 
-    if (
-      (selectedConflictsWithDep || depConflictsWithSelected) &&
-      selected.manifest.category === dep.manifest.category
-    ) {
-      return selectedId;
+    if (selectedConflictsWithDep || depConflictsWithSelected) {
+      // Same category: treat the selected feature as a substitute
+      if (selected.manifest.category === dep.manifest.category) {
+        return selectedId;
+      }
+
+      // Different categories: can't substitute, throw a clear error
+      throw new ResolverError(
+        `"${depId}" is required as a dependency, but conflicts with "${selectedId}" (already selected). ` +
+          `Cannot substitute because they are in different categories ` +
+          `(${dep.manifest.category} vs ${selected.manifest.category}).`,
+      );
     }
   }
   return null;
