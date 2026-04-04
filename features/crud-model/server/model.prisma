@@ -1,0 +1,12 @@
+// Prisma Model Fragment — {{MODEL_NAME}}
+//
+// This fragment is merged into the project's prisma/schema.prisma
+// by the generation engine. Replace {{MODEL_NAME}} during assembly.
+
+model {{MODEL_NAME}} {
+  id        String   @id @default(cuid())
+  creatorId String
+  creator   User     @relation(fields: [creatorId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
