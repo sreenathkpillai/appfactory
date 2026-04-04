@@ -11,10 +11,14 @@ export default defineConfig({
       "@features/": resolve(__dirname, "../features") + "/",
       // Redirect feature imports to harness node_modules
       "class-variance-authority": resolve(__dirname, "node_modules/class-variance-authority"),
-      "clsx": resolve(__dirname, "node_modules/clsx"),
+      clsx: resolve(__dirname, "node_modules/clsx"),
       "tailwind-merge": resolve(__dirname, "node_modules/tailwind-merge"),
       "lucide-react": resolve(__dirname, "node_modules/lucide-react"),
       "framer-motion": resolve(__dirname, "node_modules/framer-motion"),
+      // Mock Next.js modules for Vite harness
+      "next-auth/react": resolve(__dirname, "src/mocks/next-auth.ts"),
+      "next/navigation": resolve(__dirname, "src/mocks/next-navigation.ts"),
+      "next/link": resolve(__dirname, "src/mocks/next-link.tsx"),
     },
   },
   server: {
