@@ -68,7 +68,7 @@ function AnimatedCounter({
   );
 }
 
-export function HeroCenteredLanding({
+function HeroCenteredLanding({
   appName = "App Factory",
   appDescription = "A modern platform built with the latest web technologies.",
   loginHref = "/login",
