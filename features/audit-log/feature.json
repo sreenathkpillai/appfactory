@@ -1,0 +1,26 @@
+{
+  "id": "audit-log",
+  "name": "Audit Log",
+  "version": "1.0.0",
+  "description": "Security and compliance audit logging with real-time streaming, searchable tables, and resource timeline views.",
+  "useCases": ["I need an audit log", "I need security logging", "I need compliance tracking", "I need event monitoring"],
+  "keywords": ["audit", "log", "security", "compliance", "events", "stream", "timeline", "monitoring"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/audit/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/audit"],
+    "components": [],
+    "navItems": [{"label": "Audit Log", "icon": "ShieldCheck", "href": "/audit", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

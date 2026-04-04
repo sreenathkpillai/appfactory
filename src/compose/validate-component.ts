@@ -44,7 +44,7 @@ const KNOWN_INTERNAL_PREFIXES = [
 ];
 
 const VALID_COLOR_STEPS = new Set(["50","100","200","300","400","500","600","700","800","900","950"]);
-const VALID_COLOR_NAMES = new Set(["primary","secondary","accent","neutral","success","warning","error","info"]);
+const VALID_COLOR_NAMES = new Set(["primary","secondary","tertiary","neutral","success","warning","error","info"]);
 
 export function validateGeneratedComponent(
   source: string,

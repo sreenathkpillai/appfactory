@@ -1,0 +1,66 @@
+[
+  {
+    "id": "status-overview",
+    "file": "status-overview.tsx",
+    "description": "Public status page displaying overall system health, per-service status with uptime percentages, 90-day uptime bars, active incidents with timeline, subscribe button, and auto-refresh indicator.",
+    "whenToUse": "When users need a public-facing status page like status.github.com or Atlassian Statuspage. Best for SaaS products, APIs, and infrastructure services.",
+    "capabilities": [
+      "overall-status-banner",
+      "service-list",
+      "status-indicators",
+      "uptime-percentage",
+      "90-day-uptime-bar",
+      "active-incidents",
+      "incident-timeline",
+      "subscribe-button",
+      "auto-refresh",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": ["status-page"]
+  },
+  {
+    "id": "status-incidents",
+    "file": "status-incidents.tsx",
+    "description": "Incident timeline and history page with active incidents at top, severity badges, status progression, update entries with timestamps, post-mortem links, date navigation, and report-issue button.",
+    "whenToUse": "When users need a detailed incident history and timeline view. Best for transparency pages, post-incident reviews, and customer communication.",
+    "capabilities": [
+      "active-incidents",
+      "severity-badges",
+      "status-progression",
+      "update-timeline",
+      "post-mortem-links",
+      "date-navigation",
+      "incident-duration",
+      "report-issue-button",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": ["status-page"]
+  },
+  {
+    "id": "status-admin",
+    "file": "status-admin.tsx",
+    "description": "Status page admin panel with service management table, incident creation form, active incident update posting, scheduled maintenance management, subscriber count, and uptime SLA tracker.",
+    "whenToUse": "When users need an internal dashboard to manage service statuses, create incidents, and schedule maintenance windows. Best for operations teams and site reliability engineers.",
+    "capabilities": [
+      "service-management-table",
+      "status-dropdowns",
+      "create-incident-form",
+      "incident-update-posting",
+      "scheduled-maintenance",
+      "subscriber-count",
+      "sla-tracker",
+      "multi-select-services",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["status-page"]
+  }
+]

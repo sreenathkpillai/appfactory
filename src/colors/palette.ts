@@ -86,7 +86,7 @@ export function generateNeutralScale(primaryHex: string): ColorScale {
 export interface GeneratedPalette {
   primary: ColorScale;
   secondary: ColorScale;
-  accent: ColorScale;
+  tertiary: ColorScale;
   neutral: ColorScale;
 }
 
@@ -94,12 +94,12 @@ export interface GeneratedPalette {
 export function generatePalettes(colors: {
   primary: string;
   secondary: string;
-  accent: string;
+  tertiary: string;
 }): GeneratedPalette {
   return {
     primary: generateScale(colors.primary),
     secondary: generateScale(colors.secondary),
-    accent: generateScale(colors.accent),
+    tertiary: generateScale(colors.tertiary),
     neutral: generateNeutralScale(colors.primary),
   };
 }

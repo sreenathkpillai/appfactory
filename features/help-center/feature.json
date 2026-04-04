@@ -1,0 +1,26 @@
+{
+  "id": "help-center",
+  "name": "Help Center",
+  "version": "1.0.0",
+  "description": "Help center and documentation pages with knowledge base, FAQ accordion, and contact support form.",
+  "useCases": ["I need a help center", "I need FAQ page", "I need documentation", "I need support page", "I need knowledge base", "I need contact form"],
+  "keywords": ["help", "support", "faq", "documentation", "knowledge-base", "contact", "articles", "questions"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/help/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/help"],
+    "components": [],
+    "navItems": [{"label": "Help", "icon": "Question", "href": "/help", "group": "Support"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

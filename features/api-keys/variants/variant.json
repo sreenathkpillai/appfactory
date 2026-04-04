@@ -1,0 +1,67 @@
+[
+  {
+    "id": "api-keys-table",
+    "file": "api-keys-table.tsx",
+    "description": "Developer console-style API key management table with masked key values, copy/reveal toggles, inline create form, revoke confirmation flow, active/revoked status badges, usage sparkline mini-charts, and environment toggle between Production and Development.",
+    "whenToUse": "When you need a dense, information-rich API key management view suitable for developer dashboards, admin consoles, and platform settings. Best for power users who manage many keys.",
+    "capabilities": [
+      "key-table",
+      "masked-keys",
+      "copy-reveal-toggle",
+      "inline-create-form",
+      "revoke-confirmation",
+      "status-badges",
+      "usage-sparkline",
+      "environment-toggle",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["api-keys-page"]
+  },
+  {
+    "id": "api-keys-cards",
+    "file": "api-keys-cards.tsx",
+    "description": "Card-based API key dashboard with expandable key cards, environment badges, usage stats, rate limit indicators, quick actions (copy, regenerate, revoke), staggered card entrance animations, and a dashed-border create-new-key card.",
+    "whenToUse": "When you want a visual, scannable API key overview with expandable detail cards. Best for developer portals, integration dashboards, and API management UIs with moderate key counts.",
+    "capabilities": [
+      "key-cards",
+      "expandable-detail",
+      "environment-badges",
+      "usage-stats",
+      "rate-limit-bar",
+      "quick-actions",
+      "copy-regenerate-revoke",
+      "create-new-card",
+      "staggered-animations",
+      "dark-mode"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["api-keys-page"]
+  },
+  {
+    "id": "api-keys-detail",
+    "file": "api-keys-detail.tsx",
+    "description": "Split-panel API key management with left sidebar key list, searchable filter, right detail panel showing key info, permissions toggles, SVG usage line chart, recent requests table, IP allowlist section, regenerate flow with countdown, and webhook URL configuration.",
+    "whenToUse": "When you need a master-detail layout for comprehensive API key management with granular permissions, usage analytics, and security configuration. Best for enterprise API platforms and developer tools.",
+    "capabilities": [
+      "split-panel-layout",
+      "searchable-key-list",
+      "key-detail-panel",
+      "permissions-toggles",
+      "usage-line-chart",
+      "recent-requests-table",
+      "ip-allowlist",
+      "regenerate-countdown",
+      "webhook-config",
+      "copy-clipboard-feedback",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["api-keys-page"]
+  }
+]

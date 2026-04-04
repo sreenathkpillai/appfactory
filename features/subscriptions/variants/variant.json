@@ -1,0 +1,79 @@
+[
+  {
+    "id": "subscriptions-overview",
+    "file": "subscriptions-overview.tsx",
+    "description": "Current subscription dashboard with plan card, usage meters, payment method summary, billing history, upgrade CTA, and cancel subscription danger zone.",
+    "whenToUse": "When you need a single-screen subscription status page showing plan details, usage, payment info, and recent invoices. Best for SaaS products with tiered plans.",
+    "capabilities": [
+      "plan-display",
+      "usage-meters",
+      "payment-method",
+      "billing-history",
+      "upgrade-cta",
+      "cancel-subscription"
+    ],
+    "complexity": "medium",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "subscriptions-page",
+      "subscriptions-plan-card",
+      "subscriptions-usage-section",
+      "subscriptions-payment-method",
+      "subscriptions-billing-history",
+      "subscriptions-upgrade-banner",
+      "subscriptions-cancel-link"
+    ]
+  },
+  {
+    "id": "subscriptions-plans",
+    "file": "subscriptions-plans.tsx",
+    "description": "Plan comparison and upgrade page with monthly/annual toggle, tiered plan cards, feature comparison matrix, and downgrade warnings.",
+    "whenToUse": "When users need to compare plans and upgrade/downgrade their subscription. Best for products with 3-4 distinct tiers and clear feature differentiation.",
+    "capabilities": [
+      "billing-toggle",
+      "plan-cards",
+      "feature-comparison",
+      "current-plan-badge",
+      "enterprise-contact",
+      "downgrade-warning"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "subscriptions-plans-page",
+      "subscriptions-billing-toggle",
+      "subscriptions-plan-card",
+      "subscriptions-current-badge",
+      "subscriptions-feature-table",
+      "subscriptions-downgrade-warning",
+      "subscriptions-contact-sales"
+    ]
+  },
+  {
+    "id": "subscriptions-checkout",
+    "file": "subscriptions-checkout.tsx",
+    "description": "Subscription checkout flow with order summary, payment form, promo code input, billing address, and animated success state.",
+    "whenToUse": "When you need a checkout page for subscription purchases. Includes payment fields, promo codes, and a celebratory success confirmation.",
+    "capabilities": [
+      "order-summary",
+      "payment-form",
+      "billing-address",
+      "promo-code",
+      "terms-acceptance",
+      "loading-state",
+      "success-animation"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "subscriptions-checkout-page",
+      "subscriptions-order-summary",
+      "subscriptions-payment-form",
+      "subscriptions-billing-address",
+      "subscriptions-promo-input",
+      "subscriptions-terms-checkbox",
+      "subscriptions-submit-btn",
+      "subscriptions-success-state"
+    ]
+  }
+]

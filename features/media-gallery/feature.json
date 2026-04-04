@@ -1,0 +1,38 @@
+{
+  "id": "media-gallery",
+  "name": "Media Gallery",
+  "version": "1.0.0",
+  "description": "Media gallery components for browsing, previewing, and managing images, videos, and documents. Includes grid, carousel, and table variants for different browsing experiences.",
+  "useCases": [
+    "I need a photo gallery",
+    "I need an image grid with lightbox",
+    "I need a media carousel or slider",
+    "I need a file manager for uploaded media",
+    "I need a masonry gallery layout",
+    "I need an image browser with filtering",
+    "I need a media library with table view"
+  ],
+  "keywords": ["gallery", "media", "images", "photos", "carousel", "slider", "lightbox", "masonry", "file-manager", "media-library", "thumbnails"],
+  "category": "component",
+  "requires": ["core-nextjs", "design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": [],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": [],
+    "components": [
+      "GalleryGrid",
+      "GalleryCarousel",
+      "GalleryTable"
+    ],
+    "navItems": []
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": true
+}

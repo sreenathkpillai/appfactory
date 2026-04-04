@@ -1,0 +1,26 @@
+{
+  "id": "api-keys",
+  "name": "API Keys Management",
+  "version": "1.0.0",
+  "description": "Developer-facing API key management interfaces with table view, card dashboard, and split-panel detail variants.",
+  "useCases": ["I need API key management", "I need a developer console", "I need to manage API credentials", "I need key provisioning UI"],
+  "keywords": ["api-keys", "developer-console", "credentials", "tokens", "secrets", "permissions", "key-management"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/api-keys/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/api-keys"],
+    "components": [],
+    "navItems": [{"label": "API Keys", "icon": "Key", "href": "/api-keys", "group": "Settings"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

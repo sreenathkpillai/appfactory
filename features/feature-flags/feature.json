@@ -1,0 +1,26 @@
+{
+  "id": "feature-flags",
+  "name": "Feature Flags",
+  "version": "1.0.0",
+  "description": "Feature flag management interfaces with list view, detail configuration, and analytics dashboard variants for controlling rollouts and measuring impact.",
+  "useCases": ["I need feature flag management", "I need feature toggles", "I need rollout controls", "I need A/B testing UI", "I need flag analytics"],
+  "keywords": ["feature-flags", "toggles", "rollouts", "a-b-testing", "targeting", "segments", "kill-switch", "percentage-rollout"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/feature-flags/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/feature-flags"],
+    "components": [],
+    "navItems": [{"label": "Feature Flags", "icon": "Flag", "href": "/feature-flags", "group": "Settings"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

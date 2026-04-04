@@ -1,0 +1,67 @@
+[
+  {
+    "id": "changelog-timeline",
+    "file": "changelog-timeline.tsx",
+    "description": "Vertical product changelog timeline with version badges, date labels, change type tags (Feature/Fix/Improvement/Breaking), expandable bullet-pointed details, search and filter by type, and subscribe-to-updates CTA.",
+    "whenToUse": "When users need a chronological product changelog in the style of Linear or Notion. Best for developer tools, SaaS products, and open-source projects.",
+    "capabilities": [
+      "vertical-timeline",
+      "version-badges",
+      "change-type-tags",
+      "expandable-details",
+      "search-filter",
+      "subscribe-cta",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "changelog-page"
+    ]
+  },
+  {
+    "id": "changelog-cards",
+    "file": "changelog-cards.tsx",
+    "description": "Announcement cards feed with pinned featured post, category tabs (All/Features/Fixes/Updates/Security), author avatars, reaction row with thumbs-up and comment counts, read-more expansion, and load-more pagination.",
+    "whenToUse": "When users need a social announcement feed similar to GitHub Discussions. Best for community-driven products, team updates, and company blogs.",
+    "capabilities": [
+      "card-feed-layout",
+      "pinned-announcement",
+      "category-tabs",
+      "author-avatars",
+      "reaction-row",
+      "read-more-expansion",
+      "load-more-pagination",
+      "empty-state",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "changelog-page"
+    ]
+  },
+  {
+    "id": "changelog-modal",
+    "file": "changelog-modal.tsx",
+    "description": "What's New modal slideshow with gradient illustration placeholders, slide-based navigation, dot indicators, progress bar, dismiss and skip actions, slide transitions, and don't-show-again option.",
+    "whenToUse": "When users need an in-app what's-new overlay to highlight recent updates after login. Best for SaaS products, onboarding flows, and feature announcements.",
+    "capabilities": [
+      "modal-overlay",
+      "slide-navigation",
+      "dot-indicators",
+      "progress-bar",
+      "slide-transitions",
+      "dismiss-actions",
+      "dont-show-again",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "changelog-page"
+    ]
+  }
+]

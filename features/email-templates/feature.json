@@ -1,0 +1,26 @@
+{
+  "id": "email-templates",
+  "name": "Email Templates",
+  "version": "1.0.0",
+  "description": "Email template management with gallery picker, visual editor, and campaign analytics dashboard.",
+  "useCases": ["I need email templates", "I need an email editor", "I need email campaign analytics", "I need a template builder"],
+  "keywords": ["email", "templates", "campaigns", "newsletter", "editor", "analytics", "transactional"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["notifications"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/email-templates/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/email-templates"],
+    "components": [],
+    "navItems": [{"label": "Email Templates", "icon": "EnvelopeSimple", "href": "/email-templates", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

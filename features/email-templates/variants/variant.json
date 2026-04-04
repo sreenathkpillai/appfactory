@@ -1,0 +1,70 @@
+[
+  {
+    "id": "email-gallery",
+    "file": "email-gallery.tsx",
+    "description": "Email template gallery with grid of 8 template previews, category filtering (All/Transactional/Marketing/System), search input, template cards with miniature layout previews, Use/Preview buttons, send stats, open rate percentages, and staggered entrance animations.",
+    "whenToUse": "When you need a template picker or gallery for email campaigns. Best for marketing platforms, CRM tools, or any app that sends templated emails.",
+    "capabilities": [
+      "template-grid",
+      "category-filter",
+      "search-input",
+      "template-preview",
+      "send-stats",
+      "open-rate",
+      "selection-highlight",
+      "staggered-animation",
+      "responsive-grid"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "email-gallery-page"
+    ]
+  },
+  {
+    "id": "email-editor",
+    "file": "email-editor.tsx",
+    "description": "Visual email template editor with three-panel layout: left toolbar with draggable block types (Header, Text, Image, Button, Divider, Columns), center canvas with live email preview, and right settings panel for alignment, color, and padding. Includes subject line input, variable token chips, and desktop/mobile viewport toggle.",
+    "whenToUse": "When you need a visual email builder or template editor. Best for marketing platforms, transactional email configuration, or newsletter builders.",
+    "capabilities": [
+      "three-panel-layout",
+      "block-toolbar",
+      "canvas-preview",
+      "settings-panel",
+      "subject-line-input",
+      "variable-tokens",
+      "viewport-toggle",
+      "alignment-controls",
+      "color-picker",
+      "padding-controls"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "email-editor-page"
+    ]
+  },
+  {
+    "id": "email-analytics",
+    "file": "email-analytics.tsx",
+    "description": "Email campaign analytics dashboard with KPI row (Delivered/Opened/Clicked/Bounced/Unsubscribed with animated counters), SVG bar chart for engagement over time, click heatmap visualization, top links table with CTR, device breakdown donut chart, geographic top-5 with horizontal bar indicators, and export button.",
+    "whenToUse": "When you need post-send email analytics. Best for marketing dashboards, campaign performance reports, or email delivery monitoring.",
+    "capabilities": [
+      "kpi-cards",
+      "animated-counters",
+      "bar-chart",
+      "click-heatmap",
+      "top-links-table",
+      "donut-chart",
+      "device-breakdown",
+      "geographic-bars",
+      "export-button",
+      "responsive-grid"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "email-analytics-page"
+    ]
+  }
+]

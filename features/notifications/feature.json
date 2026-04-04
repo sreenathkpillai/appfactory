@@ -1,0 +1,26 @@
+{
+  "id": "notifications",
+  "name": "Notifications Center",
+  "version": "1.0.0",
+  "description": "Notification center with real-time updates, categorized alerts, and notification preferences.",
+  "useCases": ["I need notifications", "I need an alert system", "I need activity notifications", "I need a notification dropdown"],
+  "keywords": ["notifications", "alerts", "updates", "bell", "inbox", "activity"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/notifications/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/notifications"],
+    "components": [],
+    "navItems": [{"label": "Notifications", "icon": "Bell", "href": "/notifications", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

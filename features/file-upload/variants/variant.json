@@ -1,0 +1,66 @@
+[
+  {
+    "id": "upload-dropzone",
+    "file": "upload-dropzone.tsx",
+    "description": "Large dashed-border drop zone with drag-over state highlighting, file list with per-file progress bars, status icons, error states with retry, and remove buttons. Supports accept and maxSize props.",
+    "whenToUse": "When file upload is the primary action on a page or section. Best for document management, bulk import flows, and standalone upload pages.",
+    "capabilities": [
+      "drag-and-drop",
+      "drop-zone-highlight",
+      "file-list",
+      "progress-bars",
+      "error-retry",
+      "file-remove",
+      "accept-filter",
+      "max-size-limit",
+      "spring-animations",
+      "status-icons"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "file-upload"
+    ]
+  },
+  {
+    "id": "upload-compact",
+    "file": "upload-compact.tsx",
+    "description": "Compact single-line upload button with selected files displayed as removable pill chips below. Each chip shows a type-specific file icon, filename, size, and remove action. Thin progress bar under each chip during upload.",
+    "whenToUse": "When file upload is one field among many in a form. Best for profile forms, settings pages, and inline attachments.",
+    "capabilities": [
+      "compact-button",
+      "file-chips",
+      "type-specific-icons",
+      "file-remove",
+      "inline-progress",
+      "spring-animations",
+      "accept-filter"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "file-upload"
+    ]
+  },
+  {
+    "id": "upload-gallery",
+    "file": "upload-gallery.tsx",
+    "description": "Image-focused upload with thumbnail grid preview. Drag-drop zone at top, grid of image thumbnails below with hover overlay delete, circular progress ring during upload, and an 'Add more' dashed-border tile at the end.",
+    "whenToUse": "When uploading images that benefit from visual preview. Best for photo galleries, product image management, and portfolio uploads.",
+    "capabilities": [
+      "drag-and-drop",
+      "thumbnail-grid",
+      "image-preview",
+      "hover-delete-overlay",
+      "circular-progress",
+      "add-more-tile",
+      "drag-handle-hint",
+      "spring-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "file-upload"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "billing-overview",
+    "file": "billing-overview.tsx",
+    "description": "Full billing dashboard with current plan card, usage meters, payment method summary, and recent invoices list. Gives users a single-screen snapshot of their subscription status.",
+    "whenToUse": "When you need a general-purpose billing page that covers plan details, payment info, and invoices in one view. Best for SaaS products with fixed-tier subscriptions.",
+    "capabilities": [
+      "plan-display",
+      "usage-meters",
+      "payment-method",
+      "invoice-list",
+      "upgrade-cta",
+      "download-invoice"
+    ],
+    "complexity": "medium",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "billing-page",
+      "billing-plan-card",
+      "billing-usage-section",
+      "billing-payment-method",
+      "billing-invoices-list",
+      "billing-upgrade-btn",
+      "billing-cancel-btn"
+    ]
+  },
+  {
+    "id": "billing-invoices",
+    "file": "billing-invoices.tsx",
+    "description": "Invoice-focused accounting view with filterable invoice table, status badges, expandable line-item details, date range selection, and bulk export actions.",
+    "whenToUse": "When the primary billing concern is invoice management and record-keeping. Best for B2B SaaS, agencies, or products where users need to download and filter invoices for accounting.",
+    "capabilities": [
+      "invoice-table",
+      "status-filter",
+      "date-range-filter",
+      "line-item-expansion",
+      "bulk-export",
+      "balance-display"
+    ],
+    "complexity": "medium",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "billing-page",
+      "billing-balance-card",
+      "billing-invoices-table",
+      "billing-status-filter",
+      "billing-date-filter",
+      "billing-export-btn",
+      "billing-download-all-btn"
+    ]
+  },
+  {
+    "id": "billing-usage",
+    "file": "billing-usage.tsx",
+    "description": "Usage-based billing dashboard with daily usage chart, cost projections, category breakdowns, limit alerts, and upgrade suggestions when approaching thresholds.",
+    "whenToUse": "When billing is usage-based (API calls, storage, compute) and users need visibility into consumption patterns and projected costs. Best for developer platforms, cloud services, or metered billing models.",
+    "capabilities": [
+      "usage-chart",
+      "cost-projection",
+      "category-breakdown",
+      "limit-alerts",
+      "usage-meters",
+      "upgrade-suggestion"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "billing-page",
+      "billing-usage-chart",
+      "billing-cost-projection",
+      "billing-breakdown-table",
+      "billing-alerts-section",
+      "billing-usage-meter",
+      "billing-upgrade-suggestion"
+    ]
+  }
+]

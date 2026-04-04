@@ -1,0 +1,26 @@
+{
+  "id": "surveys",
+  "name": "Surveys",
+  "version": "1.0.0",
+  "description": "Survey builder, response collection, and results dashboard with question types including text, multiple choice, rating, and NPS.",
+  "useCases": ["I need surveys", "I need forms", "I need questionnaires", "I need feedback collection", "I need NPS tracking"],
+  "keywords": ["survey", "form", "questionnaire", "feedback", "nps", "rating", "poll", "responses"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard", "analytics"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/surveys/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/surveys"],
+    "components": [],
+    "navItems": [{"label": "Surveys", "icon": "ListChecks", "href": "/surveys", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

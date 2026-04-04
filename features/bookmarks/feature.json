@@ -1,0 +1,36 @@
+{
+  "id": "bookmarks",
+  "name": "Bookmarks",
+  "version": "1.0.0",
+  "description": "Bookmark management with grid, list, and board views for saving, organizing, and browsing saved links and resources.",
+  "useCases": [
+    "I need a bookmarks page",
+    "I need a favorites or saved items view",
+    "I need a link collection manager",
+    "I need a resource library with collections",
+    "I need a reading list or saved articles page"
+  ],
+  "keywords": ["bookmarks", "favorites", "saved", "links", "collections", "reading-list", "resources", "urls"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/bookmarks/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/bookmarks"],
+    "components": [
+      "BookmarksGrid",
+      "BookmarksList",
+      "BookmarksBoard"
+    ],
+    "navItems": [{"label": "Bookmarks", "icon": "BookmarkSimple", "href": "/bookmarks", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

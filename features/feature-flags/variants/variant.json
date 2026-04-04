@@ -1,0 +1,67 @@
+[
+  {
+    "id": "flags-list",
+    "file": "flags-list.tsx",
+    "description": "Feature flag management list with toggle switches, environment badges (production/staging/development), search and filter controls, inline create form with auto-generated keys, flag type indicators (boolean/percentage/segment), percentage rollout sliders, and archive/delete actions.",
+    "whenToUse": "When you need a central feature flag management view for toggling flags, filtering by environment or status, and creating new flags. Best for engineering dashboards and release management tools.",
+    "capabilities": [
+      "flag-toggle",
+      "environment-badges",
+      "search-filter",
+      "inline-create-form",
+      "auto-key-generation",
+      "flag-type-indicators",
+      "percentage-slider",
+      "archive-delete-actions",
+      "staggered-animations",
+      "dark-mode"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["feature-flags-page"]
+  },
+  {
+    "id": "flags-detail",
+    "file": "flags-detail.tsx",
+    "description": "Feature flag detail and configuration view with flag header and copyable key, default value toggle, targeting rules (user IDs/emails, percentage rollout slider, segment targeting), environment overrides table, activity log timeline, user impact preview, and emergency kill switch with confirmation.",
+    "whenToUse": "When you need a detailed configuration panel for individual feature flags with targeting rules, environment-specific overrides, and emergency controls. Best for flag management detail pages and configuration interfaces.",
+    "capabilities": [
+      "flag-header",
+      "copy-key",
+      "default-toggle",
+      "user-targeting",
+      "percentage-rollout",
+      "segment-targeting",
+      "environment-overrides",
+      "activity-log",
+      "kill-switch",
+      "user-preview",
+      "staggered-animations",
+      "dark-mode"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["feature-flags-page"]
+  },
+  {
+    "id": "flags-analytics",
+    "file": "flags-analytics.tsx",
+    "description": "Feature flag analytics dashboard with SVG evaluation chart (true/false over time), A/B comparison metric cards with delta arrows, top-level KPI stats with trends, donut pie chart for user distribution, environment breakdown bars, statistical confidence badge, and data export button.",
+    "whenToUse": "When you need to visualize the impact of feature flags with evaluation trends, A/B test comparisons, and per-environment breakdowns. Best for data-driven teams measuring flag impact and rollout progress.",
+    "capabilities": [
+      "evaluation-line-chart",
+      "ab-comparison",
+      "delta-arrows",
+      "kpi-stats",
+      "user-distribution-pie",
+      "environment-breakdown",
+      "confidence-badge",
+      "export-data",
+      "staggered-animations",
+      "dark-mode"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["feature-flags-page"]
+  }
+]

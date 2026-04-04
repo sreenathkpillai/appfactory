@@ -1,0 +1,26 @@
+{
+  "id": "forums",
+  "name": "Forums & Community",
+  "version": "1.0.0",
+  "description": "Community forums with category listings, threaded discussions, and user profile/activity views.",
+  "useCases": ["I need a forum", "I need community features", "I need discussions", "I need a Q&A section", "I need user profiles with activity"],
+  "keywords": ["forum", "community", "discussions", "threads", "topics", "categories", "Q&A", "reputation", "badges"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/forums/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/forums"],
+    "components": [],
+    "navItems": [{"label": "Forums", "icon": "ChatsCircle", "href": "/forums", "group": "Community"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

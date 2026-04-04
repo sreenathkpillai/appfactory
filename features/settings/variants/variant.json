@@ -1,0 +1,70 @@
+[
+  {
+    "id": "settings-tabbed",
+    "file": "settings-tabbed.tsx",
+    "description": "Vertical tab navigation on the left with a dynamic content area on the right. Tabs include General, Profile, Notifications, Security, and Appearance. Each tab renders its own settings panel with form controls, toggles, and selectors.",
+    "whenToUse": "When you need a classic desktop-style settings layout with clear category separation. Best for apps with many distinct setting categories that users navigate between frequently.",
+    "capabilities": [
+      "vertical-tabs",
+      "tab-transitions",
+      "form-controls",
+      "toggle-switches",
+      "theme-selector",
+      "accent-color-picker",
+      "avatar-upload-area",
+      "password-change-form",
+      "glassmorphism",
+      "spring-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "settings-page"
+    ]
+  },
+  {
+    "id": "settings-sections",
+    "file": "settings-sections.tsx",
+    "description": "Single scrollable page with stacked glass cards for each settings category. Sticky sidebar with anchor links for quick section navigation. Includes Account, Notifications, Privacy, Integrations, and a red-bordered Danger Zone section.",
+    "whenToUse": "When you want all settings visible at a glance in a long-form layout. Best for apps with moderate settings that benefit from scroll-to navigation and visual hierarchy.",
+    "capabilities": [
+      "scroll-to-navigation",
+      "sticky-sidebar",
+      "glass-cards",
+      "section-anchors",
+      "toggle-switches",
+      "danger-zone",
+      "integration-cards",
+      "staggered-animations",
+      "glassmorphism",
+      "spring-animations"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "settings-page"
+    ]
+  },
+  {
+    "id": "settings-modal",
+    "file": "settings-modal.tsx",
+    "description": "Full-screen modal overlay with left sidebar navigation, search bar for filtering settings, collapsible grouped sections, and a persistent save/cancel footer bar. Close button in top-right corner.",
+    "whenToUse": "When settings should feel like a focused overlay experience rather than a dedicated page. Best for apps where settings are accessed occasionally and should not break the user's workflow context.",
+    "capabilities": [
+      "full-screen-modal",
+      "search-filtering",
+      "collapsible-sections",
+      "sidebar-navigation",
+      "save-cancel-footer",
+      "close-button",
+      "glassmorphism",
+      "spring-animations",
+      "keyboard-accessible"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "settings-page"
+    ]
+  }
+]

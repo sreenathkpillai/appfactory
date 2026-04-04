@@ -1,0 +1,63 @@
+[
+  {
+    "id": "referrals-dashboard",
+    "file": "referrals-dashboard.tsx",
+    "description": "Referral program dashboard with shareable referral link, stats cards (total referrals, conversions, earnings, pending), horizontal SVG funnel visualization, recent referrals table with color-coded status badges, SVG bar chart for 6-month earnings, payout threshold indicator, and request payout button.",
+    "whenToUse": "When you need a comprehensive referral tracking dashboard. Best for SaaS products, marketplaces, or any app with a referral/affiliate program that needs to show performance metrics.",
+    "capabilities": [
+      "referral-link-copy",
+      "social-share-buttons",
+      "stats-cards",
+      "funnel-visualization",
+      "referrals-table",
+      "status-badges",
+      "earnings-bar-chart",
+      "payout-threshold",
+      "responsive-grid"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["referrals-page"]
+  },
+  {
+    "id": "referrals-invite",
+    "file": "referrals-invite.tsx",
+    "description": "Invite friends page with multi-email tag input, personalized message textarea, send invites button with count, share link with copy and QR code placeholder, social share row, sent invites list with resend capability, reward info card, and invite limit indicator.",
+    "whenToUse": "When you need an invite flow for users to bring friends or teammates. Best for products with referral incentives, team-based apps, or growth-focused platforms.",
+    "capabilities": [
+      "multi-email-input",
+      "tag-style-emails",
+      "personalized-message",
+      "share-link-copy",
+      "qr-code-placeholder",
+      "social-share-buttons",
+      "sent-invites-list",
+      "resend-invite",
+      "reward-info-card",
+      "invite-limit-indicator"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["referrals-page"]
+  },
+  {
+    "id": "referrals-leaderboard",
+    "file": "referrals-leaderboard.tsx",
+    "description": "Gamified referral leaderboard with top-3 podium display, ranked table with avatars and stats, current user highlighted row, tier badges (Bronze/Silver/Gold/Platinum), progress bar to next tier, monthly/all-time toggle, streak fire icons, and reward milestones.",
+    "whenToUse": "When you need gamification to drive referral engagement. Best for competitive communities, SaaS with power users, or any app wanting to incentivize referral behavior through social proof.",
+    "capabilities": [
+      "podium-display",
+      "ranked-table",
+      "current-user-highlight",
+      "tier-badges",
+      "progress-bar",
+      "time-range-toggle",
+      "streak-indicator",
+      "reward-milestones",
+      "responsive-grid"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["referrals-page"]
+  }
+]

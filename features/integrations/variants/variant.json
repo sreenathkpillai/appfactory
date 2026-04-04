@@ -1,0 +1,70 @@
+[
+  {
+    "id": "integrations-marketplace",
+    "file": "integrations-marketplace.tsx",
+    "description": "App marketplace / integration catalog with grid of integration cards, category filter tabs, search, install/connected status badges, featured badges, and card hover effects with lift and border glow.",
+    "whenToUse": "When users need to browse and install available integrations from a catalog. Best for SaaS platforms, developer tools, and productivity suites that support third-party apps.",
+    "capabilities": [
+      "integration-grid",
+      "category-filter-tabs",
+      "search-input",
+      "install-button",
+      "connected-badge",
+      "featured-badge",
+      "card-hover-lift",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "integrations-page"
+    ]
+  },
+  {
+    "id": "integrations-connected",
+    "file": "integrations-connected.tsx",
+    "description": "Connected integrations management dashboard with health status indicators, sync controls, expandable detail rows showing permissions and webhook URLs, toggle switches, and disconnect confirmation.",
+    "whenToUse": "When users need to manage and monitor their active integrations. Best for admin panels, settings pages, and platforms with multiple active third-party connections.",
+    "capabilities": [
+      "integration-list",
+      "health-status-dots",
+      "sync-now-button",
+      "expandable-details",
+      "toggle-switch",
+      "disconnect-confirmation",
+      "empty-state",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "integrations-page"
+    ]
+  },
+  {
+    "id": "integrations-workflow",
+    "file": "integrations-workflow.tsx",
+    "description": "Workflow automation builder with vertical step chain, trigger and action cards connected by animated connector lines, add-step buttons, collapsible step details, workflow enable toggle, test button, and run statistics.",
+    "whenToUse": "When users need to create and manage multi-step automation workflows connecting different integrations. Best for automation platforms, iPaaS tools, and no-code builders.",
+    "capabilities": [
+      "workflow-chain",
+      "trigger-step",
+      "action-steps",
+      "connector-lines",
+      "add-step-button",
+      "collapsible-details",
+      "workflow-toggle",
+      "test-workflow",
+      "run-statistics",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "integrations-page"
+    ]
+  }
+]

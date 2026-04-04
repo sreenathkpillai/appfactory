@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tfa-setup",
+    "file": "tfa-setup.tsx",
+    "description": "2FA setup wizard with step flow: Choose Method, Configure (QR code + manual key), Verify (6-digit OTP), and Backup Codes. Supports authenticator app, SMS, and email methods with copy-to-clipboard, individual OTP digit inputs with auto-advance, and downloadable backup codes grid.",
+    "whenToUse": "When onboarding users to two-factor authentication for the first time. Best for security settings, account setup flows, and compliance-required 2FA enrollment.",
+    "capabilities": [
+      "step-wizard",
+      "method-selection",
+      "qr-code-placeholder",
+      "manual-key-display",
+      "otp-digit-inputs",
+      "auto-advance-focus",
+      "backup-codes-grid",
+      "copy-clipboard",
+      "download-codes",
+      "success-animation",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["tfa-setup-page"]
+  },
+  {
+    "id": "tfa-verify",
+    "file": "tfa-verify.tsx",
+    "description": "2FA verification prompt for login step 2 with centered card layout, 6-digit OTP input with individual styled boxes and auto-advance, method indicator, backup code fallback, resend with cooldown timer, remember device checkbox, and shake animation on error.",
+    "whenToUse": "When prompting users for their second authentication factor during login. Best for post-password verification, session re-authentication, and sensitive action confirmation.",
+    "capabilities": [
+      "centered-card",
+      "otp-digit-inputs",
+      "auto-advance-focus",
+      "method-indicator",
+      "backup-code-fallback",
+      "resend-cooldown-timer",
+      "try-another-method",
+      "remember-device",
+      "shake-error-animation",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": ["tfa-verify-page"]
+  },
+  {
+    "id": "tfa-manage",
+    "file": "tfa-manage.tsx",
+    "description": "2FA management settings panel with enable/disable toggle, active methods list with removal, backup codes section with regeneration, trusted devices list with location and removal, recovery email, and danger zone with password confirmation for disabling 2FA.",
+    "whenToUse": "When users need to manage their existing 2FA configuration. Best for security settings pages, account management, and admin dashboards.",
+    "capabilities": [
+      "status-toggle",
+      "active-methods-list",
+      "add-method",
+      "backup-codes-status",
+      "regenerate-codes",
+      "trusted-devices-list",
+      "device-removal",
+      "recovery-email",
+      "danger-zone",
+      "password-confirmation",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["tfa-manage-page"]
+  }
+]

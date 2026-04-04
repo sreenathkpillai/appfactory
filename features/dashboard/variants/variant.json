@@ -2,61 +2,68 @@
   {
     "id": "stats-grid",
     "file": "stats-grid.tsx",
-    "description": "Grid of stat cards with animated counters showing total counts for each model. Clean, responsive layout with trend indicators.",
-    "whenToUse": "When you need a simple metrics overview without charts or activity feeds. Best for apps with a small number of key metrics to surface at a glance.",
+    "description": "Glassmorphism stat cards with animated counters, SVG area chart with gradient fill and draw-in animation, and a recent activity timeline. Clean layout with per-card colored borders and hover lift.",
+    "whenToUse": "When you need a classic metrics-first dashboard with key stats, a trend chart, and recent activity. Best for general-purpose apps, SaaS overviews, or admin panels.",
     "capabilities": [
       "animated-counters",
       "stat-cards",
       "trend-indicators",
-      "responsive-grid"
-    ],
-    "complexity": "low",
-    "dependencies": [],
-    "testIds": [
-      "dashboard-container",
-      "dashboard-stats",
-      "dashboard-stat-card"
-    ]
-  },
-  {
-    "id": "stats-with-chart",
-    "file": "stats-with-chart.tsx",
-    "description": "Stats grid with an inline SVG line chart and activity feed sidebar. Combines metrics overview with trend visualization for richer data presentation.",
-    "whenToUse": "When you need both high-level metrics and trend visualization. Best for data-heavy apps, analytics dashboards, or apps where understanding trends matters.",
-    "capabilities": [
-      "animated-counters",
-      "stat-cards",
-      "trend-indicators",
-      "svg-line-chart",
-      "activity-sidebar",
-      "responsive-grid"
+      "glassmorphism",
+      "svg-area-chart",
+      "chart-draw-animation",
+      "activity-timeline",
+      "responsive-grid",
+      "card-hover-lift"
     ],
     "complexity": "medium",
     "dependencies": [],
     "testIds": [
-      "dashboard-container",
-      "dashboard-stats",
-      "dashboard-chart-area"
+      "dashboard"
+    ]
+  },
+  {
+    "id": "analytics-dashboard",
+    "file": "analytics-dashboard.tsx",
+    "description": "Dark-themed bento grid analytics dashboard with tabbed chart (Revenue/Users/Sessions), top referrers list, conversion funnel bars, and KPI sparklines. Asymmetric 2fr/1fr layout with sliding tab underline.",
+    "whenToUse": "When the primary focus is data analytics and trend visualization. Best for data-heavy SaaS products, marketing dashboards, or growth-focused apps.",
+    "capabilities": [
+      "bento-grid-layout",
+      "tabbed-chart",
+      "tab-underline-animation",
+      "svg-line-chart",
+      "chart-draw-animation",
+      "referrer-list",
+      "conversion-funnel",
+      "sparklines",
+      "dark-theme",
+      "card-hover-lift"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "dashboard"
     ]
   },
   {
     "id": "activity-feed",
     "file": "activity-feed.tsx",
-    "description": "Activity-focused dashboard with a timeline layout showing recent actions, user avatars, action type badges, and relative timestamps.",
+    "description": "Split-layout dashboard with a filterable, searchable activity feed (60%) and summary stats panel (40%). Features animated progress rings, event type breakdown, color-coded event icons, and staggered feed animations.",
     "whenToUse": "When the primary dashboard value is understanding what happened recently. Best for collaborative apps, CRMs, project management tools, or audit-focused systems.",
     "capabilities": [
-      "activity-timeline",
-      "action-badges",
-      "user-avatars",
-      "relative-timestamps",
-      "model-tags"
+      "activity-feed",
+      "event-filtering",
+      "search",
+      "progress-rings",
+      "event-type-icons",
+      "staggered-animations",
+      "summary-stats",
+      "event-breakdown",
+      "split-layout"
     ],
-    "complexity": "medium",
+    "complexity": "high",
     "dependencies": [],
     "testIds": [
-      "dashboard-container",
-      "dashboard-feed",
-      "dashboard-feed-item"
+      "dashboard"
     ]
   }
 ]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "tags-manager",
+    "file": "tags-manager.tsx",
+    "description": "Full tag management page with CRUD operations, color picker, inline editing, search/filter, sort, merge action, and collapsible category groups.",
+    "whenToUse": "When users need to create, edit, delete, and organize tags or labels. Best for admin panels, content management, project management, and knowledge bases.",
+    "capabilities": [
+      "tag-crud",
+      "color-picker",
+      "inline-editing",
+      "search-filter",
+      "sort-options",
+      "merge-tags",
+      "tag-groups",
+      "usage-counts",
+      "delete-warning",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["tags-page"]
+  },
+  {
+    "id": "tags-picker",
+    "file": "tags-picker.tsx",
+    "description": "Tag picker and assignment component with removable chips, dropdown search, inline creation, recently used section, suggested tags, multi-select with checkboxes, keyboard navigation, and max limit indicator.",
+    "whenToUse": "When users need to assign tags to content items like articles, tasks, or records. Best for forms, detail views, and inline tagging workflows.",
+    "capabilities": [
+      "removable-chips",
+      "dropdown-search",
+      "inline-create",
+      "recently-used",
+      "suggested-tags",
+      "multi-select",
+      "keyboard-navigation",
+      "max-limit",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["tags-page"]
+  },
+  {
+    "id": "tags-cloud",
+    "file": "tags-cloud.tsx",
+    "description": "Tag cloud explorer with usage-frequency sizing, color-coded categories, click-to-filter, selected tag detail panel, stats dashboard, cloud/list/grid view toggle, category tabs, and cleanup suggestions.",
+    "whenToUse": "When users need to explore and visualize tag usage across content. Best for dashboards, content discovery, tag analytics, and taxonomy management.",
+    "capabilities": [
+      "tag-cloud",
+      "usage-sizing",
+      "color-categories",
+      "click-to-filter",
+      "detail-panel",
+      "stats-dashboard",
+      "view-toggle",
+      "category-tabs",
+      "cleanup-suggestions",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["tags-page"]
+  }
+]

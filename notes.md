@@ -1,5 +1,0 @@
-CLAUDE.md is a great starting point, but it's worth being honest about what it is and what it isn't.
-It defines how the agent behaves. That matters. But it doesn't define what you're building, what trade-offs are acceptable, or what "done" actually looks like for your specific system. A well-behaved agent building the wrong thing is still building the wrong thing, just more politely.
-The compounding loop is the most interesting part. Corrections becoming rules over time is powerful. But it only compounds well if the corrections are grounded in clear specifications. Otherwise you're accumulating preferences, not engineering discipline.
-Think of it this way: CLAUDE.md is the agent's personality. What's still missing in most teams is the agent's brief. What exactly are we building, why, against what constraints, validated how.
-That's the layer I focused on in the non-deterministic software engineering trilogy. CLAUDE.md handles agent behavior. The books handle everything upstream: specifications that make the behavior meaningful, and quality gates that catch what the self-improvement loop misses.

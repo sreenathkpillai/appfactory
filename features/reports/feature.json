@@ -1,0 +1,33 @@
+{
+  "id": "reports",
+  "name": "Reports & Exports",
+  "version": "1.0.0",
+  "description": "Report builder, interactive viewer, and scheduled reports management with export capabilities (CSV/PDF/XLSX).",
+  "useCases": [
+    "I need report generation",
+    "I need data exports",
+    "I need scheduled reports",
+    "I need a report builder",
+    "I need CSV/PDF export",
+    "I need report scheduling"
+  ],
+  "keywords": ["reports", "exports", "csv", "pdf", "xlsx", "scheduled", "report-builder", "data-export"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard", "analytics"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/reports/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/reports"],
+    "components": [],
+    "navItems": [{"label": "Reports", "icon": "FileText", "href": "/reports", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

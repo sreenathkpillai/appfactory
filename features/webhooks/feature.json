@@ -1,0 +1,26 @@
+{
+  "id": "webhooks",
+  "name": "Webhooks Management",
+  "version": "1.0.0",
+  "description": "Webhook endpoint management, delivery log viewer, and event catalog with test capabilities, status tracking, and payload previews.",
+  "useCases": ["I need webhook management", "I need to send webhooks", "I need delivery logs", "I need event subscriptions", "I need a webhook builder"],
+  "keywords": ["webhooks", "events", "delivery-logs", "event-catalog", "subscriptions", "endpoints", "payloads"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["api-keys"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/webhooks/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/webhooks"],
+    "components": [],
+    "navItems": [{"label": "Webhooks", "icon": "Webhooks", "href": "/webhooks", "group": "Developer"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

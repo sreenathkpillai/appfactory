@@ -1,0 +1,67 @@
+[
+  {
+    "id": "comments-thread",
+    "file": "comments-thread.tsx",
+    "description": "Nested comment thread (Reddit/HN-style) with root comments, nested replies up to 3 levels deep, vote counts, collapse/expand, inline reply, sort options, and edited indicators.",
+    "whenToUse": "When users need threaded discussions with nested replies, voting, and sorting. Best for forums, blog comments, Q&A sections, and community discussion boards.",
+    "capabilities": [
+      "nested-replies",
+      "vote-up-down",
+      "collapse-expand",
+      "inline-reply",
+      "sort-options",
+      "edited-indicator",
+      "avatars",
+      "timestamps",
+      "add-comment",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["comments-page"]
+  },
+  {
+    "id": "comments-annotations",
+    "file": "comments-annotations.tsx",
+    "description": "Inline annotation comments (Google Docs/Figma-style) with highlighted content zones, side panel threads, resolve/unresolve toggle, annotation mode, and unresolved count badge.",
+    "whenToUse": "When users need to annotate and discuss specific parts of content, documents, or designs. Best for document review, design feedback, code review, and collaborative editing.",
+    "capabilities": [
+      "highlight-zones",
+      "side-panel-threads",
+      "resolve-toggle",
+      "annotation-mode",
+      "unresolved-badge",
+      "thread-replies",
+      "avatars",
+      "timestamps",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["comments-page"]
+  },
+  {
+    "id": "comments-feedback",
+    "file": "comments-feedback.tsx",
+    "description": "Feedback/review widget with 1-5 star rating, written reviews with character count, category tags, sentiment indicator, recent feedback cards, average rating with distribution chart, and helpfulness voting.",
+    "whenToUse": "When users need to collect and display product reviews, feedback, or ratings. Best for e-commerce, SaaS feedback, app store reviews, and customer satisfaction tracking.",
+    "capabilities": [
+      "star-rating",
+      "review-textarea",
+      "category-tags",
+      "sentiment-indicator",
+      "feedback-cards",
+      "rating-distribution",
+      "helpfulness-voting",
+      "character-count",
+      "avatars",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["comments-page"]
+  }
+]

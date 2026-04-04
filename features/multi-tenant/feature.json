@@ -1,0 +1,34 @@
+{
+  "id": "multi-tenant",
+  "name": "Multi-Tenant / Org Switcher",
+  "version": "1.0.0",
+  "description": "Multi-tenant organization management with workspace switching, org settings, and per-tenant billing.",
+  "useCases": ["I need multi-tenancy", "I need organization switching", "I need workspace management", "I need per-tenant billing", "I need org settings"],
+  "keywords": ["multi-tenant", "organization", "workspace", "switcher", "tenant", "org", "team", "billing"],
+  "category": "page",
+  "requires": ["design-system", "auth-login"],
+  "enhances": ["billing", "team-management", "settings"],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/app/(portal)/org/page.tsx",
+      "src/app/(portal)/org/settings/page.tsx",
+      "src/app/(portal)/org/billing/page.tsx"
+    ],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/org", "/org/settings", "/org/billing"],
+    "components": ["TenantSwitcher"],
+    "navItems": [
+      {"label": "Organization", "icon": "Buildings", "href": "/org", "group": "Management"},
+      {"label": "Org Settings", "icon": "GearSix", "href": "/org/settings", "group": "Management"},
+      {"label": "Org Billing", "icon": "CreditCard", "href": "/org/billing", "group": "Management"}
+    ]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

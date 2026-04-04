@@ -1,0 +1,76 @@
+[
+  {
+    "id": "chat-messenger",
+    "file": "chat-messenger.tsx",
+    "description": "Full messenger layout with left sidebar (channels + DMs), main chat area with message bubbles, avatars, timestamps, typing indicator, message input with attachment and emoji triggers, unread badges, and online/offline status dots.",
+    "whenToUse": "When users need a full Slack/Discord-style messaging experience with channels and direct messages. Best for team collaboration tools, internal comms, and community platforms.",
+    "capabilities": [
+      "channel-sidebar",
+      "direct-messages",
+      "message-bubbles",
+      "avatars",
+      "timestamps",
+      "typing-indicator",
+      "message-input",
+      "attachment-trigger",
+      "emoji-trigger",
+      "unread-badges",
+      "online-offline-status",
+      "responsive-layout",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "chat-page"
+    ]
+  },
+  {
+    "id": "chat-bubble",
+    "file": "chat-bubble.tsx",
+    "description": "Floating chat widget with bottom-right FAB that expands into a chat panel, agent avatar and status, sent/received bubble styles, quick reply suggestion chips, typing indicator with bouncing dots, and minimized unread count badge.",
+    "whenToUse": "When you need an Intercom/Drift-style floating support widget that overlays the current page. Best for SaaS products, marketing sites, and customer support portals.",
+    "capabilities": [
+      "floating-action-button",
+      "expand-collapse-animation",
+      "agent-header",
+      "sent-received-bubbles",
+      "quick-reply-chips",
+      "typing-indicator",
+      "unread-badge",
+      "message-input",
+      "attachment-trigger",
+      "emoji-trigger",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "chat-page"
+    ]
+  },
+  {
+    "id": "chat-threads",
+    "file": "chat-threads.tsx",
+    "description": "Threaded conversation view with main thread messages, nested reply threads with indent levels, collapse/expand controls, emoji reaction rows, reply count with participant avatars on collapsed threads, quote-reply indicators, timestamp grouping, and resolved thread badges.",
+    "whenToUse": "When users need structured, threaded discussions like GitHub Discussions or forum threads. Best for project discussions, code reviews, Q&A forums, and knowledge bases.",
+    "capabilities": [
+      "threaded-replies",
+      "collapse-expand",
+      "emoji-reactions",
+      "reply-count",
+      "participant-avatars",
+      "quote-reply",
+      "timestamp-grouping",
+      "resolved-badge",
+      "reply-input",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "chat-page"
+    ]
+  }
+]

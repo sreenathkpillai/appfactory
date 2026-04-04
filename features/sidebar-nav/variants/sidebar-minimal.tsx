@@ -1,220 +1,228 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { signOut } from "next-auth/react";
-import { cn } from "@/lib/utils";
+import * as React from "react";
 import {
-  Menu,
-  X,
-  LogOut,
-  LayoutDashboard,
-  Settings,
-} from "lucide-react";
+  House,
+  ChartBar,
+  Users,
+  Gear,
+  SignOut,
+  Stack,
+} from "@phosphor-icons/react";
+
+/* ------------------------------------------------------------------ */
+/*  Types                                                              */
+/* ------------------------------------------------------------------ */
 
 interface NavItem {
-  href: string;
   label: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon?: string;
+  href: string;
+  active?: boolean;
 }
 
-interface NavGroup {
-  label: string | null;
-  items: NavItem[];
+interface SidebarNavProps {
+  appName?: string;
+  navItems?: NavItem[];
 }
 
-interface SidebarProps {
-  user: { name?: string | null; email?: string | null };
-  role?: string;
-  navGroups: NavGroup[];
+/* ------------------------------------------------------------------ */
+/*  Icon registry                                                      */
+/* ------------------------------------------------------------------ */
+
+const ICON_MAP: Record<string, React.ElementType> = {
+  House, ChartBar, Users, Gear, SignOut, Stack,
+};
+
+function NavIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = ICON_MAP[name] ?? House;
+  return <Icon weight="regular" className={className} />;
 }
 
-/**
- * Sidebar Minimal
- *
- * Slim icon-only sidebar that expands on hover to reveal labels.
- * Tooltip labels show on icon hover when collapsed.
- * Uses Tailwind semantic tokens — no hardcoded colors.
- *
- * Required wiring:
- * - NextAuth session for user prop and signOut
- * - navGroups built from composed features
- */
-export default function SidebarMinimal({ user, role, navGroups }: SidebarProps) {
-  const pathname = usePathname();
-  const [expanded, setExpanded] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+/* ------------------------------------------------------------------ */
+/*  Defaults                                                           */
+/* ------------------------------------------------------------------ */
 
-  const handleSignOut = useCallback(() => {
-    signOut({ callbackUrl: "/login" });
-  }, []);
+const DEFAULT_ITEMS: NavItem[] = [
+  { label: "Dashboard", icon: "House", href: "/dashboard", active: true },
+  { label: "Analytics", icon: "ChartBar", href: "/analytics" },
+  { label: "Users", icon: "Users", href: "/users" },
+  { label: "Settings", icon: "Gear", href: "/settings" },
+];
 
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
-  }, []);
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
 
-  const allGroups =
-    role === "ADMIN"
-      ? [
-          ...navGroups,
-          {
-            label: "Admin",
-            items: [{ href: "/admin", label: "Admin Panel", icon: Settings }],
-          },
-        ]
-      : navGroups;
+const SPRING = "cubic-bezier(0.16,1,0.3,1)";
 
-  const flatItems = allGroups.flatMap((g) => g.items);
+const KF = `
+@keyframes dot-enter{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes tooltip-in{0%{opacity:0;transform:translateX(-6px) translateY(-50%)}100%{opacity:1;transform:translateX(0) translateY(-50%)}}`;
 
-  const sidebarContent = (
-    <div
-      data-testid="sidebar-container"
-      className={cn(
-        "flex flex-col h-full sidebar-gradient text-[var(--sidebar-text)] transition-all duration-300",
-        expanded ? "w-48" : "w-16"
-      )}
-      onMouseEnter={() => setExpanded(true)}
-      onMouseLeave={() => setExpanded(false)}
+/* ------------------------------------------------------------------ */
+/*  Sliding tooltip                                                    */
+/* ------------------------------------------------------------------ */
+
+function SlideTooltip({ label, visible }: { label: string; visible: boolean }) {
+  if (!visible) return null;
+  return (
+    <span
+      role="tooltip"
+      className={[
+        "pointer-events-none absolute left-full ml-4 top-1/2",
+        "whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium",
+        "bg-primary-900 dark:bg-primary-100",
+        "text-primary-50 dark:text-primary-900",
+        "shadow-xl",
+      ].join(" ")}
+      style={{ animation: `tooltip-in 0.25s ${SPRING} forwards` }}
     >
-      {/* Logo area */}
-      <div className="flex items-center justify-center h-14 border-b border-white/10">
-        <LayoutDashboard className="h-5 w-5 shrink-0" />
-      </div>
-
-      {/* Navigation */}
-      <nav data-testid="sidebar-nav" className="flex-1 overflow-y-auto py-4 px-2 space-y-1">
-        {flatItems.map((item) => {
-          const isActive =
-            pathname === item.href ||
-            pathname.startsWith(item.href + "/");
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={closeMobile}
-              className={cn(
-                "group relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
-                isActive
-                  ? "bg-[var(--sidebar-active)] text-white"
-                  : "text-white/60 hover:text-white hover:bg-[var(--sidebar-hover)]"
-              )}
-              title={!expanded ? item.label : undefined}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="minimal-active"
-                  className="absolute inset-0 rounded-lg bg-[var(--sidebar-active)]"
-                  transition={{
-                    type: "spring",
-                    stiffness: 350,
-                    damping: 30,
-                  }}
-                />
-              )}
-              <item.icon className="h-4 w-4 shrink-0 relative z-10" />
-              <AnimatePresence>
-                {expanded && (
-                  <motion.span
-                    initial={{ opacity: 0, width: 0 }}
-                    animate={{ opacity: 1, width: "auto" }}
-                    exit={{ opacity: 0, width: 0 }}
-                    className="relative z-10 truncate whitespace-nowrap overflow-hidden"
-                  >
-                    {item.label}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-              {/* Tooltip when collapsed */}
-              {!expanded && (
-                <span className="absolute left-full ml-2 px-2 py-1 rounded-md bg-neutral-900 text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 shadow-lg">
-                  {item.label}
-                </span>
-              )}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* Footer — sign out only */}
-      <div className="border-t border-white/10 p-2">
-        <button
-          data-testid="sidebar-signout"
-          onClick={handleSignOut}
-          className={cn(
-            "group relative flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-white/60 hover:text-white hover:bg-[var(--sidebar-hover)] transition-all"
-          )}
-          title={!expanded ? "Sign out" : undefined}
-          aria-label="Sign out"
-        >
-          <LogOut className="h-4 w-4 shrink-0" />
-          <AnimatePresence>
-            {expanded && (
-              <motion.span
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                className="truncate whitespace-nowrap overflow-hidden"
-              >
-                Sign out
-              </motion.span>
-            )}
-          </AnimatePresence>
-          {!expanded && (
-            <span className="absolute left-full ml-2 px-2 py-1 rounded-md bg-neutral-900 text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 shadow-lg">
-              Sign out
-            </span>
-          )}
-        </button>
-      </div>
-    </div>
+      {label}
+    </span>
   );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Component                                                          */
+/* ------------------------------------------------------------------ */
+
+export default function SidebarMinimal({
+  appName = "App Factory",
+  navItems = DEFAULT_ITEMS,
+}: SidebarNavProps) {
+  const [hoveredIdx, setHoveredIdx] = React.useState<number | null>(null);
+
+  const mainGroup = navItems.slice(0, 2);
+  const mgmtGroup = navItems.slice(2);
 
   return (
-    <>
-      {/* Mobile hamburger */}
-      <button
-        onClick={() => setMobileOpen(true)}
-        className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-lg glass"
-        aria-label="Open navigation menu"
+    <aside
+      data-testid="sidebar-nav"
+      className={[
+        "flex flex-col items-center h-screen w-14",
+        "py-4 shrink-0",
+        /* No background -- transparent / minimal */
+      ].join(" ")}
+    >
+      <style dangerouslySetInnerHTML={{ __html: KF }} />
+
+      {/* ---- App icon ---- */}
+      <a
+        href="/"
+        aria-label={appName}
+        className={[
+          "flex items-center justify-center w-9 h-9 rounded-xl mb-6",
+          "bg-accent-500 dark:bg-accent-400",
+          "hover:scale-105 active:scale-95",
+          "transition-transform duration-200",
+        ].join(" ")}
+        style={{ transitionTimingFunction: SPRING }}
       >
-        <Menu className="h-5 w-5" />
-      </button>
+        <Stack weight="bold" className="w-4 h-4 text-white dark:text-primary-950" />
+      </a>
 
-      {/* Mobile overlay + drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
-              onClick={closeMobile}
-            />
-            <motion.div
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed left-0 top-0 bottom-0 z-50 md:hidden"
-            >
-              <button
-                onClick={closeMobile}
-                className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/10 z-10"
-                aria-label="Close navigation menu"
-              >
-                <X className="h-4 w-4 text-white" />
-              </button>
-              {sidebarContent}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {/* ---- Main group ---- */}
+      <nav aria-label="Main navigation" className="flex flex-col items-center gap-1">
+        {mainGroup.map((item, i) => (
+          <NavButton
+            key={item.href}
+            item={item}
+            idx={i}
+            hoveredIdx={hoveredIdx}
+            onHover={setHoveredIdx}
+          />
+        ))}
+      </nav>
 
-      {/* Desktop sidebar */}
-      <div className="hidden md:block shrink-0">{sidebarContent}</div>
-    </>
+      {/* ---- Separator ---- */}
+      <div className="w-5 border-t border-primary-200 dark:border-primary-700 my-3" />
+
+      {/* ---- Management group ---- */}
+      <nav aria-label="Management" className="flex flex-col items-center gap-1">
+        {mgmtGroup.map((item, i) => (
+          <NavButton
+            key={item.href}
+            item={item}
+            idx={i + 100}
+            hoveredIdx={hoveredIdx}
+            onHover={setHoveredIdx}
+          />
+        ))}
+      </nav>
+
+      {/* ---- Spacer ---- */}
+      <div className="flex-1" />
+
+      {/* ---- Separator ---- */}
+      <div className="w-5 border-t border-primary-200 dark:border-primary-700 mb-3" />
+
+      {/* ---- Sign out ---- */}
+      <a
+        href="/logout"
+        aria-label="Sign out"
+        className={[
+          "relative flex items-center justify-center w-10 h-10 rounded-xl",
+          "text-primary-400 dark:text-primary-500",
+          "hover:text-error-500 dark:hover:text-error-400",
+          "transition-colors duration-200",
+        ].join(" ")}
+        onMouseEnter={() => setHoveredIdx(-1)}
+        onMouseLeave={() => setHoveredIdx(null)}
+      >
+        <SignOut weight="regular" className="w-5 h-5" />
+        <SlideTooltip label="Sign out" visible={hoveredIdx === -1} />
+      </a>
+    </aside>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  NavButton                                                          */
+/* ------------------------------------------------------------------ */
+
+function NavButton({
+  item,
+  idx,
+  hoveredIdx,
+  onHover,
+}: {
+  item: NavItem;
+  idx: number;
+  hoveredIdx: number | null;
+  onHover: (idx: number | null) => void;
+}) {
+  return (
+    <a
+      href={item.href}
+      aria-label={item.label}
+      aria-current={item.active ? "page" : undefined}
+      className={[
+        "relative flex items-center justify-center w-10 h-10 rounded-xl",
+        "transition-colors duration-200",
+        item.active
+          ? "text-accent-600 dark:text-accent-400"
+          : "text-primary-400 dark:text-primary-500 hover:text-primary-700 dark:hover:text-primary-200",
+      ].join(" ")}
+      onMouseEnter={() => onHover(idx)}
+      onMouseLeave={() => onHover(null)}
+    >
+      {item.icon && <NavIcon name={item.icon} className="w-5 h-5" />}
+
+      {/* Active dot indicator */}
+      {item.active && (
+        <span
+          className={[
+            "absolute -right-0.5 top-1/2 -translate-y-1/2",
+            "w-1.5 h-1.5 rounded-full",
+            "bg-accent-500 dark:bg-accent-400",
+          ].join(" ")}
+          style={{ animation: `dot-enter 0.4s ${SPRING} forwards` }}
+          aria-hidden="true"
+        />
+      )}
+
+      <SlideTooltip label={item.label} visible={hoveredIdx === idx} />
+    </a>
   );
 }

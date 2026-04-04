@@ -1,0 +1,26 @@
+{
+  "id": "user-profile",
+  "name": "User Profile Page",
+  "version": "1.0.0",
+  "description": "User profile page with avatar, bio, activity history, and social information display.",
+  "useCases": ["I need a user profile page", "I need to show user details", "I need a public profile", "I need an account page"],
+  "keywords": ["profile", "user", "account", "avatar", "bio", "activity"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["auth-login"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/profile/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/profile"],
+    "components": [],
+    "navItems": [{"label": "Profile", "icon": "User", "href": "/profile", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

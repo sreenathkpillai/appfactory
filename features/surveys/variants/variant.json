@@ -1,0 +1,63 @@
+[
+  {
+    "id": "survey-builder",
+    "file": "survey-builder.tsx",
+    "description": "Survey/form builder with drag-handle reordering, six question types (short text, long text, multiple choice, checkbox, rating, NPS), inline option editing for choice questions, required toggles, preview mode toggle, and publish with active/draft status.",
+    "whenToUse": "When you need an admin-facing survey creation tool. Best for feedback platforms, HR tools, customer research apps, or any product that lets users build custom forms.",
+    "capabilities": [
+      "drag-reorder",
+      "question-types",
+      "inline-editing",
+      "required-toggle",
+      "preview-mode",
+      "publish-toggle",
+      "add-remove-options",
+      "delete-question",
+      "survey-metadata"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["surveys-page"]
+  },
+  {
+    "id": "survey-respond",
+    "file": "survey-respond.tsx",
+    "description": "Survey response form with progress bar, one-at-a-time or scrollable mode, question rendering by type (text inputs, radio, checkboxes, star rating, NPS 0-10 scale), inline validation, previous/next navigation, submit with loading state, and completion screen.",
+    "whenToUse": "When you need a respondent-facing survey form. Best for customer feedback collection, employee pulse surveys, or any app collecting structured user input.",
+    "capabilities": [
+      "progress-bar",
+      "question-navigation",
+      "text-input",
+      "radio-buttons",
+      "checkboxes",
+      "star-rating",
+      "nps-scale",
+      "inline-validation",
+      "loading-state",
+      "completion-screen",
+      "anonymous-toggle"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["surveys-page"]
+  },
+  {
+    "id": "survey-results",
+    "file": "survey-results.tsx",
+    "description": "Survey results dashboard with response count and completion rate cards, per-question bar charts for choice questions, average displays for ratings, NPS score with detractor/passive/promoter breakdown, response timeline chart, individual response viewer, and CSV export.",
+    "whenToUse": "When you need to visualize and analyze survey responses. Best for admin dashboards, research analysis tools, or any product needing survey analytics.",
+    "capabilities": [
+      "response-metrics",
+      "bar-charts",
+      "nps-breakdown",
+      "response-timeline",
+      "individual-responses",
+      "csv-export",
+      "date-filter",
+      "completion-rate"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["surveys-page"]
+  }
+]

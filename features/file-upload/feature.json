@@ -1,0 +1,26 @@
+{
+  "id": "file-upload",
+  "name": "File Upload",
+  "version": "1.0.0",
+  "description": "File upload components with drag-and-drop, progress tracking, preview, and multi-file support.",
+  "useCases": ["I need file uploads", "I need drag and drop", "I need image uploads", "I need document uploads"],
+  "keywords": ["upload", "file", "drag-drop", "dropzone", "image", "document", "attachment"],
+  "category": "ui",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/components/file-upload.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": [],
+    "components": ["FileUpload"],
+    "navItems": []
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

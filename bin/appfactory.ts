@@ -1,7 +1,6 @@
 #!/usr/bin/env npx tsx
 import { Command } from "commander";
 import { resolve } from "node:path";
-import { generate } from "../src/index.js";
 import { loadComposeConfig } from "../src/compose/compose-config.js";
 import { loadCatalog } from "../src/compose/catalog.js";
 import { resolve as resolveFeatures, type FeatureSelection } from "../src/compose/resolver.js";
@@ -20,25 +19,8 @@ const program = new Command();
 
 program
   .name("appfactory")
-  .description("Generate Next.js apps — from YAML config (generate) or component library (compose)")
-  .version("1.0.0");
-
-program
-  .command("generate")
-  .description("Generate a new project from config")
-  .requiredOption("-c, --config <path>", "Path to YAML config file")
-  .option("-o, --output <dir>", "Output directory", ".")
-  .action(async (opts: { config: string; output: string }) => {
-    try {
-      await generate({
-        configPath: resolve(opts.config),
-        outputDir: resolve(opts.output),
-      });
-    } catch (err) {
-      console.error("\n  Error:", err instanceof Error ? err.message : err);
-      process.exit(1);
-    }
-  });
+  .description("Compose Next.js apps from the component library")
+  .version("2.0.0");
 
 program
   .command("compose")
@@ -49,18 +31,15 @@ program
     try {
       setTotalSteps(8);
 
-      // 1. Load compose config
       step("Loading compose config");
       const config = await loadComposeConfig(resolve(opts.config));
       success(`App: ${config.app.name} (${config.app.slug})`);
       info(`Features requested: ${config.features.length}`);
 
-      // 2. Load feature catalog
       step("Loading feature catalog");
       const catalog = await loadCatalog();
       success(`Catalog loaded: ${catalog.features.length} features available`);
 
-      // 3. Convert config features to FeatureSelection[]
       step("Mapping feature selections");
       const selections: FeatureSelection[] = config.features.map((f) => ({
         featureId: f.feature,
@@ -70,7 +49,6 @@ program
       }));
       success(`${selections.length} feature selections mapped`);
 
-      // 4. Resolve dependencies
       step("Resolving dependencies");
       const plan = await resolveFeatures(selections, catalog);
       success(`Resolved: ${plan.orderedFeatures.length} features (dependency order)`);
@@ -84,7 +62,6 @@ program
         warn(w);
       }
 
-      // 5. Assemble project
       step("Assembling project");
       const outputDir = resolve(opts.output);
       const result = await assemble({
@@ -98,17 +75,14 @@ program
       success(`Project assembled at ${result.projectDir}`);
       info(`${result.filesWritten} files written`);
 
-      // 6. Install dependencies
       step("Installing dependencies");
       await exec("pnpm install", { cwd: result.projectDir });
       success("Dependencies installed");
 
-      // 7. Generate Prisma client
       step("Generating Prisma client");
       await exec("pnpm exec prisma generate", { cwd: result.projectDir });
       success("Prisma client generated");
 
-      // 8. Print summary
       step("Done");
       const aiComponents = result.manifest.components.filter((c) => !c.contextReady);
       const readyComponents = result.manifest.components.filter((c) => c.contextReady);

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "reports-dashboard",
+    "file": "reports-dashboard.tsx",
+    "description": "Report builder dashboard with grid of saved reports (Revenue Summary, User Growth, Churn Analysis, Feature Usage, Support Metrics, Sales Pipeline), each showing type icon, last generated date, frequency badge, and status. Inline create-report builder with name, data source, date range, metrics checkboxes, and chart type selector. Quick actions (run, schedule, duplicate, delete) on hover. Recent exports list with format badges and download buttons.",
+    "whenToUse": "When you need a central hub for managing reports — creating new ones, viewing saved reports, and accessing recent exports. Best for admin panels, business dashboards, or data-heavy SaaS products.",
+    "capabilities": [
+      "saved-report-grid",
+      "report-status-badges",
+      "inline-report-builder",
+      "frequency-badges",
+      "quick-actions",
+      "recent-exports-list",
+      "format-icons",
+      "download-buttons",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["reports-page"]
+  },
+  {
+    "id": "reports-viewer",
+    "file": "reports-viewer.tsx",
+    "description": "Interactive report viewer with KPI summary row (animated count-up, trend arrows), hand-drawn SVG line/bar/area chart with draw-in animation, chart type toggle, sortable data table, export bar (CSV/PDF/XLSX), print layout toggle, and click-to-annotate chart interaction.",
+    "whenToUse": "When users need to view and interact with a specific report — examining KPIs, switching chart types, sorting data, exporting results, or annotating data points. Best for detailed report consumption.",
+    "capabilities": [
+      "kpi-cards",
+      "animated-count-up",
+      "trend-arrows",
+      "svg-line-chart",
+      "svg-bar-chart",
+      "svg-area-chart",
+      "chart-type-toggle",
+      "sortable-table",
+      "csv-export",
+      "pdf-export",
+      "xlsx-export",
+      "print-layout",
+      "chart-annotations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["reports-page"]
+  },
+  {
+    "id": "reports-scheduled",
+    "file": "reports-scheduled.tsx",
+    "description": "Scheduled reports management with table of scheduled reports showing name, frequency badge (daily/weekly/monthly), next run, recipient avatar group, and enable/disable toggle. Expandable inline editor with frequency picker, time selector, and recipient list. Run history with status indicators and download links. Mini calendar sidebar showing upcoming scheduled runs.",
+    "whenToUse": "When users need to manage automated report schedules — setting frequencies, managing recipients, reviewing run history, and monitoring upcoming runs. Best for teams with regular reporting needs.",
+    "capabilities": [
+      "schedule-table",
+      "frequency-badges",
+      "recipient-avatars",
+      "enable-disable-toggle",
+      "inline-schedule-editor",
+      "run-history",
+      "download-links",
+      "mini-calendar",
+      "upcoming-runs-list",
+      "expandable-rows"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["reports-page"]
+  }
+]

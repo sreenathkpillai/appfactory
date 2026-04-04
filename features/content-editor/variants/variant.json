@@ -1,0 +1,68 @@
+[
+  {
+    "id": "editor-block",
+    "file": "editor-block.tsx",
+    "description": "Block-based editor (Notion-style) with draggable content blocks, slash command menu, inline formatting toolbar on text selection, block type selector, and auto-save indicator. Supports headings, paragraphs, lists, quotes, dividers, image placeholders, and code blocks.",
+    "whenToUse": "When users need a modern, Notion-style editing experience with flexible content blocks. Best for knowledge bases, documentation platforms, wiki systems, and content management.",
+    "capabilities": [
+      "content-blocks",
+      "slash-command-menu",
+      "inline-formatting-bar",
+      "block-toolbar",
+      "drag-reorder",
+      "add-block-between",
+      "word-count",
+      "reading-time",
+      "auto-save-indicator",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["editor-page"]
+  },
+  {
+    "id": "editor-markdown",
+    "file": "editor-markdown.tsx",
+    "description": "Split-pane Markdown editor with live preview, line numbers, syntax toolbar, sync scroll, full-screen toggle, and copy buttons. Left pane is a monospace code editor, right pane renders styled HTML preview.",
+    "whenToUse": "When users prefer writing in Markdown with instant visual feedback. Best for developer documentation, README editors, blog post authoring, and technical writing tools.",
+    "capabilities": [
+      "split-pane-layout",
+      "live-preview",
+      "line-numbers",
+      "syntax-toolbar",
+      "sync-scroll",
+      "full-screen-toggle",
+      "copy-markdown",
+      "copy-html",
+      "character-word-line-counts",
+      "view-mode-toggles",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["editor-page"]
+  },
+  {
+    "id": "editor-wysiwyg",
+    "file": "editor-wysiwyg.tsx",
+    "description": "WYSIWYG rich text editor with floating toolbar on selection, fixed toolbar at top, heading dropdown, alignment controls, table insertion, image placeholders with captions, undo/redo, HTML source toggle, and publish status workflow (Draft/Review/Published).",
+    "whenToUse": "When non-technical users need a familiar word-processor style editing experience. Best for blog platforms, email composers, marketing content tools, and general CMS applications.",
+    "capabilities": [
+      "floating-toolbar",
+      "fixed-toolbar",
+      "heading-dropdown",
+      "alignment-controls",
+      "list-controls",
+      "table-insertion",
+      "image-with-caption",
+      "undo-redo",
+      "html-source-view",
+      "publish-status-workflow",
+      "author-metadata",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["editor-page"]
+  }
+]

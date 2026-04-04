@@ -1,0 +1,66 @@
+[
+  {
+    "id": "search-spotlight",
+    "file": "search-spotlight.tsx",
+    "description": "macOS Spotlight-style centered modal dialog with backdrop blur, grouped results (Recent, Pages, People, Actions), arrow key navigation with highlighted active result, loading skeleton, and empty state. Input features magnifying glass icon and keyboard shortcut hint.",
+    "whenToUse": "When users need a fast, focused search experience that overlays the current view. Best for productivity apps, SaaS dashboards, and developer tools where keyboard-first interaction is valued.",
+    "capabilities": [
+      "modal-dialog",
+      "backdrop-blur",
+      "grouped-results",
+      "keyboard-navigation",
+      "loading-skeleton",
+      "empty-state",
+      "shortcut-hints",
+      "cmd-k-trigger",
+      "spring-animations"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "search-dialog"
+    ]
+  },
+  {
+    "id": "search-sidebar",
+    "file": "search-sidebar.tsx",
+    "description": "Slide-in search panel from left edge with persistent input, filter tabs (All, Pages, Users, Settings), scrollable result list with match emphasis highlighting, recent searches section, and clear history button.",
+    "whenToUse": "When users need a persistent, explorable search experience with filtering. Best for documentation sites, admin panels, and content-heavy apps where users browse and refine results.",
+    "capabilities": [
+      "slide-panel",
+      "filter-tabs",
+      "match-highlighting",
+      "recent-searches",
+      "clear-history",
+      "scrollable-results",
+      "type-icons",
+      "spring-animations"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "search-dialog"
+    ]
+  },
+  {
+    "id": "search-inline",
+    "file": "search-inline.tsx",
+    "description": "Expandable inline search bar that starts as a compact icon in the nav area, expands to a full search input on click with smooth transition, and shows a dropdown with results, quick actions, and recent/suggested items. Collapses on blur or escape.",
+    "whenToUse": "When search should be embedded in the navigation without overlaying content. Best for e-commerce, marketing sites, and apps where search is secondary but always accessible.",
+    "capabilities": [
+      "expandable-input",
+      "dropdown-results",
+      "quick-actions",
+      "recent-suggestions",
+      "collapse-on-blur",
+      "compact-icon-state",
+      "smooth-transitions",
+      "spring-animations"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "search-dialog"
+    ]
+  }
+]

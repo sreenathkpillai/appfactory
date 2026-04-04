@@ -1,0 +1,70 @@
+[
+  {
+    "id": "webhooks-list",
+    "file": "webhooks-list.tsx",
+    "description": "Webhook endpoints management with expandable rows showing full URL, masked signing secret, subscribed events, failure logs, status indicators (active/failing/disabled), delivery success rate badges, inline add-webhook form with event multi-select, and test ping with animation.",
+    "whenToUse": "When you need a primary webhook management interface for creating, inspecting, testing, and deleting webhook endpoints. Best for developer settings, integration dashboards, and API management consoles.",
+    "capabilities": [
+      "endpoint-list",
+      "expandable-detail",
+      "masked-secret",
+      "event-subscriptions",
+      "status-indicators",
+      "failure-log",
+      "success-rate-badge",
+      "inline-create-form",
+      "test-ping-animation",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["webhooks-page"]
+  },
+  {
+    "id": "webhooks-logs",
+    "file": "webhooks-logs.tsx",
+    "description": "Webhook delivery log viewer with sortable table, status code color coding (2xx/4xx/5xx), expandable rows showing full request/response headers and bodies in monospace, filters by endpoint, event type, and status, retry button for failed deliveries, auto-refresh toggle with countdown, and paginated results.",
+    "whenToUse": "When you need to monitor webhook delivery history, debug failed deliveries, or audit event delivery. Best for operations dashboards, developer debugging tools, and delivery monitoring panels.",
+    "capabilities": [
+      "delivery-table",
+      "status-code-colors",
+      "expandable-request-response",
+      "endpoint-filter",
+      "event-filter",
+      "status-filter",
+      "retry-failed",
+      "auto-refresh-countdown",
+      "pagination",
+      "duration-grading",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["webhooks-logs-page"]
+  },
+  {
+    "id": "webhooks-events",
+    "file": "webhooks-events.tsx",
+    "description": "Event catalog and webhook builder with collapsible category groups (Users, Payments, Content, System), subscribe toggles per event, event detail panel with full JSON payload preview, endpoint selector, send-test-event with ping animation, recently fired events timeline, and copy event name/payload buttons.",
+    "whenToUse": "When you need an event discovery and subscription interface for webhook configuration. Best for developer portals, API documentation pages, and webhook builder UIs.",
+    "capabilities": [
+      "event-catalog",
+      "collapsible-categories",
+      "subscribe-toggles",
+      "event-detail-panel",
+      "json-payload-preview",
+      "endpoint-selector",
+      "send-test-event",
+      "recently-fired-timeline",
+      "copy-event-name",
+      "copy-payload",
+      "dark-mode",
+      "staggered-animations"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["webhooks-events-page"]
+  }
+]

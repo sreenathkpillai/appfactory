@@ -1,0 +1,26 @@
+{
+  "id": "calendar",
+  "name": "Calendar",
+  "version": "1.0.0",
+  "description": "Calendar and scheduling views for managing events, meetings, deadlines, and personal tasks.",
+  "useCases": ["I need a calendar", "I need scheduling", "I need event management", "I need an agenda view"],
+  "keywords": ["calendar", "schedule", "events", "meetings", "agenda", "planner", "booking"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/calendar/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/calendar"],
+    "components": [],
+    "navItems": [{"label": "Calendar", "icon": "CalendarBlank", "href": "/calendar", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

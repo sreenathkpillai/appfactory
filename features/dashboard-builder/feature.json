@@ -1,0 +1,50 @@
+{
+  "id": "dashboard-builder",
+  "name": "Dashboard Builder",
+  "version": "1.0.0",
+  "description": "Interactive drag-and-drop dashboard builder with grid layout, pre-built templates, and a categorized widget library. Users create custom dashboards by selecting templates or composing widgets from a palette.",
+  "useCases": [
+    "I need a customizable dashboard that users can configure",
+    "I need a drag-and-drop dashboard builder",
+    "I need pre-built dashboard templates",
+    "I need a widget library for dashboard components",
+    "I need users to create their own dashboard layouts",
+    "I need a Grafana-style grid dashboard editor"
+  ],
+  "keywords": ["dashboard", "builder", "drag-drop", "grid", "widgets", "templates", "customizable", "layout", "editor"],
+  "category": "page",
+  "requires": ["core-nextjs", "auth-credentials", "design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/app/(portal)/dashboard-builder/page.tsx",
+      "src/app/(portal)/dashboard-builder/builder-client.tsx"
+    ],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/dashboard-builder"],
+    "components": [],
+    "navItems": [
+      {
+        "href": "/dashboard-builder",
+        "label": "Dashboard Builder",
+        "icon": "SquaresFour",
+        "group": "Main"
+      }
+    ]
+  },
+  "parameters": {
+    "appName": {
+      "type": "string",
+      "description": "Application name displayed in the builder header",
+      "required": true
+    }
+  },
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": true,
+  "serverDir": "server"
+}

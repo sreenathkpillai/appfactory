@@ -1,0 +1,26 @@
+{
+  "id": "comments",
+  "name": "Comments & Feedback",
+  "version": "1.0.0",
+  "description": "Comment threads, inline annotations, and feedback/review widgets for user engagement and collaboration.",
+  "useCases": ["I need comments", "I need feedback", "I need annotations", "I need reviews", "I need a rating system", "I need threaded discussions"],
+  "keywords": ["comments", "feedback", "annotations", "reviews", "ratings", "threads", "replies", "stars"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/comments/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/comments"],
+    "components": [],
+    "navItems": [{"label": "Comments", "icon": "ChatTeardropDots", "href": "/comments", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

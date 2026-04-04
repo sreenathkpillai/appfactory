@@ -1,395 +1,398 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import * as React from "react";
+import {
+  MagnifyingGlass,
+  Plus,
+  PencilSimple,
+  TrashSimple,
+  FunnelSimple,
+  CaretUpDown,
+  Check,
+  CaretLeft,
+  CaretRight,
+  Export,
+  X,
+} from "@phosphor-icons/react";
 
-/**
- * Table View CRUD Variant
- *
- * Traditional data table with sortable columns, row actions, pagination,
- * and a modal form for creating/editing records. Responsive horizontal scroll on mobile.
- * Uses Tailwind semantic tokens — no hardcoded colors.
- *
- * Required wiring:
- * - Server component passes items, modelName, modelSlug, fields as props
- * - API routes at /api/{modelSlug} for CRUD operations
- */
-
-interface FieldConfig {
-  name: string;
-  label: string;
-  type: "text" | "number" | "boolean" | "date" | "select";
-  required?: boolean;
-  options?: string[];
-}
+/* ------------------------------------------------------------------ */
+/*  Types                                                              */
+/* ------------------------------------------------------------------ */
 
 interface CrudPageProps {
-  items: Record<string, unknown>[];
-  modelName: string;
-  modelSlug: string;
-  fields: FieldConfig[];
-  onDelete?: (id: string) => void;
+  modelName?: string;
+  modelNamePlural?: string;
 }
 
-type SortDirection = "asc" | "desc";
+type SortDir = "asc" | "desc" | null;
 
-export default function TableViewCrud({
-  items: initialItems,
-  modelName,
-  modelSlug,
-  fields,
+/* ------------------------------------------------------------------ */
+/*  Animation                                                          */
+/* ------------------------------------------------------------------ */
+
+const SPRING = "cubic-bezier(0.16,1,0.3,1)";
+
+const KF = `
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{0%{opacity:0;max-height:0}100%{opacity:1;max-height:200px}}
+@keyframes scaleIn{0%{opacity:0;transform:scale(0.95)}100%{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes checkPop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}`;
+
+/* ------------------------------------------------------------------ */
+/*  Demo data                                                          */
+/* ------------------------------------------------------------------ */
+
+const COLUMNS = ["Name", "Status", "Category", "Value", "Updated"] as const;
+
+const ROWS = [
+  { id: 1, name: "Aria Nakamura", status: "Active", category: "Enterprise", value: "$12,480", updated: "2 hours ago" },
+  { id: 2, name: "Tomás Herrera", status: "Pending", category: "Starter", value: "$3,210", updated: "5 hours ago" },
+  { id: 3, name: "Ife Okonkwo", status: "Active", category: "Pro", value: "$8,740", updated: "1 day ago" },
+  { id: 4, name: "Lena Johansson", status: "Inactive", category: "Enterprise", value: "$21,300", updated: "3 days ago" },
+  { id: 5, name: "Ravi Patel", status: "Active", category: "Pro", value: "$6,590", updated: "4 days ago" },
+  { id: 6, name: "Camille Dubois", status: "Pending", category: "Starter", value: "$1,870", updated: "1 week ago" },
+];
+
+const STATUS_COLORS: Record<string, string> = {
+  Active: "bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300",
+  Pending: "bg-secondary-100 text-secondary-700 dark:bg-secondary-900/40 dark:text-secondary-300",
+  Inactive: "bg-primary-100 text-primary-500 dark:bg-primary-800 dark:text-primary-400",
+};
+
+const CATEGORIES = ["All", "Enterprise", "Pro", "Starter"];
+
+/* ------------------------------------------------------------------ */
+/*  Component                                                          */
+/* ------------------------------------------------------------------ */
+
+export default function CrudTableView({
+  modelName = "{{MODEL_NAME}}",
+  modelNamePlural = "{{MODEL_NAME_PLURAL}}",
 }: CrudPageProps) {
-  const [items, setItems] = useState(initialItems);
-  const [sortField, setSortField] = useState<string | null>(null);
-  const [sortDir, setSortDir] = useState<SortDirection>("asc");
-  const [showForm, setShowForm] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [formData, setFormData] = useState<Record<string, unknown>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [page, setPage] = useState(0);
+  const [search, setSearch] = React.useState("");
+  const [sortCol, setSortCol] = React.useState<string | null>(null);
+  const [sortDir, setSortDir] = React.useState<SortDir>(null);
+  const [selected, setSelected] = React.useState<Set<number>>(new Set());
+  const [filterOpen, setFilterOpen] = React.useState(false);
+  const [activeFilter, setActiveFilter] = React.useState("All");
+  const [page, setPage] = React.useState(1);
+  const [expandedRow, setExpandedRow] = React.useState<number | null>(null);
+  const perPage = 5;
 
-  const pageSize = 10;
-
-  const sortedItems = [...items].sort((a, b) => {
-    if (!sortField) return 0;
-    const aVal = String(a[sortField] ?? "");
-    const bVal = String(b[sortField] ?? "");
-    const cmp = aVal.localeCompare(bVal, undefined, { numeric: true });
-    return sortDir === "asc" ? cmp : -cmp;
+  const filtered = ROWS.filter((r) => {
+    const matchSearch = r.name.toLowerCase().includes(search.toLowerCase());
+    const matchFilter = activeFilter === "All" || r.category === activeFilter;
+    return matchSearch && matchFilter;
   });
 
-  const totalPages = Math.max(1, Math.ceil(sortedItems.length / pageSize));
-  const pagedItems = sortedItems.slice(page * pageSize, (page + 1) * pageSize);
+  const sorted = [...filtered].sort((a, b) => {
+    if (!sortCol || !sortDir) return 0;
+    const key = sortCol.toLowerCase() as keyof typeof a;
+    const av = String(a[key] ?? ""), bv = String(b[key] ?? "");
+    return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
 
-  const handleSort = (field: string) => {
-    if (sortField === field) {
-      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+  const totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
+  const pageRows = sorted.slice((page - 1) * perPage, page * perPage);
+  const allSelected = pageRows.length > 0 && pageRows.every((r) => selected.has(r.id));
+
+  function toggleSort(col: string) {
+    if (sortCol === col) {
+      setSortDir(sortDir === "asc" ? "desc" : sortDir === "desc" ? null : "asc");
+      if (sortDir === "desc") setSortCol(null);
     } else {
-      setSortField(field);
+      setSortCol(col);
       setSortDir("asc");
     }
-  };
+  }
 
-  const openCreate = () => {
-    setEditingId(null);
-    setFormData({});
-    setError(null);
-    setShowForm(true);
-  };
+  function toggleAll() {
+    if (allSelected) setSelected(new Set());
+    else setSelected(new Set(pageRows.map((r) => r.id)));
+  }
 
-  const openEdit = (item: Record<string, unknown>) => {
-    setEditingId(item.id as string);
-    const data: Record<string, unknown> = {};
-    for (const f of fields) {
-      data[f.name] = item[f.name] ?? "";
-    }
-    setFormData(data);
-    setError(null);
-    setShowForm(true);
-  };
-
-  const handleFieldChange = (name: string, value: unknown) => {
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      setIsSubmitting(true);
-      setError(null);
-
-      try {
-        const url = editingId
-          ? `/api/${modelSlug}/${editingId}`
-          : `/api/${modelSlug}`;
-        const method = editingId ? "PUT" : "POST";
-
-        const res = await fetch(url, {
-          method,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        });
-
-        if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          throw new Error(body.error || `Failed to ${editingId ? "update" : "create"} ${modelName}`);
-        }
-
-        const saved = await res.json();
-
-        if (editingId) {
-          setItems((prev) => prev.map((it) => (it.id === editingId ? saved : it)));
-        } else {
-          setItems((prev) => [saved, ...prev]);
-        }
-
-        setShowForm(false);
-        setEditingId(null);
-        setFormData({});
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "An error occurred");
-      } finally {
-        setIsSubmitting(false);
-      }
-    },
-    [editingId, formData, modelSlug, modelName]
-  );
-
-  const handleDelete = useCallback(
-    async (id: string) => {
-      if (!confirm(`Delete this ${modelName}?`)) return;
-      try {
-        const res = await fetch(`/api/${modelSlug}/${id}`, { method: "DELETE" });
-        if (!res.ok) throw new Error("Delete failed");
-        setItems((prev) => prev.filter((it) => it.id !== id));
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Delete failed");
-      }
-    },
-    [modelSlug, modelName]
-  );
+  function toggleOne(id: number) {
+    const next = new Set(selected);
+    next.has(id) ? next.delete(id) : next.add(id);
+    setSelected(next);
+  }
 
   return (
-    <div className="w-full space-y-4" data-testid="crud-container">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-text-primary">{modelName}s</h1>
-          <p className="mt-1 text-sm text-text-secondary">
-            {items.length} record{items.length !== 1 ? "s" : ""}
-          </p>
+    <div
+      data-testid="crud-page"
+      className="min-h-screen bg-primary-50 dark:bg-primary-950 px-4 py-8 sm:px-6 lg:px-8"
+    >
+      <style dangerouslySetInnerHTML={{ __html: KF }} />
+
+      {/* Atmospheric mesh */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-accent-500/[0.04] dark:bg-accent-400/[0.03] blur-3xl" />
+        <div className="absolute bottom-[-15%] left-[-5%] w-[500px] h-[500px] rounded-full bg-secondary-500/[0.04] dark:bg-secondary-400/[0.03] blur-3xl" />
+      </div>
+
+      <div className="mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="flex items-end justify-between mb-6" style={{ animation: `fadeInUp 0.5s ${SPRING} both` }}>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-primary-900 dark:text-primary-50">
+              {modelNamePlural}
+            </h1>
+            <p className="mt-1 text-sm text-primary-500 dark:text-primary-400">
+              Manage your {modelNamePlural.toLowerCase()} records
+            </p>
+          </div>
+          <button
+            className="inline-flex items-center gap-2 rounded-lg bg-tertiary-500 hover:bg-tertiary-600 text-white px-4 py-2.5 text-sm font-medium shadow-sm hover:shadow-md transition-all duration-300"
+            style={{ transitionTimingFunction: SPRING }}
+            aria-label={`Add new ${modelName}`}
+          >
+            <Plus weight="bold" className="w-4 h-4" />
+            Add {modelName}
+          </button>
         </div>
-        <button
-          data-testid="crud-add-btn"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
+
+        {/* Toolbar */}
+        <div
+          className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4"
+          style={{ animation: `fadeInUp 0.5s ${SPRING} 80ms both` }}
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          New {modelName}
-        </button>
-      </div>
+          <div className="relative flex-1">
+            <MagnifyingGlass weight="regular" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+              placeholder={`Search ${modelNamePlural.toLowerCase()}...`}
+              className="w-full rounded-lg border border-primary-200 dark:border-primary-700 bg-white/70 dark:bg-primary-900/60 backdrop-blur-sm pl-10 pr-4 py-2.5 text-sm text-primary-800 dark:text-primary-100 placeholder:text-primary-400 focus:outline-none focus:ring-2 focus:ring-accent-500/30 focus:border-accent-500 transition-all duration-200"
+              aria-label="Search records"
+            />
+          </div>
 
-      {/* Error */}
-      {error && (
-        <div className="rounded-lg bg-error/10 border border-error/20 px-4 py-3 text-sm text-error">
-          {error}
-        </div>
-      )}
-
-      {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-border">
-        <table className="w-full text-left text-sm" data-testid="crud-table">
-          <thead>
-            <tr className="border-b border-border bg-surface-hover">
-              {fields.map((f) => (
-                <th
-                  key={f.name}
-                  className="cursor-pointer select-none px-4 py-3 font-medium text-text-secondary transition-colors hover:text-text-primary"
-                  onClick={() => handleSort(f.name)}
-                >
-                  <span className="inline-flex items-center gap-1">
-                    {f.label}
-                    {sortField === f.name && (
-                      <svg
-                        className={`h-3.5 w-3.5 transition-transform ${sortDir === "desc" ? "rotate-180" : ""}`}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-                      </svg>
-                    )}
-                  </span>
-                </th>
-              ))}
-              <th className="px-4 py-3 text-right font-medium text-text-secondary">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {pagedItems.length === 0 ? (
-              <tr>
-                <td colSpan={fields.length + 1} className="px-4 py-12 text-center text-text-muted">
-                  No {modelName.toLowerCase()}s yet. Create your first one.
-                </td>
-              </tr>
-            ) : (
-              pagedItems.map((item) => (
-                <tr
-                  key={item.id as string}
-                  data-testid="crud-row"
-                  className="bg-surface transition-colors hover:bg-surface-hover"
-                >
-                  {fields.map((f) => (
-                    <td key={f.name} className="px-4 py-3 text-text-primary">
-                      {f.type === "boolean"
-                        ? item[f.name]
-                          ? "Yes"
-                          : "No"
-                        : f.type === "date" && item[f.name]
-                          ? new Date(item[f.name] as string).toLocaleDateString()
-                          : String(item[f.name] ?? "—")}
-                    </td>
-                  ))}
-                  <td className="px-4 py-3 text-right">
-                    <div className="inline-flex items-center gap-1">
-                      <button
-                        onClick={() => openEdit(item)}
-                        className="rounded-md p-1.5 text-text-secondary transition-colors hover:bg-surface-hover hover:text-text-primary"
-                        aria-label="Edit"
-                      >
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
-                        </svg>
-                      </button>
-                      <button
-                        data-testid="crud-delete-btn"
-                        onClick={() => handleDelete(item.id as string)}
-                        className="rounded-md p-1.5 text-text-secondary transition-colors hover:bg-error/10 hover:text-error"
-                        aria-label="Delete"
-                      >
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                        </svg>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))
+          <div className="relative">
+            <button
+              onClick={() => setFilterOpen(!filterOpen)}
+              className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
+                activeFilter !== "All"
+                  ? "border-accent-300 bg-accent-50 text-accent-700 dark:border-accent-700 dark:bg-accent-900/30 dark:text-accent-300"
+                  : "border-primary-200 dark:border-primary-700 bg-white/70 dark:bg-primary-900/60 text-primary-600 dark:text-primary-300"
+              }`}
+              aria-expanded={filterOpen}
+              aria-label="Filter records"
+            >
+              <FunnelSimple weight="bold" className="w-4 h-4" />
+              {activeFilter === "All" ? "Filter" : activeFilter}
+            </button>
+            {filterOpen && (
+              <div
+                className="absolute right-0 top-full mt-2 w-44 rounded-lg border border-primary-200 dark:border-primary-700 bg-white dark:bg-primary-900 shadow-lg py-1 z-20"
+                style={{ animation: `scaleIn 0.2s ${SPRING} both`, transformOrigin: "top right" }}
+                role="listbox"
+                aria-label="Category filter"
+              >
+                {CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    role="option"
+                    aria-selected={activeFilter === cat}
+                    onClick={() => { setActiveFilter(cat); setFilterOpen(false); setPage(1); }}
+                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-primary-700 dark:text-primary-200 hover:bg-primary-50 dark:hover:bg-primary-800 transition-colors"
+                  >
+                    {activeFilter === cat && <Check weight="bold" className="w-3.5 h-3.5 text-accent-500" style={{ animation: `checkPop 0.3s ${SPRING}` }} />}
+                    <span className={activeFilter !== cat ? "pl-5.5" : ""}>{cat}</span>
+                  </button>
+                ))}
+              </div>
             )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm">
-          <p className="text-text-muted">
-            Page {page + 1} of {totalPages}
-          </p>
-          <div className="flex gap-1">
-            <button
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-              disabled={page === 0}
-              className="rounded-md border border-border px-3 py-1.5 text-text-secondary transition-colors hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              Previous
-            </button>
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              disabled={page >= totalPages - 1}
-              className="rounded-md border border-border px-3 py-1.5 text-text-secondary transition-colors hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              Next
-            </button>
           </div>
         </div>
-      )}
 
-      {/* Modal Form */}
-      {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-xl border border-border bg-surface p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-text-primary">
-                {editingId ? `Edit ${modelName}` : `New ${modelName}`}
-              </h2>
-              <button
-                onClick={() => setShowForm(false)}
-                className="rounded-md p-1 text-text-muted transition-colors hover:text-text-primary"
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+        {/* Bulk actions */}
+        {selected.size > 0 && (
+          <div
+            className="flex items-center gap-3 mb-3 px-4 py-2.5 rounded-lg bg-accent-50 dark:bg-accent-900/20 border border-accent-200 dark:border-accent-800"
+            style={{ animation: `slideDown 0.3s ${SPRING} both` }}
+            role="toolbar"
+            aria-label="Bulk actions"
+          >
+            <span className="text-sm font-medium text-accent-700 dark:text-accent-300">{selected.size} selected</span>
+            <div className="h-4 w-px bg-accent-200 dark:bg-accent-700" />
+            <button className="inline-flex items-center gap-1.5 text-sm text-primary-600 dark:text-primary-300 hover:text-error-600 dark:hover:text-error-400 transition-colors">
+              <TrashSimple weight="bold" className="w-3.5 h-3.5" /> Delete
+            </button>
+            <button className="inline-flex items-center gap-1.5 text-sm text-primary-600 dark:text-primary-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+              <Export weight="bold" className="w-3.5 h-3.5" /> Export
+            </button>
+            <button onClick={() => setSelected(new Set())} className="ml-auto text-primary-400 hover:text-primary-600 dark:hover:text-primary-300 transition-colors" aria-label="Clear selection">
+              <X weight="bold" className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Table */}
+        <div
+          className="rounded-xl border border-primary-200/60 dark:border-primary-800/60 bg-white/70 dark:bg-primary-900/50 backdrop-blur-sm overflow-hidden shadow-sm"
+          style={{ animation: `fadeInUp 0.5s ${SPRING} 160ms both` }}
+        >
+          {sorted.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-20 px-4">
+              <svg width="120" height="100" viewBox="0 0 120 100" fill="none" className="mb-6 opacity-60">
+                <rect x="10" y="20" width="100" height="70" rx="8" className="stroke-primary-300 dark:stroke-primary-600" strokeWidth="2" strokeDasharray="6 4" />
+                <circle cx="60" cy="45" r="12" className="stroke-primary-300 dark:stroke-primary-600" strokeWidth="2" />
+                <path d="M55 45h10M60 40v10" className="stroke-primary-400 dark:stroke-primary-500" strokeWidth="2" strokeLinecap="round" />
+                <rect x="35" y="65" width="50" height="6" rx="3" className="fill-primary-200 dark:fill-primary-700" />
+                <rect x="45" y="75" width="30" height="4" rx="2" className="fill-primary-150 dark:fill-primary-750" opacity="0.6" />
+              </svg>
+              <p className="text-base font-medium text-primary-700 dark:text-primary-200">No records yet</p>
+              <p className="text-sm text-primary-400 dark:text-primary-500 mt-1 mb-4">Create your first {modelName.toLowerCase()} to get started</p>
+              <button className="inline-flex items-center gap-2 rounded-lg bg-tertiary-500 hover:bg-tertiary-600 text-white px-4 py-2.5 text-sm font-medium transition-all duration-200">
+                <Plus weight="bold" className="w-4 h-4" /> Add {modelName}
               </button>
             </div>
-
-            <form onSubmit={handleSubmit} data-testid="crud-form" className="space-y-4">
-              {fields.map((f) => (
-                <div key={f.name}>
-                  <label className="mb-1 block text-sm font-medium text-text-secondary">
-                    {f.label}
-                    {f.required && <span className="text-error"> *</span>}
-                  </label>
-                  {f.type === "boolean" ? (
-                    <label className="inline-flex cursor-pointer items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={!!formData[f.name]}
-                        onChange={(e) => handleFieldChange(f.name, e.target.checked)}
-                        className="h-4 w-4 rounded border-border text-primary-500 focus:ring-2 focus:ring-primary-500/50"
-                      />
-                      <span className="text-sm text-text-primary">Enabled</span>
-                    </label>
-                  ) : f.type === "select" && f.options ? (
-                    <select
-                      value={String(formData[f.name] ?? "")}
-                      onChange={(e) => handleFieldChange(f.name, e.target.value)}
-                      required={f.required}
-                      className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
-                    >
-                      <option value="">Select {f.label}</option>
-                      {f.options.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  ) : f.type === "date" ? (
-                    <input
-                      type="datetime-local"
-                      value={String(formData[f.name] ?? "")}
-                      onChange={(e) => handleFieldChange(f.name, e.target.value)}
-                      required={f.required}
-                      className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
-                    />
-                  ) : (
-                    <input
-                      type={f.type === "number" ? "number" : "text"}
-                      value={String(formData[f.name] ?? "")}
-                      onChange={(e) =>
-                        handleFieldChange(
-                          f.name,
-                          f.type === "number" ? Number(e.target.value) : e.target.value
-                        )
-                      }
-                      required={f.required}
-                      className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
-                      placeholder={f.label}
-                    />
-                  )}
-                </div>
-              ))}
-
-              {error && (
-                <div className="rounded-lg bg-error/10 border border-error/20 px-3 py-2 text-sm text-error">
-                  {error}
-                </div>
-              )}
-
-              <div className="flex items-center justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowForm(false)}
-                  className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-hover"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  data-testid="crud-submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50"
-                >
-                  {isSubmitting ? "Saving..." : editingId ? "Update" : "Create"}
-                </button>
-              </div>
-            </form>
-          </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm" role="grid">
+                <thead>
+                  <tr className="sticky top-0 z-10 bg-primary-50/90 dark:bg-primary-900/90 backdrop-blur border-b border-primary-200/60 dark:border-primary-800/60">
+                    <th className="w-12 px-4 py-3">
+                      <button
+                        onClick={toggleAll}
+                        className={`w-4.5 h-4.5 rounded border-2 flex items-center justify-center transition-all duration-200 ${
+                          allSelected ? "bg-accent-500 border-accent-500" : "border-primary-300 dark:border-primary-600 hover:border-accent-400"
+                        }`}
+                        aria-label="Select all rows"
+                      >
+                        {allSelected && <Check weight="bold" className="w-3 h-3 text-white" />}
+                      </button>
+                    </th>
+                    {COLUMNS.map((col) => (
+                      <th
+                        key={col}
+                        className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-primary-500 dark:text-primary-400 cursor-pointer select-none hover:text-primary-700 dark:hover:text-primary-200 transition-colors"
+                        onClick={() => toggleSort(col)}
+                        aria-sort={sortCol === col ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
+                      >
+                        <span className="inline-flex items-center gap-1">
+                          {col}
+                          <CaretUpDown weight="bold" className={`w-3.5 h-3.5 transition-colors ${sortCol === col ? "text-accent-500" : "text-primary-300 dark:text-primary-600"}`} />
+                        </span>
+                      </th>
+                    ))}
+                    <th className="w-24 px-4 py-3" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {pageRows.map((row, i) => {
+                    const isSelected = selected.has(row.id);
+                    const isExpanded = expandedRow === row.id;
+                    return (
+                      <React.Fragment key={row.id}>
+                        <tr
+                          className={`group border-b border-primary-100 dark:border-primary-800/40 cursor-pointer transition-all duration-200 ${
+                            isSelected
+                              ? "bg-accent-50/50 dark:bg-accent-900/10"
+                              : "hover:bg-primary-50/80 dark:hover:bg-primary-800/30"
+                          }`}
+                          style={{ animation: `fadeInUp 0.35s ${SPRING} ${200 + i * 50}ms both` }}
+                          onClick={() => setExpandedRow(isExpanded ? null : row.id)}
+                          data-testid="crud-row"
+                        >
+                          <td className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                            <button
+                              onClick={() => toggleOne(row.id)}
+                              className={`w-4.5 h-4.5 rounded border-2 flex items-center justify-center transition-all duration-200 ${
+                                isSelected ? "bg-accent-500 border-accent-500" : "border-primary-300 dark:border-primary-600 group-hover:border-accent-400"
+                              }`}
+                              aria-label={`Select ${row.name}`}
+                            >
+                              {isSelected && <Check weight="bold" className="w-3 h-3 text-white" style={{ animation: `checkPop 0.3s ${SPRING}` }} />}
+                            </button>
+                          </td>
+                          <td className="px-4 py-3.5 font-medium text-primary-800 dark:text-primary-100">{row.name}</td>
+                          <td className="px-4 py-3.5">
+                            <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[row.status]}`}>
+                              {row.status}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3.5 text-primary-600 dark:text-primary-300">{row.category}</td>
+                          <td className="px-4 py-3.5 font-medium tabular-nums text-primary-700 dark:text-primary-200">{row.value}</td>
+                          <td className="px-4 py-3.5 text-primary-400 dark:text-primary-500">{row.updated}</td>
+                          <td className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                              <button className="p-1.5 rounded-md hover:bg-primary-100 dark:hover:bg-primary-700 text-primary-400 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-200" aria-label={`Edit ${row.name}`}>
+                                <PencilSimple weight="bold" className="w-4 h-4" />
+                              </button>
+                              <button className="p-1.5 rounded-md hover:bg-error-50 dark:hover:bg-error-900/30 text-primary-400 hover:text-error-600 dark:hover:text-error-400 transition-all duration-200" aria-label={`Delete ${row.name}`}>
+                                <TrashSimple weight="bold" className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        {isExpanded && (
+                          <tr style={{ animation: `slideDown 0.3s ${SPRING} both` }}>
+                            <td colSpan={7} className="px-4 py-4 bg-primary-50/50 dark:bg-primary-900/30 border-b border-primary-100 dark:border-primary-800/40">
+                              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                {[["ID", `#${row.id}`], ["Category", row.category], ["Value", row.value], ["Updated", row.updated]].map(([l, v]) => (
+                                  <div key={l}><span className="text-primary-400 dark:text-primary-500 text-xs uppercase tracking-wider">{l}</span><p className="mt-1 font-medium text-primary-700 dark:text-primary-200">{v}</p></div>
+                                ))}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
-      )}
+
+        {/* Pagination */}
+        {sorted.length > 0 && (
+          <div
+            className="flex items-center justify-between mt-4 px-1"
+            style={{ animation: `fadeInUp 0.5s ${SPRING} 400ms both` }}
+          >
+            <span className="text-sm text-primary-400 dark:text-primary-500">
+              Showing {(page - 1) * perPage + 1}–{Math.min(page * perPage, sorted.length)} of {sorted.length}
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setPage(Math.max(1, page - 1))}
+                disabled={page === 1}
+                className="p-2 rounded-lg text-primary-500 hover:bg-primary-100 dark:hover:bg-primary-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200"
+                aria-label="Previous page"
+              >
+                <CaretLeft weight="bold" className="w-4 h-4" />
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                <button
+                  key={p}
+                  onClick={() => setPage(p)}
+                  className={`w-8 h-8 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    p === page
+                      ? "bg-accent-500 text-white shadow-sm"
+                      : "text-primary-500 hover:bg-primary-100 dark:hover:bg-primary-800"
+                  }`}
+                  aria-label={`Page ${p}`}
+                  aria-current={p === page ? "page" : undefined}
+                >
+                  {p}
+                </button>
+              ))}
+              <button
+                onClick={() => setPage(Math.min(totalPages, page + 1))}
+                disabled={page === totalPages}
+                className="p-2 rounded-lg text-primary-500 hover:bg-primary-100 dark:hover:bg-primary-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200"
+                aria-label="Next page"
+              >
+                <CaretRight weight="bold" className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

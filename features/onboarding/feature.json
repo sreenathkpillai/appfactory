@@ -1,0 +1,26 @@
+{
+  "id": "onboarding",
+  "name": "Onboarding Flow",
+  "version": "1.0.0",
+  "description": "First-time user onboarding wizard with multi-step flows, progress tracking, and personalization.",
+  "useCases": ["I need user onboarding", "I need a setup wizard", "I need a welcome flow", "I need first-time experience"],
+  "keywords": ["onboarding", "wizard", "setup", "welcome", "getting-started", "tutorial"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["auth-login"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/onboarding/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/onboarding"],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

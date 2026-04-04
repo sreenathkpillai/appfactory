@@ -1,0 +1,13 @@
+app:
+  name: "Design System Test"
+  slug: "ds-test"
+  description: "Test app to verify design system components"
+
+colors:
+  primary: "#0f172a"
+  secondary: "#6366f1"
+  accent: "#f59e0b"
+
+features:
+  - feature: design-system
+    variant: button-gradient

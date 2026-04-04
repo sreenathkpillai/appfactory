@@ -54,7 +54,7 @@ export interface AppContext {
 // ---------------------------------------------------------------------------
 
 const SCALE_STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
-const SCALE_NAMES = ["primary", "secondary", "accent", "neutral"];
+const SCALE_NAMES = ["primary", "secondary", "tertiary", "neutral"];
 const SEMANTIC_TOKENS = [
   "background", "foreground", "surface", "surface-elevated", "surface-glass",
   "surface-overlay", "surface-hover", "surface-alt",

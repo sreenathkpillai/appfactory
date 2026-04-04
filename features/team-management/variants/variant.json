@@ -1,0 +1,83 @@
+[
+  {
+    "id": "team-table",
+    "file": "team-table.tsx",
+    "description": "Table layout with avatar, name, email, role badges, status indicators, joined date, and row actions. Includes inline invite form, search, role filter, and bulk actions for multi-select role changes and removals.",
+    "whenToUse": "When the team is large and data density matters. Best for admin panels, enterprise tools, or apps where filtering, sorting, and bulk operations are essential.",
+    "capabilities": [
+      "list-view",
+      "role-display",
+      "search-filter",
+      "bulk-actions",
+      "invite-form",
+      "edit-form",
+      "delete-confirm",
+      "loading-state"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "team-page",
+      "team-management-search",
+      "team-management-role-filter",
+      "team-management-invite-btn",
+      "team-management-invite-form",
+      "team-management-member-row",
+      "team-management-bulk-actions",
+      "team-management-select-all"
+    ]
+  },
+  {
+    "id": "team-cards",
+    "file": "team-cards.tsx",
+    "description": "Card grid of team members with large avatars, role badges, and hover-reveal action buttons. Features a modal invite dialog, role filter tabs, and stat row showing total members, admins, and pending invites.",
+    "whenToUse": "When visual identity and quick scanning matter more than data density. Best for small-to-medium teams, creative tools, or apps where member recognition is important.",
+    "capabilities": [
+      "list-view",
+      "role-display",
+      "search-filter",
+      "invite-form",
+      "edit-form",
+      "delete-confirm",
+      "card-hover-lift",
+      "loading-state"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "team-page",
+      "team-management-filter-tabs",
+      "team-management-invite-btn",
+      "team-management-invite-modal",
+      "team-management-member-card",
+      "team-management-stats-row"
+    ]
+  },
+  {
+    "id": "team-directory",
+    "file": "team-directory.tsx",
+    "description": "Directory layout grouped by role with collapsible sections, member counts per group, horizontal member rows with action menus, inline invite section, and cross-group search filtering.",
+    "whenToUse": "When organizational hierarchy and role grouping are primary concerns. Best for larger teams, org-chart views, or apps where understanding team structure matters.",
+    "capabilities": [
+      "list-view",
+      "role-display",
+      "search-filter",
+      "invite-form",
+      "edit-form",
+      "delete-confirm",
+      "loading-state"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "team-page",
+      "team-management-search",
+      "team-management-invite-section",
+      "team-management-group-admins",
+      "team-management-group-members",
+      "team-management-group-viewers",
+      "team-management-member-row",
+      "team-management-action-menu"
+    ]
+  }
+]

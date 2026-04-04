@@ -1,0 +1,36 @@
+{
+  "id": "two-factor-auth",
+  "name": "Two-Factor Authentication",
+  "version": "1.0.0",
+  "description": "Complete two-factor authentication UI with setup wizard, verification prompt, and management settings. Supports authenticator app, SMS, and email methods with OTP input, backup codes, and trusted device management.",
+  "useCases": [
+    "I need two-factor authentication for my app",
+    "I need a 2FA setup wizard",
+    "I need an OTP verification screen",
+    "I need users to manage their 2FA settings",
+    "I need backup codes for account recovery",
+    "I want trusted device management",
+    "I need a second factor login step"
+  ],
+  "keywords": ["2fa", "two-factor", "mfa", "otp", "totp", "authenticator", "backup-codes", "verification", "security", "sms-code", "trusted-devices"],
+  "category": "page",
+  "requires": ["design-system", "auth-login"],
+  "enhances": ["settings", "user-profile"],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/app/(portal)/settings/two-factor/page.tsx"
+    ],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/settings/two-factor"],
+    "components": [],
+    "navItems": [{"label": "Two-Factor Auth", "icon": "ShieldCheck", "href": "/settings/two-factor", "group": "Security"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

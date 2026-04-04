@@ -1,0 +1,26 @@
+{
+  "id": "analytics",
+  "name": "Analytics Dashboard",
+  "version": "1.0.0",
+  "description": "Analytics page with charts, graphs, date range selectors, and data export capabilities.",
+  "useCases": ["I need analytics", "I need data visualization", "I need charts and graphs", "I need metrics tracking"],
+  "keywords": ["analytics", "charts", "graphs", "metrics", "visualization", "reports", "data"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/analytics/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/analytics"],
+    "components": [],
+    "navItems": [{"label": "Analytics", "icon": "ChartBar", "href": "/analytics", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "error-pages",
+  "name": "Error Pages",
+  "version": "1.0.0",
+  "description": "Custom error pages for 404 Not Found, 500 Server Error, and maintenance mode with engaging visuals.",
+  "useCases": ["I need error pages", "I need a 404 page", "I need a maintenance page", "I need custom error handling"],
+  "keywords": ["error", "404", "500", "not-found", "maintenance", "offline"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/not-found.tsx", "src/app/error.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/404", "/500"],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

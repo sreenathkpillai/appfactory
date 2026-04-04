@@ -1,0 +1,70 @@
+[
+  {
+    "id": "audit-stream",
+    "file": "audit-stream.tsx",
+    "description": "Real-time event stream (Datadog/Sentry-style) with severity-coded events, auto-scroll toggle, actor search, severity filtering, and expandable JSON payload detail panels.",
+    "whenToUse": "When users need a live security monitoring feed with real-time event visibility. Best for DevOps dashboards, security operations centers, and incident response tools.",
+    "capabilities": [
+      "live-event-stream",
+      "severity-color-coding",
+      "auto-scroll-toggle",
+      "actor-search",
+      "severity-filter",
+      "expandable-json-payload",
+      "events-per-minute-indicator",
+      "monospace-timestamps",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "audit-page"
+    ]
+  },
+  {
+    "id": "audit-table",
+    "file": "audit-table.tsx",
+    "description": "Searchable audit table with sortable columns, full-text search, CSV/JSON export, pagination with configurable page sizes, zebra-striped rows, and inline before/after diff view on row expansion.",
+    "whenToUse": "When users need a structured, compliance-focused audit trail with sorting, search, export, and diff capabilities. Best for enterprise admin panels, SOC2 compliance dashboards, and data governance tools.",
+    "capabilities": [
+      "table-layout",
+      "sortable-columns",
+      "full-text-search",
+      "csv-export",
+      "json-export",
+      "pagination",
+      "page-size-selector",
+      "before-after-diff",
+      "zebra-striping",
+      "status-badges",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "audit-page"
+    ]
+  },
+  {
+    "id": "audit-timeline",
+    "file": "audit-timeline.tsx",
+    "description": "Vertical timeline showing a single resource's full audit history with date grouping (Today/Yesterday/date), color-coded action dots, expandable field-level diffs (old to new with strikethrough/highlight), action type filtering, and restore-to-point buttons.",
+    "whenToUse": "When users need a chronological, resource-scoped audit trail with visual change tracking. Best for configuration management, API key lifecycle views, and compliance investigations.",
+    "capabilities": [
+      "vertical-timeline",
+      "date-grouping",
+      "color-coded-action-dots",
+      "field-level-diff",
+      "action-type-filter",
+      "resource-header",
+      "restore-to-point",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "audit-page"
+    ]
+  }
+]

@@ -4,7 +4,7 @@ import type { ColorScale } from "../colors/palette.js";
 export interface ColorInput {
   primary: string;
   secondary: string;
-  accent: string;
+  tertiary: string;
   success?: string;
   warning?: string;
   error?: string;
@@ -18,8 +18,10 @@ function cssScaleVars(name: string, scale: ColorScale): string {
 }
 
 function themeColorVars(name: string, scale: ColorScale): string {
+  // Use literal hex values, NOT var() references.
+  // Tailwind CSS 4 processes @theme at build time before CSS custom properties resolve.
   return Object.entries(scale)
-    .map(([step]) => `  --color-${name}-${step}: var(--${name}-${step});`)
+    .map(([step, value]) => `  --color-${name}-${step}: ${value};`)
     .join("\n");
 }
 
@@ -35,14 +37,14 @@ export function generateColorCSS(input: ColorInput): string {
   const {
     primary,
     secondary,
-    accent,
+    tertiary,
     success = "#10b981",
     warning = "#f59e0b",
     error = "#ef4444",
     info = "#3b82f6",
   } = input;
 
-  const palettes = generatePalettes({ primary, secondary, accent });
+  const palettes = generatePalettes({ primary, secondary, tertiary });
 
   return `/* Enable class-based dark mode for Tailwind v4 (next-themes adds .dark class) */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -50,7 +52,7 @@ export function generateColorCSS(input: ColorInput): string {
 /* --- Palette Source ---
    Primary:   ${primary}
    Secondary: ${secondary}
-   Accent:    ${accent}
+   Accent:    ${tertiary}
 */
 
 :root {
@@ -61,16 +63,19 @@ ${cssScaleVars("primary", palettes.primary)}
 ${cssScaleVars("secondary", palettes.secondary)}
 
   /* Accent scale */
-${cssScaleVars("accent", palettes.accent)}
+${cssScaleVars("tertiary", palettes.tertiary)}
 
   /* Neutrals */
 ${cssScaleVars("neutral", palettes.neutral)}
 
-  /* Semantic */
-  --success: ${success};
-  --warning: ${warning};
-  --error:   ${error};
-  --info:    ${info};
+  /* Semantic scales */
+${cssScaleVars("success", generateScale(success))}
+
+${cssScaleVars("warning", generateScale(warning))}
+
+${cssScaleVars("error", generateScale(error))}
+
+${cssScaleVars("info", generateScale(info))}
 
   /* Surfaces */
   --background:           ${palettes.neutral["50"]};
@@ -114,7 +119,7 @@ ${darkInvertedScale("primary", palettes.primary)}
 ${darkInvertedScale("secondary", palettes.secondary)}
 
   /* Accent */
-${darkInvertedScale("accent", palettes.accent)}
+${darkInvertedScale("tertiary", palettes.tertiary)}
 
   /* Neutrals */
 ${darkInvertedScale("neutral", palettes.neutral)}
@@ -148,37 +153,31 @@ ${darkInvertedScale("neutral", palettes.neutral)}
 
 /* --- Tailwind Theme Mapping --- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-surface-glass: var(--surface-glass);
-  --color-surface-overlay: var(--surface-overlay);
-  --color-surface-hover: var(--surface-hover);
-  --color-surface-alt: var(--surface-alt);
-  --color-text-muted: var(--text-muted);
+  /* NOTE: @theme inline requires literal values, not var() references.
+     Tailwind CSS 4 processes @theme at build time before CSS custom properties resolve. */
+  --color-background: ${palettes.neutral["50"]};
+  --color-foreground: ${palettes.neutral["950"]};
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-border: ${palettes.neutral["200"]};
+  --color-border-strong: ${palettes.neutral["300"]};
+  --color-ring: ${palettes.primary["500"]};
 
 ${themeColorVars("primary", palettes.primary)}
 
 ${themeColorVars("secondary", palettes.secondary)}
 
-${themeColorVars("accent", palettes.accent)}
+${themeColorVars("tertiary", palettes.tertiary)}
 
 ${themeColorVars("neutral", palettes.neutral)}
 
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary: var(--text-tertiary);
-  --color-text-inverse: var(--text-inverse);
+${themeColorVars("success", generateScale(success))}
 
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-ring: var(--ring);
+${themeColorVars("warning", generateScale(warning))}
 
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-  --color-info: var(--info);
+${themeColorVars("error", generateScale(error))}
+
+${themeColorVars("info", generateScale(info))}
 }
 
 /* --- Base Styles --- */
@@ -243,7 +242,7 @@ body {
 
 /* --- Gradient Text --- */
 .text-gradient {
-  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500), var(--accent-500));
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500), var(--tertiary-500));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -268,13 +267,13 @@ body {
 .gradient-mesh {
   background:
     radial-gradient(at 20% 20%, var(--primary-200) 0%, transparent 50%),
-    radial-gradient(at 80% 80%, var(--accent-200) 0%, transparent 50%),
+    radial-gradient(at 80% 80%, var(--tertiary-200) 0%, transparent 50%),
     radial-gradient(at 60% 30%, var(--secondary-200) 0%, transparent 40%);
 }
 .dark .gradient-mesh {
   background:
     radial-gradient(at 20% 20%, color-mix(in srgb, var(--primary-500) 20%, transparent) 0%, transparent 50%),
-    radial-gradient(at 80% 80%, color-mix(in srgb, var(--accent-500) 10%, transparent) 0%, transparent 50%);
+    radial-gradient(at 80% 80%, color-mix(in srgb, var(--tertiary-500) 10%, transparent) 0%, transparent 50%);
 }
 
 /* --- Sidebar Gradient --- */

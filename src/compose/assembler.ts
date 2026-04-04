@@ -26,7 +26,7 @@ export interface AssembleOptions {
   appName: string;
   appSlug: string;
   appDescription?: string;
-  colors: { primary: string; secondary: string; accent: string };
+  colors: { primary: string; secondary: string; tertiary: string };
 }
 
 export interface GenerationManifest {

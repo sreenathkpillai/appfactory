@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pricing-cards",
+    "file": "pricing-cards.tsx",
+    "description": "Three side-by-side plan cards (Free, Pro, Enterprise) with monthly/annual billing toggle, savings badge, highlighted recommended plan, per-card feature lists with check/x icons, and hover-lift interactions.",
+    "whenToUse": "When you want a classic, scannable pricing layout. Best for SaaS products with clearly defined tiers where users self-select a plan.",
+    "capabilities": [
+      "billing-toggle",
+      "plan-cards",
+      "feature-list",
+      "savings-badge",
+      "recommended-highlight",
+      "hover-lift",
+      "cta-buttons"
+    ],
+    "complexity": "low",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": ["pricing-page", "pricing-toggle", "pricing-card-free", "pricing-card-pro", "pricing-card-enterprise"]
+  },
+  {
+    "id": "pricing-comparison",
+    "file": "pricing-comparison.tsx",
+    "description": "Full feature comparison table with sticky header row, feature rows grouped by category (Core, Advanced, Support, Security), check/x/text values per plan, highlighted recommended column, and responsive horizontal scroll on mobile.",
+    "whenToUse": "When the product has many differentiating features across plans and buyers need a detailed side-by-side breakdown. Best for enterprise or B2B SaaS where feature parity matters.",
+    "capabilities": [
+      "comparison-table",
+      "sticky-header",
+      "feature-categories",
+      "recommended-column",
+      "responsive-scroll",
+      "cta-buttons"
+    ],
+    "complexity": "medium",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": ["pricing-page", "pricing-toggle", "pricing-table", "pricing-column-free", "pricing-column-pro", "pricing-column-enterprise"]
+  },
+  {
+    "id": "pricing-slider",
+    "file": "pricing-slider.tsx",
+    "description": "Usage-based pricing with an interactive slider for user count, dynamic price calculation, tier-based feature unlocks with visual progression badges, and a calculate-your-price interactive feel.",
+    "whenToUse": "When pricing scales with usage and you want prospects to explore costs interactively. Best for API platforms, infrastructure products, or any usage-based model where static tiers feel limiting.",
+    "capabilities": [
+      "usage-slider",
+      "dynamic-pricing",
+      "tier-progression",
+      "feature-badges",
+      "threshold-unlocks",
+      "cta-buttons"
+    ],
+    "complexity": "medium",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": ["pricing-page", "pricing-slider", "pricing-price-display", "pricing-features", "pricing-cta"]
+  }
+]

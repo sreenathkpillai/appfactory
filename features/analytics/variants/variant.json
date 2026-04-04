@@ -1,0 +1,71 @@
+[
+  {
+    "id": "analytics-overview",
+    "file": "analytics-overview.tsx",
+    "description": "Full analytics overview with date range selector (7d/30d/90d/12m/Custom), four KPI metric cards with trend arrows and sparklines, SVG line chart with gradient fill and animated draw-in, donut chart, top items list, and export button.",
+    "whenToUse": "When you need a comprehensive analytics page with KPIs, trends, and breakdowns. Best for SaaS products, admin panels, or any app needing a bird's-eye view of key metrics.",
+    "capabilities": [
+      "date-range-selector",
+      "kpi-cards",
+      "trend-arrows",
+      "sparklines",
+      "svg-line-chart",
+      "gradient-fill",
+      "chart-draw-animation",
+      "donut-chart",
+      "top-items-list",
+      "export-button",
+      "responsive-grid"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "analytics-page"
+    ]
+  },
+  {
+    "id": "analytics-realtime",
+    "file": "analytics-realtime.tsx",
+    "description": "Real-time analytics dashboard with dark primary-950 aesthetic, active users counter with pulse animation, live event stream with slide-in animations, geographic SVG world map with colored dots, live sparklines with CSS animation, and last-updated timestamp.",
+    "whenToUse": "When you need a live monitoring dashboard showing real-time activity. Best for platforms with active users, event-driven systems, or operations dashboards.",
+    "capabilities": [
+      "realtime-counter",
+      "pulse-animation",
+      "live-event-stream",
+      "slide-in-animation",
+      "geographic-map",
+      "live-sparklines",
+      "dark-theme",
+      "timestamp-display",
+      "responsive-grid"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "analytics-page"
+    ]
+  },
+  {
+    "id": "analytics-reports",
+    "file": "analytics-reports.tsx",
+    "description": "Report-builder analytics page with metric comparison selector, chart type toggle (line/bar/area), sortable data table, download/export options (CSV/PDF), and scheduled reports section with saved configurations.",
+    "whenToUse": "When users need to build custom reports, compare metrics, and export data. Best for data-driven products, business intelligence dashboards, or analytics-heavy applications.",
+    "capabilities": [
+      "metric-comparison",
+      "chart-type-toggle",
+      "line-chart",
+      "bar-chart",
+      "area-chart",
+      "sortable-table",
+      "csv-export",
+      "pdf-export",
+      "scheduled-reports",
+      "responsive-grid"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "analytics-page"
+    ]
+  }
+]

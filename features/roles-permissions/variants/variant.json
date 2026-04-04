@@ -1,0 +1,64 @@
+[
+  {
+    "id": "roles-matrix",
+    "file": "roles-matrix.tsx",
+    "description": "AWS IAM-style permission matrix table with role columns, permission rows grouped into collapsible sections, tri-state toggle checkboxes, unsaved changes tracking, and custom role creation.",
+    "whenToUse": "When users need a comprehensive, at-a-glance view of all permissions across all roles. Best for enterprise admin panels, compliance dashboards, and security configuration tools.",
+    "capabilities": [
+      "permission-matrix-table",
+      "collapsible-permission-groups",
+      "tri-state-checkboxes",
+      "role-user-count-badges",
+      "create-custom-role",
+      "unsaved-changes-indicator",
+      "hover-row-column-highlight",
+      "save-discard-actions",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["roles-page"]
+  },
+  {
+    "id": "roles-cards",
+    "file": "roles-cards.tsx",
+    "description": "Card-based role management with expandable permission lists, role hierarchy visualization, user avatar stacks, color-coded role badges, and duplicate/delete actions.",
+    "whenToUse": "When users need a visual, approachable role management interface with quick role overview and user assignment. Best for SaaS admin panels, team management tools, and onboarding flows.",
+    "capabilities": [
+      "role-cards",
+      "expandable-permissions",
+      "role-hierarchy-indicator",
+      "avatar-stack-overflow",
+      "add-role-card",
+      "color-coded-badges",
+      "duplicate-role",
+      "delete-confirmation",
+      "toggle-switches",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["roles-page"]
+  },
+  {
+    "id": "roles-detail",
+    "file": "roles-detail.tsx",
+    "description": "Split-panel role editor with searchable role sidebar, editable role properties, grouped permission toggles, members table, inheritance indicators with override toggles, and danger zone with impact warnings.",
+    "whenToUse": "When users need deep role configuration with member management and permission inheritance. Best for enterprise RBAC systems, platform administration, and multi-tenant permission management.",
+    "capabilities": [
+      "split-panel-layout",
+      "role-sidebar-search",
+      "editable-role-name",
+      "grouped-permission-toggles",
+      "members-table",
+      "role-inheritance",
+      "override-toggles",
+      "danger-zone-delete",
+      "impact-warning",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["roles-page"]
+  }
+]

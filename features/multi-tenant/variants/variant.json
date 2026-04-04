@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tenant-switcher",
+    "file": "tenant-switcher.tsx",
+    "description": "Organization/workspace switcher dropdown with search, recent orgs, role badges, keyboard navigation, and glassmorphism overlay. Designed to embed in sidebars or top navigation bars.",
+    "whenToUse": "When users belong to multiple organizations and need a fast way to switch context. Best for SaaS platforms with multi-tenant workspaces.",
+    "capabilities": [
+      "org-search",
+      "org-switch",
+      "recent-orgs",
+      "role-badges",
+      "keyboard-navigation",
+      "create-org-cta",
+      "active-indicator"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "tenant-switcher",
+      "tenant-switcher-trigger",
+      "tenant-switcher-dropdown",
+      "tenant-switcher-search",
+      "tenant-switcher-org-list",
+      "tenant-switcher-recent",
+      "tenant-switcher-create-btn"
+    ]
+  },
+  {
+    "id": "tenant-settings",
+    "file": "tenant-settings.tsx",
+    "description": "Organization settings page with profile editing, branding configuration, member management table with role dropdowns, invite flow, and danger zone with transfer/delete actions.",
+    "whenToUse": "When org admins need to manage organization profile, branding, members, and invitations from a single settings page.",
+    "capabilities": [
+      "org-profile-edit",
+      "branding-config",
+      "member-table",
+      "role-management",
+      "invite-members",
+      "pending-invites",
+      "danger-zone"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "tenant-settings",
+      "tenant-settings-profile",
+      "tenant-settings-branding",
+      "tenant-settings-members",
+      "tenant-settings-invite",
+      "tenant-settings-pending",
+      "tenant-settings-danger-zone"
+    ]
+  },
+  {
+    "id": "tenant-billing",
+    "file": "tenant-billing.tsx",
+    "description": "Per-tenant billing dashboard with seat-based pricing, payment method management, invoice history, cost allocation breakdown, and billing alerts for approaching limits.",
+    "whenToUse": "When each organization has its own billing context with seat-based pricing. Best for B2B SaaS with per-org subscriptions and enterprise cost allocation needs.",
+    "capabilities": [
+      "org-selector",
+      "plan-summary",
+      "seat-management",
+      "billing-contact",
+      "payment-method",
+      "invoice-history",
+      "cost-allocation",
+      "billing-alerts"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "tenant-billing",
+      "tenant-billing-plan",
+      "tenant-billing-seats",
+      "tenant-billing-contact",
+      "tenant-billing-payment",
+      "tenant-billing-invoices",
+      "tenant-billing-allocation",
+      "tenant-billing-alerts"
+    ]
+  }
+]

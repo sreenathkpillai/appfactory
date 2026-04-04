@@ -1,92 +1,3338 @@
 [
   {
     "id": "button-gradient",
-    "file": "button-gradient.tsx",
+    "file": "buttons/button-gradient.tsx",
     "description": "Gradient-filled button with shadows and shimmer effect on hover",
     "whenToUse": "Primary call-to-action buttons in modern, visually rich interfaces that need to draw attention",
-    "capabilities": ["gradient-fill", "hover-shimmer", "multiple-sizes", "icon-only", "forward-ref"],
+    "capabilities": [
+      "gradient-fill",
+      "hover-shimmer",
+      "multiple-sizes",
+      "icon-only",
+      "forward-ref"
+    ],
     "complexity": "medium",
-    "dependencies": ["class-variance-authority"],
-    "testIds": ["button"]
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
   },
   {
     "id": "button-outline",
-    "file": "button-outline.tsx",
+    "file": "buttons/button-outline.tsx",
     "description": "Bordered button with transparent background and subtle hover fill",
     "whenToUse": "Secondary actions, toolbar buttons, or any context where a lighter visual weight is appropriate",
-    "capabilities": ["border-styles", "hover-fill", "multiple-sizes", "ghost-variant", "forward-ref"],
+    "capabilities": [
+      "border-styles",
+      "hover-fill",
+      "multiple-sizes",
+      "ghost-variant",
+      "forward-ref"
+    ],
     "complexity": "low",
-    "dependencies": ["class-variance-authority"],
-    "testIds": ["button"]
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
   },
   {
     "id": "button-minimal",
-    "file": "button-minimal.tsx",
+    "file": "buttons/button-minimal.tsx",
     "description": "Text-only button with no border or background, underline on hover",
     "whenToUse": "Inline actions, breadcrumbs, tertiary actions, or when buttons should blend with surrounding text",
-    "capabilities": ["text-only", "underline-hover", "multiple-sizes", "forward-ref"],
+    "capabilities": [
+      "text-only",
+      "underline-hover",
+      "multiple-sizes",
+      "forward-ref"
+    ],
     "complexity": "low",
-    "dependencies": ["class-variance-authority"],
-    "testIds": ["button"]
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-glow",
+    "file": "buttons/button-glow.tsx",
+    "description": "Button with animated outer glow shadow that intensifies on hover",
+    "whenToUse": "Hero CTAs, premium interfaces, or dark-themed UIs where a neon glow effect draws attention",
+    "capabilities": [
+      "glow-shadow",
+      "hover-intensify",
+      "multiple-sizes",
+      "multiple-variants",
+      "loading-state",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-magnetic",
+    "file": "buttons/button-magnetic.tsx",
+    "description": "Button with magnetic cursor-tracking effect that subtly follows mouse movement",
+    "whenToUse": "Interactive landing pages, playful UIs, or anywhere a micro-interaction surprise delights users",
+    "capabilities": [
+      "cursor-tracking",
+      "magnetic-effect",
+      "multiple-sizes",
+      "multiple-variants",
+      "loading-state",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-pill",
+    "file": "buttons/button-pill.tsx",
+    "description": "Fully rounded pill-shaped button with slide-fill hover animation",
+    "whenToUse": "Chip-style actions, rounded UI themes, or contexts where softer button shapes fit the design language",
+    "capabilities": [
+      "pill-shape",
+      "slide-fill-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "loading-state",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-split-icon",
+    "file": "buttons/button-split-icon.tsx",
+    "description": "Split button with separate label and icon zones divided by a vertical divider",
+    "whenToUse": "Actions with accompanying icons, dropdown triggers, or toolbar buttons where icon and label need visual separation",
+    "capabilities": [
+      "split-layout",
+      "icon-zone",
+      "divider",
+      "icon-position",
+      "multiple-sizes",
+      "multiple-variants",
+      "loading-state",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-liquid",
+    "file": "buttons/button-liquid.tsx",
+    "description": "Button with organic liquid border-radius morphing on hover and gradient rotation",
+    "whenToUse": "Creative portfolios, experimental UIs, or playful interfaces where organic shape-shifting adds character",
+    "capabilities": [
+      "liquid-morph",
+      "gradient-rotation",
+      "multiple-sizes",
+      "multiple-variants",
+      "loading-state",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-3d",
+    "file": "buttons/button-3d.tsx",
+    "description": "Button with 3D push effect using box-shadow offset that compresses on active press",
+    "whenToUse": "Playful UIs, game-like interfaces, or any context where a tactile 3D press effect adds fun interaction feedback",
+    "capabilities": [
+      "3d-shadow",
+      "active-press",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-border-draw",
+    "file": "buttons/button-border-draw.tsx",
+    "description": "Transparent button with animated border that draws in on hover using CSS transitions",
+    "whenToUse": "Minimalist interfaces, portfolio sites, or any context where an animated border reveal adds elegance",
+    "capabilities": [
+      "border-animation",
+      "draw-on-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-duo-tone",
+    "file": "buttons/button-duo-tone.tsx",
+    "description": "Button with two-tone gradient spanning from primary to secondary color",
+    "whenToUse": "Branded CTAs, marketing pages, or interfaces where a dual-color gradient communicates energy and dynamism",
+    "capabilities": [
+      "dual-gradient",
+      "hover-shift",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-elastic",
+    "file": "buttons/button-elastic.tsx",
+    "description": "Button with spring-like elastic bounce animation using cubic-bezier easing",
+    "whenToUse": "Playful interfaces, onboarding flows, or any context where bouncy micro-interactions add delight",
+    "capabilities": [
+      "elastic-animation",
+      "spring-easing",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-glass",
+    "file": "buttons/button-glass.tsx",
+    "description": "Glassmorphism button with backdrop blur, translucent background, and frosted border",
+    "whenToUse": "Modern dashboards, hero overlays, or glassmorphism-themed UIs where translucent surfaces create depth",
+    "capabilities": [
+      "backdrop-blur",
+      "translucent-bg",
+      "frosted-border",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-icon-left",
+    "file": "buttons/button-icon-left.tsx",
+    "description": "Button with leading icon slot and group hover animation on the icon",
+    "whenToUse": "Action buttons with descriptive icons, navigation items, or any button where a left-aligned icon adds context",
+    "capabilities": [
+      "icon-slot-left",
+      "group-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-icon-only",
+    "file": "buttons/button-icon-only.tsx",
+    "description": "Circular icon-only button with hover rotation and scale effect",
+    "whenToUse": "Toolbars, icon actions, close buttons, or any compact action where only an icon is needed",
+    "capabilities": [
+      "icon-only",
+      "circular",
+      "hover-rotate",
+      "hover-scale",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-icon-right",
+    "file": "buttons/button-icon-right.tsx",
+    "description": "Button with trailing icon slot and group hover animation on the icon",
+    "whenToUse": "Next/forward actions, external links, or any button where a right-aligned icon signals direction",
+    "capabilities": [
+      "icon-slot-right",
+      "group-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-link",
+    "file": "buttons/button-link.tsx",
+    "description": "Hyperlink-styled button with no background, underline on hover, and zero padding",
+    "whenToUse": "Inline text actions, breadcrumbs, or contexts where a button should look and behave like a text link",
+    "capabilities": [
+      "link-style",
+      "underline-hover",
+      "zero-padding",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-loading-bar",
+    "file": "buttons/button-loading-bar.tsx",
+    "description": "Button with animated bottom loading bar that fills horizontally during loading state",
+    "whenToUse": "Form submissions, async actions, or any button that needs a visible progress indicator at the bottom edge",
+    "capabilities": [
+      "loading-bar",
+      "progress-animation",
+      "multiple-sizes",
+      "multiple-variants",
+      "loading-state",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-neon",
+    "file": "buttons/button-neon.tsx",
+    "description": "Neon-styled button with glowing border, dark background, and intensified shadow on hover",
+    "whenToUse": "Dark-themed UIs, cyberpunk aesthetics, gaming dashboards, or any interface where neon glow is the design language",
+    "capabilities": [
+      "neon-glow",
+      "dark-bg",
+      "hover-intensify",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-pulse",
+    "file": "buttons/button-pulse.tsx",
+    "description": "Button with subtle pulsing animation to draw attention to important actions",
+    "whenToUse": "Attention-grabbing CTAs, onboarding highlights, or any action that needs periodic visual emphasis",
+    "capabilities": [
+      "pulse-animation",
+      "attention-grab",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-ripple",
+    "file": "buttons/button-ripple.tsx",
+    "description": "Button with Material Design-inspired ripple effect emanating from click point",
+    "whenToUse": "Material Design interfaces, Android-style UIs, or any context where click-point ripple feedback is expected",
+    "capabilities": [
+      "ripple-effect",
+      "click-point-origin",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-rotate-icon",
+    "file": "buttons/button-rotate-icon.tsx",
+    "description": "Button whose icon rotates on hover using group hover CSS transition",
+    "whenToUse": "Refresh actions, settings buttons, or any action where icon rotation on hover communicates interactivity",
+    "capabilities": [
+      "icon-rotation",
+      "group-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-scale",
+    "file": "buttons/button-scale.tsx",
+    "description": "Button that scales up on hover and down on active press with smooth easing",
+    "whenToUse": "General-purpose interactive buttons where a simple scale transform adds tactile feedback",
+    "capabilities": [
+      "hover-scale-up",
+      "active-scale-down",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-shimmer",
+    "file": "buttons/button-shimmer.tsx",
+    "description": "Button with continuous shimmer light sweep animation across the surface",
+    "whenToUse": "Premium CTAs, promotional banners, or any button that needs an eye-catching shimmer highlight effect",
+    "capabilities": [
+      "shimmer-animation",
+      "light-sweep",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-slide-bg",
+    "file": "buttons/button-slide-bg.tsx",
+    "description": "Button with background color that slides in from one direction on hover",
+    "whenToUse": "Navigation items, menu buttons, or any context where a directional background slide adds visual interest",
+    "capabilities": [
+      "slide-background",
+      "directional-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-soft",
+    "file": "buttons/button-soft.tsx",
+    "description": "Button with soft pastel background tint and subtle shadow for a gentle appearance",
+    "whenToUse": "Secondary actions, soft UI themes, or any context where a muted, low-contrast button fits better than a bold one",
+    "capabilities": [
+      "soft-tint",
+      "pastel-bg",
+      "subtle-shadow",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-spotlight",
+    "file": "buttons/button-spotlight.tsx",
+    "description": "Button with cursor-tracking spotlight radial gradient overlay on hover",
+    "whenToUse": "Interactive landing pages, premium interfaces, or any button where a spotlight follow effect adds engagement",
+    "capabilities": [
+      "cursor-tracking",
+      "radial-spotlight",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-stacked",
+    "file": "buttons/button-stacked.tsx",
+    "description": "Button with stacked vertical layout showing label and subtitle text",
+    "whenToUse": "Feature cards, pricing CTAs, or any button needing a primary label with secondary description below it",
+    "capabilities": [
+      "stacked-layout",
+      "subtitle-text",
+      "group-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-text-swap",
+    "file": "buttons/button-text-swap.tsx",
+    "description": "Button that swaps displayed text on hover with a vertical slide transition",
+    "whenToUse": "Interactive CTAs, reveal-on-hover patterns, or buttons where alternate text on hover adds information",
+    "capabilities": [
+      "text-swap",
+      "slide-transition",
+      "group-hover",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
+  },
+  {
+    "id": "button-underline",
+    "file": "buttons/button-underline.tsx",
+    "description": "Transparent button with animated underline that draws in from left on hover",
+    "whenToUse": "Navigation links, minimal interfaces, or any context where an underline-only hover effect keeps the UI clean",
+    "capabilities": [
+      "underline-animation",
+      "draw-from-left",
+      "multiple-sizes",
+      "multiple-variants",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "button"
+    ]
   },
   {
     "id": "card-glass",
-    "file": "card-glass.tsx",
+    "file": "cards/card-glass.tsx",
     "description": "Glassmorphism card with backdrop blur, hover glow, and translucent surface",
     "whenToUse": "Modern dashboards, hero sections, or any layout needing depth and visual richness with glassmorphism",
-    "capabilities": ["glassmorphism", "backdrop-blur", "hover-glow", "compound-components"],
+    "capabilities": [
+      "glassmorphism",
+      "backdrop-blur",
+      "hover-glow",
+      "compound-components"
+    ],
     "complexity": "medium",
     "dependencies": [],
-    "testIds": ["card"]
+    "testIds": [
+      "card"
+    ]
   },
   {
     "id": "card-solid",
-    "file": "card-solid.tsx",
+    "file": "cards/card-solid.tsx",
     "description": "Traditional solid surface card with subtle borders and shadow on hover",
     "whenToUse": "Standard content containers, form wrappers, or data-dense layouts where clarity is more important than visual flair",
-    "capabilities": ["solid-surface", "hover-shadow", "compound-components"],
+    "capabilities": [
+      "solid-surface",
+      "hover-shadow",
+      "compound-components"
+    ],
     "complexity": "low",
     "dependencies": [],
-    "testIds": ["card"]
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-bento",
+    "file": "cards/card-bento.tsx",
+    "description": "Bento grid card with configurable column and row span for mosaic layouts",
+    "whenToUse": "Dashboard grids, portfolio showcases, or any bento-style layout requiring variable-sized cards",
+    "capabilities": [
+      "grid-span",
+      "gradient-background",
+      "hover-border",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-elevated",
+    "file": "cards/card-elevated.tsx",
+    "description": "Card with layered box shadows and lift-on-hover elevation effect",
+    "whenToUse": "Feature showcases, pricing cards, or content that needs to visually pop off the page with depth",
+    "capabilities": [
+      "layered-shadows",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-bordered",
+    "file": "cards/card-bordered.tsx",
+    "description": "Minimal card with prominent border and no shadow, accent border on hover",
+    "whenToUse": "Clean, flat design systems or wireframe-style UIs where borders define structure without shadow depth",
+    "capabilities": [
+      "border-emphasis",
+      "hover-accent-border",
+      "no-shadow",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-interactive",
+    "file": "cards/card-interactive.tsx",
+    "description": "Card with animated rotating conic-gradient border on hover for premium visual effect",
+    "whenToUse": "Feature highlights, premium tiers, or interactive card grids where hover delight matters",
+    "capabilities": [
+      "rotating-gradient-border",
+      "hover-animation",
+      "conic-gradient",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-spotlight",
+    "file": "cards/card-spotlight.tsx",
+    "description": "Card with cursor-tracking radial spotlight overlay that follows mouse position",
+    "whenToUse": "Interactive dashboards, feature grids, or any surface where a subtle spotlight effect adds engagement",
+    "capabilities": [
+      "cursor-tracking",
+      "radial-spotlight",
+      "hover-border",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-code",
+    "file": "cards/card-code.tsx",
+    "description": "Code snippet display card with dark background and colored token styling",
+    "whenToUse": "Code examples, API documentation, or any context displaying syntax-highlighted code blocks",
+    "capabilities": [
+      "code-display",
+      "dark-surface",
+      "hover-border",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-collapsible",
+    "file": "cards/card-collapsible.tsx",
+    "description": "Card with collapsible content section toggled by the header",
+    "whenToUse": "FAQ sections, settings panels, or any card where content should be expandable and collapsible",
+    "capabilities": [
+      "collapse-toggle",
+      "animated-height",
+      "hover-shadow",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-comparison",
+    "file": "cards/card-comparison.tsx",
+    "description": "Two-column comparison card for side-by-side plan or feature evaluation",
+    "whenToUse": "Pricing comparisons, feature matrices, or any context requiring side-by-side content comparison",
+    "capabilities": [
+      "two-column-layout",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-draggable",
+    "file": "cards/card-draggable.tsx",
+    "description": "Card with visual grab handle and cursor-grab styling for drag interactions",
+    "whenToUse": "Kanban boards, sortable lists, or any drag-and-drop interface where cards need visual drag affordances",
+    "capabilities": [
+      "grab-handle",
+      "cursor-grab",
+      "active-lift",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-feature",
+    "file": "cards/card-feature.tsx",
+    "description": "Feature showcase card with centered icon, title, and description layout",
+    "whenToUse": "Feature grids, product highlights, or landing page sections showcasing capabilities with icons",
+    "capabilities": [
+      "icon-top",
+      "centered-layout",
+      "hover-lift",
+      "hover-border-accent",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-frosted",
+    "file": "cards/card-frosted.tsx",
+    "description": "Heavy frosted glass card with strong backdrop blur and inset highlights",
+    "whenToUse": "Hero overlays, glassmorphism layouts, or any surface needing a strong frosted-glass depth effect",
+    "capabilities": [
+      "frosted-glass",
+      "heavy-blur",
+      "inset-highlight",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-gradient",
+    "file": "cards/card-gradient.tsx",
+    "description": "Card with subtle gradient background that shifts angle on hover",
+    "whenToUse": "Marketing sections, feature showcases, or any card where a gradient background adds visual warmth",
+    "capabilities": [
+      "gradient-bg",
+      "angle-shift-hover",
+      "hover-border",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-hover-fill",
+    "file": "cards/card-hover-fill.tsx",
+    "description": "Transparent card that fills with background color on hover",
+    "whenToUse": "Interactive grids, feature lists, or any card where a fill-on-hover effect signals interactivity",
+    "capabilities": [
+      "transparent-default",
+      "hover-fill",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-image-top",
+    "file": "cards/card-image-top.tsx",
+    "description": "Card with image placeholder at top and content area below",
+    "whenToUse": "Blog cards, product listings, or any card layout with a visual header image above text content",
+    "capabilities": [
+      "image-header",
+      "svg-placeholder",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-metric",
+    "file": "cards/card-metric.tsx",
+    "description": "Dashboard metric card with icon, label, value, and sparkline layout",
+    "whenToUse": "Analytics dashboards, KPI displays, or any context showing a single metric with supporting context",
+    "capabilities": [
+      "metric-display",
+      "icon-support",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-minimal",
+    "file": "cards/card-minimal.tsx",
+    "description": "Absolute minimum card with thin top border only and no background or shadow",
+    "whenToUse": "Ultra-clean layouts, text-heavy interfaces, or contexts where cards should be invisible containers",
+    "capabilities": [
+      "top-border-only",
+      "no-background",
+      "hover-border-color",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-neon",
+    "file": "cards/card-neon.tsx",
+    "description": "Card with neon glow border that pulses gently on a dark background",
+    "whenToUse": "Dark-themed dashboards, gaming UIs, or cyberpunk-aesthetic interfaces where neon glow defines the style",
+    "capabilities": [
+      "neon-glow",
+      "pulse-animation",
+      "dark-surface",
+      "hover-scale",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-notification",
+    "file": "cards/card-notification.tsx",
+    "description": "Notification card with colored left border indicating type: info, success, warning, error",
+    "whenToUse": "Alert displays, notification feeds, or any context where cards need to communicate severity via color",
+    "capabilities": [
+      "left-border-accent",
+      "notification-types",
+      "variant-prop",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-outline",
+    "file": "cards/card-outline.tsx",
+    "description": "Outline-only card with border that thickens and changes color on hover",
+    "whenToUse": "Wireframe-style UIs, minimal designs, or any card where outline-only treatment keeps the layout airy",
+    "capabilities": [
+      "outline-only",
+      "hover-border-thicken",
+      "no-background",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-paper",
+    "file": "cards/card-paper.tsx",
+    "description": "Paper-textured card with warm tint and subtle texture overlay",
+    "whenToUse": "Document-style layouts, note-taking UIs, or any context where a paper/parchment aesthetic fits",
+    "capabilities": [
+      "paper-texture",
+      "warm-tint",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-pricing",
+    "file": "cards/card-pricing.tsx",
+    "description": "Pricing card layout with title, price, feature list, and CTA button zones",
+    "whenToUse": "Pricing pages, plan comparison, or any subscription/product tier display",
+    "capabilities": [
+      "pricing-layout",
+      "feature-list",
+      "cta-zone",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-ribbon",
+    "file": "cards/card-ribbon.tsx",
+    "description": "Card with decorative corner ribbon badge for labels like New, Sale, or Featured",
+    "whenToUse": "Product cards, promotional items, or any card needing a corner ribbon to highlight status or category",
+    "capabilities": [
+      "corner-ribbon",
+      "ribbon-text-prop",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-skeleton",
+    "file": "cards/card-skeleton.tsx",
+    "description": "Loading skeleton card with shimmer animation for placeholder content",
+    "whenToUse": "Loading states, skeleton screens, or any card placeholder shown while data is being fetched",
+    "capabilities": [
+      "shimmer-animation",
+      "skeleton-blocks",
+      "placeholder-layout",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-split",
+    "file": "cards/card-split.tsx",
+    "description": "Horizontal split card with colored left accent bar and content area",
+    "whenToUse": "Categorized content, status-coded items, or any card needing a colored side accent for visual grouping",
+    "capabilities": [
+      "left-accent-bar",
+      "split-layout",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-stat",
+    "file": "cards/card-stat.tsx",
+    "description": "Single stat card optimized for large number display with supporting label",
+    "whenToUse": "Dashboard KPIs, counter displays, or any single-value metric that needs prominent visual treatment",
+    "capabilities": [
+      "large-number",
+      "supporting-label",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-team",
+    "file": "cards/card-team.tsx",
+    "description": "Team member card with centered avatar, name, role, and social links layout",
+    "whenToUse": "Team pages, about sections, or any context displaying individual team member profiles",
+    "capabilities": [
+      "avatar-zone",
+      "centered-layout",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-testimonial",
+    "file": "cards/card-testimonial.tsx",
+    "description": "Testimonial card with decorative quote mark, review text, and avatar attribution",
+    "whenToUse": "Customer reviews, testimonial sections, or any context displaying quoted feedback with attribution",
+    "capabilities": [
+      "quote-decoration",
+      "avatar-attribution",
+      "hover-lift",
+      "compound-components"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
+  },
+  {
+    "id": "card-timeline",
+    "file": "cards/card-timeline.tsx",
+    "description": "Timeline card with dot indicator, vertical connecting line, and content area",
+    "whenToUse": "Activity feeds, changelogs, or any chronological display where events are connected by a vertical line",
+    "capabilities": [
+      "timeline-dot",
+      "connecting-line",
+      "group-hover",
+      "compound-components"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "card"
+    ]
   },
   {
     "id": "input-standard",
-    "file": "input-standard.tsx",
+    "file": "inputs/input-standard.tsx",
     "description": "Standard input with label above and error message below",
     "whenToUse": "Most form contexts — simple, accessible, and predictable input layout",
-    "capabilities": ["label", "error-message", "forward-ref", "accessible"],
+    "capabilities": [
+      "label",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
     "complexity": "low",
     "dependencies": [],
-    "testIds": ["input"]
+    "testIds": [
+      "input"
+    ]
   },
   {
     "id": "input-floating",
-    "file": "input-floating.tsx",
+    "file": "inputs/input-floating.tsx",
     "description": "Input with floating label that animates up on focus or when filled",
     "whenToUse": "Compact forms, login screens, or Material Design-inspired interfaces where space is at a premium",
-    "capabilities": ["floating-label", "animated-transition", "error-message", "forward-ref", "accessible"],
+    "capabilities": [
+      "floating-label",
+      "animated-transition",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
     "complexity": "medium",
     "dependencies": [],
-    "testIds": ["input"]
+    "testIds": [
+      "input"
+    ]
+  },
+  {
+    "id": "input-underline",
+    "file": "inputs/input-underline.tsx",
+    "description": "Minimal input with bottom border only and animated focus color transition",
+    "whenToUse": "Minimalist forms, settings panels, or Material-inspired layouts where a clean underline look is preferred",
+    "capabilities": [
+      "underline-border",
+      "focus-color-transition",
+      "label",
+      "error-message",
+      "helper-text",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "input"
+    ]
+  },
+  {
+    "id": "input-pill",
+    "file": "inputs/input-pill.tsx",
+    "description": "Rounded pill-shaped input with filled background and focus ring",
+    "whenToUse": "Search bars, chat inputs, or rounded UI themes where pill-shaped inputs match the design language",
+    "capabilities": [
+      "pill-shape",
+      "filled-background",
+      "focus-ring",
+      "label",
+      "error-message",
+      "helper-text",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "input"
+    ]
+  },
+  {
+    "id": "input-search",
+    "file": "inputs/input-search.tsx",
+    "description": "Search-specific input with magnifying glass icon, clear button, and keyboard shortcut hint",
+    "whenToUse": "Search bars, command palettes, or filter inputs where search affordances like icons and clear buttons are expected",
+    "capabilities": [
+      "search-icon",
+      "clear-button",
+      "keyboard-hint",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "search-input"
+    ]
+  },
+  {
+    "id": "input-textarea",
+    "file": "inputs/input-textarea.tsx",
+    "description": "Auto-sizing textarea with label, character counter, and error handling",
+    "whenToUse": "Multi-line text entry, comments, descriptions, or any form field requiring more than a single line of input",
+    "capabilities": [
+      "auto-sizing",
+      "character-counter",
+      "label",
+      "error-message",
+      "helper-text",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "textarea"
+    ]
+  },
+  {
+    "id": "input-select",
+    "file": "inputs/input-select.tsx",
+    "description": "Native select dropdown with custom chevron icon, label, and error state",
+    "whenToUse": "Form dropdowns, filter selectors, or any context requiring a standard accessible select element",
+    "capabilities": [
+      "native-select",
+      "custom-chevron",
+      "placeholder",
+      "label",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "select"
+    ]
+  },
+  {
+    "id": "input-checkbox-group",
+    "file": "inputs/input-checkbox-group.tsx",
+    "description": "Grouped checkbox fieldset with label, multi-select values, and error state",
+    "whenToUse": "Multi-select option lists, settings preferences, or any form needing multiple boolean selections grouped together",
+    "capabilities": [
+      "checkbox-group",
+      "multi-select",
+      "label",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "checkbox-group-input"
+    ]
+  },
+  {
+    "id": "input-code",
+    "file": "inputs/input-code.tsx",
+    "description": "Code editor textarea with optional line numbers and monospace font styling",
+    "whenToUse": "Code entry fields, JSON editors, or any input requiring monospaced text with line number display",
+    "capabilities": [
+      "line-numbers",
+      "monospace",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "code-input"
+    ]
+  },
+  {
+    "id": "input-color",
+    "file": "inputs/input-color.tsx",
+    "description": "Color picker input with swatch preview and hex value display",
+    "whenToUse": "Theme customization, design tools, or any form field requiring color selection with visual preview",
+    "capabilities": [
+      "color-swatch",
+      "hex-display",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "color-input"
+    ]
+  },
+  {
+    "id": "input-combobox",
+    "file": "inputs/input-combobox.tsx",
+    "description": "Searchable combobox input with filtered dropdown options and keyboard navigation",
+    "whenToUse": "Autocomplete fields, search-select combos, or any input where users filter from a predefined option list",
+    "capabilities": [
+      "search-filter",
+      "dropdown-options",
+      "keyboard-navigation",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "combobox-input"
+    ]
+  },
+  {
+    "id": "input-currency",
+    "file": "inputs/input-currency.tsx",
+    "description": "Currency input with leading symbol prefix and trailing currency code badge",
+    "whenToUse": "Payment forms, pricing inputs, or any field where monetary values need clear currency context",
+    "capabilities": [
+      "currency-symbol",
+      "currency-code",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "currency-input"
+    ]
+  },
+  {
+    "id": "input-date",
+    "file": "inputs/input-date.tsx",
+    "description": "Date input with calendar icon and native date picker integration",
+    "whenToUse": "Date selection fields, booking forms, or any input requiring a calendar date value",
+    "capabilities": [
+      "calendar-icon",
+      "native-date-picker",
+      "label",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "date-input"
+    ]
+  },
+  {
+    "id": "input-email",
+    "file": "inputs/input-email.tsx",
+    "description": "Email input with at-sign icon and email-specific validation styling",
+    "whenToUse": "Registration forms, contact forms, or any input specifically for email address entry",
+    "capabilities": [
+      "email-icon",
+      "helper-text",
+      "label",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "email-input"
+    ]
+  },
+  {
+    "id": "input-file",
+    "file": "inputs/input-file.tsx",
+    "description": "File upload input with drag-and-drop zone, file list display, and accept filter",
+    "whenToUse": "File uploads, document attachments, or any form field requiring file selection with drag-and-drop support",
+    "capabilities": [
+      "drag-and-drop",
+      "file-list",
+      "accept-filter",
+      "multiple-files",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "file-input"
+    ]
+  },
+  {
+    "id": "input-multiselect",
+    "file": "inputs/input-multiselect.tsx",
+    "description": "Multi-select dropdown with chip display for selected items and toggle selection",
+    "whenToUse": "Tag selection, multi-category filters, or any input where users select multiple options from a dropdown",
+    "capabilities": [
+      "multi-select",
+      "chip-display",
+      "dropdown-toggle",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "multiselect-input"
+    ]
+  },
+  {
+    "id": "input-number",
+    "file": "inputs/input-number.tsx",
+    "description": "Numeric input with increment/decrement stepper buttons and min/max constraints",
+    "whenToUse": "Quantity selectors, numeric settings, or any input where step-based number entry is needed",
+    "capabilities": [
+      "stepper-buttons",
+      "min-max",
+      "step-value",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "number-input"
+    ]
+  },
+  {
+    "id": "input-otp",
+    "file": "inputs/input-otp.tsx",
+    "description": "One-time password input with individual digit boxes and auto-advance on entry",
+    "whenToUse": "Two-factor authentication, verification codes, or any input requiring a fixed-length numeric code",
+    "capabilities": [
+      "digit-boxes",
+      "auto-advance",
+      "configurable-length",
+      "on-complete-callback",
+      "label",
+      "error-message"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "otp-input"
+    ]
+  },
+  {
+    "id": "input-password",
+    "file": "inputs/input-password.tsx",
+    "description": "Password input with toggle visibility button to show/hide entered text",
+    "whenToUse": "Login forms, registration forms, or any password entry field needing a show/hide toggle",
+    "capabilities": [
+      "visibility-toggle",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "password-input"
+    ]
+  },
+  {
+    "id": "input-phone",
+    "file": "inputs/input-phone.tsx",
+    "description": "Phone number input with country code selector dropdown and flag display",
+    "whenToUse": "Contact forms, international registration, or any phone input needing country code selection",
+    "capabilities": [
+      "country-selector",
+      "flag-display",
+      "dial-code",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "phone-input"
+    ]
+  },
+  {
+    "id": "input-pin",
+    "file": "inputs/input-pin.tsx",
+    "description": "PIN entry input with individual masked digit boxes and auto-advance",
+    "whenToUse": "PIN codes, security codes, or any short numeric input requiring masked individual digit entry",
+    "capabilities": [
+      "masked-digits",
+      "auto-advance",
+      "configurable-length",
+      "on-complete-callback",
+      "label",
+      "error-message"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "pin-input"
+    ]
+  },
+  {
+    "id": "input-radio-cards",
+    "file": "inputs/input-radio-cards.tsx",
+    "description": "Radio group displayed as selectable cards with title and optional description",
+    "whenToUse": "Plan selection, option pickers, or any single-select context where card-style presentation improves scannability",
+    "capabilities": [
+      "radio-cards",
+      "description-text",
+      "selected-state",
+      "label",
+      "error-message",
+      "accessible"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "radio-cards-input"
+    ]
+  },
+  {
+    "id": "input-range",
+    "file": "inputs/input-range.tsx",
+    "description": "Range slider input with filled track, value display badge, and label",
+    "whenToUse": "Volume controls, price filters, or any continuous value selection needing a slider with visual feedback",
+    "capabilities": [
+      "filled-track",
+      "value-display",
+      "min-max",
+      "label",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "range-input"
+    ]
+  },
+  {
+    "id": "input-rating",
+    "file": "inputs/input-rating.tsx",
+    "description": "Star rating input with hover preview and click-to-select interaction",
+    "whenToUse": "Review forms, feedback widgets, or any context where users rate items on a star scale",
+    "capabilities": [
+      "star-rating",
+      "hover-preview",
+      "configurable-max",
+      "label",
+      "error-message"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "rating-input"
+    ]
+  },
+  {
+    "id": "input-rich-text",
+    "file": "inputs/input-rich-text.tsx",
+    "description": "Rich text editor with formatting toolbar for bold, italic, and list operations",
+    "whenToUse": "Content authoring, comment editors, or any input requiring basic rich text formatting capabilities",
+    "capabilities": [
+      "formatting-toolbar",
+      "bold-italic",
+      "list-support",
+      "contenteditable",
+      "label",
+      "error-message"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "rich-text-input"
+    ]
+  },
+  {
+    "id": "input-slider-range",
+    "file": "inputs/input-slider-range.tsx",
+    "description": "Dual-thumb range slider for selecting a min/max value range",
+    "whenToUse": "Price range filters, date range selectors, or any input requiring a bounded range selection",
+    "capabilities": [
+      "dual-thumb",
+      "range-selection",
+      "filled-track",
+      "min-max",
+      "label"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "slider-range-input"
+    ]
+  },
+  {
+    "id": "input-tags",
+    "file": "inputs/input-tags.tsx",
+    "description": "Tag input with inline chip display, add-on-enter, and remove-on-backspace",
+    "whenToUse": "Tag entry, keyword inputs, or any field where users build a list of items by typing and pressing Enter",
+    "capabilities": [
+      "tag-chips",
+      "add-on-enter",
+      "remove-on-backspace",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "tags-input"
+    ]
+  },
+  {
+    "id": "input-time",
+    "file": "inputs/input-time.tsx",
+    "description": "Time input with clock icon and native time picker integration",
+    "whenToUse": "Scheduling forms, time selection, or any input requiring a time-of-day value",
+    "capabilities": [
+      "clock-icon",
+      "native-time-picker",
+      "label",
+      "error-message",
+      "forward-ref",
+      "accessible"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "time-input"
+    ]
+  },
+  {
+    "id": "input-toggle-group",
+    "file": "inputs/input-toggle-group.tsx",
+    "description": "Segmented toggle group input with radio-group semantics and pill indicator",
+    "whenToUse": "View mode toggles, filter selectors, or any single-select option set displayed as a segmented control",
+    "capabilities": [
+      "segmented-control",
+      "radio-group",
+      "pill-indicator",
+      "label",
+      "error-message",
+      "accessible"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "toggle-group-input"
+    ]
+  },
+  {
+    "id": "input-url",
+    "file": "inputs/input-url.tsx",
+    "description": "URL input with protocol prefix badge and inline validation styling",
+    "whenToUse": "Website fields, API endpoint inputs, or any form field specifically for URL entry",
+    "capabilities": [
+      "protocol-prefix",
+      "label",
+      "error-message",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "url-input"
+    ]
   },
   {
     "id": "badge-pill",
-    "file": "badge-pill.tsx",
+    "file": "badges/badge-pill.tsx",
     "description": "Rounded pill badge with solid, subtle, and outline visual treatments and color options",
     "whenToUse": "Tags, categories, status labels, or any context where small colored labels communicate state or type",
-    "capabilities": ["pill-shape", "solid-variant", "subtle-variant", "outline-variant", "color-options"],
+    "capabilities": [
+      "pill-shape",
+      "solid-variant",
+      "subtle-variant",
+      "outline-variant",
+      "color-options"
+    ],
     "complexity": "low",
-    "dependencies": ["class-variance-authority"],
-    "testIds": ["badge"]
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
   },
   {
     "id": "badge-dot",
-    "file": "badge-dot.tsx",
+    "file": "badges/badge-dot.tsx",
     "description": "Compact badge with colored status dot indicator for status displays",
     "whenToUse": "Status indicators, connection states, activity presence, or anywhere a small dot conveys live state",
-    "capabilities": ["status-dot", "compact-size", "color-variants", "dot-animation"],
+    "capabilities": [
+      "status-dot",
+      "compact-size",
+      "color-variants",
+      "dot-animation"
+    ],
     "complexity": "low",
-    "dependencies": ["class-variance-authority"],
-    "testIds": ["badge"]
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-glow",
+    "file": "badges/badge-glow.tsx",
+    "description": "Pill badge with colored outer glow shadow that intensifies on hover",
+    "whenToUse": "Highlighted status labels, notification badges, or dark-themed UIs where a glowing badge draws attention",
+    "capabilities": [
+      "glow-shadow",
+      "hover-intensify",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-count",
+    "file": "badges/badge-count.tsx",
+    "description": "Numeric count badge with max overflow display and scale animation on value change",
+    "whenToUse": "Notification counts, unread indicators, or any context showing a numeric value that updates dynamically",
+    "capabilities": [
+      "numeric-display",
+      "max-overflow",
+      "change-animation",
+      "color-options"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-tag",
+    "file": "badges/badge-tag.tsx",
+    "description": "Rectangular tag badge with optional leading icon and uppercase text treatment",
+    "whenToUse": "Category labels, filter chips, metadata tags, or any context needing a compact labeled tag with optional icon",
+    "capabilities": [
+      "tag-shape",
+      "leading-icon",
+      "uppercase-text",
+      "hover-border",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-removable",
+    "file": "badges/badge-removable.tsx",
+    "description": "Pill badge with dismiss button and scale-out exit animation on removal",
+    "whenToUse": "Selected filters, tag inputs, multi-select chips, or any context where users can remove applied badges",
+    "capabilities": [
+      "dismiss-button",
+      "exit-animation",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-status-bar",
+    "file": "badges/badge-status-bar.tsx",
+    "description": "Status badge with bottom progress bar showing completion percentage",
+    "whenToUse": "Task status, upload progress, step indicators, or any badge that needs to communicate partial completion",
+    "capabilities": [
+      "progress-bar",
+      "percentage-display",
+      "color-options",
+      "multiple-sizes",
+      "progressbar-role"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-avatar",
+    "file": "badges/badge-avatar.tsx",
+    "description": "Pill badge with embedded small avatar image for user-associated labels",
+    "whenToUse": "User mentions, assignee labels, or any badge needing an avatar thumbnail alongside text",
+    "capabilities": [
+      "avatar-embed",
+      "pill-shape",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-beta",
+    "file": "badges/badge-beta.tsx",
+    "description": "Dashed-border beta/experimental badge with bold uppercase tracking",
+    "whenToUse": "Feature flags, experimental labels, or any context marking features as beta or in-progress",
+    "capabilities": [
+      "dashed-border",
+      "uppercase-tracking",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-color-swatch",
+    "file": "badges/badge-color-swatch.tsx",
+    "description": "Badge with color swatch circle and monospace hex value display",
+    "whenToUse": "Color palettes, design tokens, or any context displaying a color value with visual swatch preview",
+    "capabilities": [
+      "color-swatch",
+      "monospace-text",
+      "visual-variants",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-countdown",
+    "file": "badges/badge-countdown.tsx",
+    "description": "Live countdown badge with tabular-nums font and time-remaining display",
+    "whenToUse": "Expiring offers, auction timers, or any badge showing a countdown to a deadline",
+    "capabilities": [
+      "countdown-timer",
+      "tabular-nums",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-gradient",
+    "file": "badges/badge-gradient.tsx",
+    "description": "Pill badge with gradient background spanning multiple color stops",
+    "whenToUse": "Premium labels, featured tags, or any badge needing a vibrant gradient treatment to stand out",
+    "capabilities": [
+      "gradient-bg",
+      "multiple-presets",
+      "hover-shadow",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-icon",
+    "file": "badges/badge-icon.tsx",
+    "description": "Icon-only circular badge for compact status or action indicators",
+    "whenToUse": "Status icons, action indicators, or any context needing a small circular icon badge without text",
+    "capabilities": [
+      "icon-only",
+      "circular",
+      "hover-scale",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-icon-text",
+    "file": "badges/badge-icon-text.tsx",
+    "description": "Pill badge with leading icon slot and text label for enriched status display",
+    "whenToUse": "Status badges with icons, feature labels, or any badge needing both an icon and text for clarity",
+    "capabilities": [
+      "icon-slot",
+      "text-label",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-keyboard",
+    "file": "badges/badge-keyboard.tsx",
+    "description": "Keyboard shortcut badge displaying key combinations with styled key caps",
+    "whenToUse": "Keyboard shortcut hints, command palettes, or any UI showing keyboard key combinations",
+    "capabilities": [
+      "key-cap-style",
+      "monospace-font",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-label",
+    "file": "badges/badge-label.tsx",
+    "description": "Two-part label badge with colored key section and value section side by side",
+    "whenToUse": "Key-value displays, metadata labels, or any badge needing a labeled prefix with a distinct value section",
+    "capabilities": [
+      "two-part-layout",
+      "key-value",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-new",
+    "file": "badges/badge-new.tsx",
+    "description": "Bold NEW badge with shimmer sweep animation for highlighting fresh content",
+    "whenToUse": "New feature indicators, recently added items, or any content needing a prominent new label",
+    "capabilities": [
+      "shimmer-animation",
+      "bold-uppercase",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-notification-dot",
+    "file": "badges/badge-notification-dot.tsx",
+    "description": "Absolute-positioned notification dot with configurable position and optional pulse",
+    "whenToUse": "Unread indicators on icons, avatar badges, or any element needing a small positioned notification dot",
+    "capabilities": [
+      "absolute-position",
+      "configurable-position",
+      "pulse-animation",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-online",
+    "file": "badges/badge-online.tsx",
+    "description": "Online status badge with animated dot for online, offline, away, and busy states",
+    "whenToUse": "User presence indicators, chat status, or any context showing real-time availability state",
+    "capabilities": [
+      "status-states",
+      "animated-dot",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-outline",
+    "file": "badges/badge-outline.tsx",
+    "description": "Outline-only pill badge with transparent background and hover fill effect",
+    "whenToUse": "Subtle labels, secondary tags, or any badge where a border-only treatment keeps the UI minimal",
+    "capabilities": [
+      "outline-only",
+      "hover-fill",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-percentage",
+    "file": "badges/badge-percentage.tsx",
+    "description": "Percentage badge with tabular-nums display and color coding by value range",
+    "whenToUse": "Completion rates, score displays, or any badge showing a percentage with semantic color coding",
+    "capabilities": [
+      "percentage-display",
+      "tabular-nums",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-priority",
+    "file": "badges/badge-priority.tsx",
+    "description": "Priority level badge with P0-P3 severity levels and color-coded backgrounds",
+    "whenToUse": "Issue trackers, task boards, or any context where priority levels need compact visual representation",
+    "capabilities": [
+      "priority-levels",
+      "color-coded",
+      "bold-tabular-nums",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-role",
+    "file": "badges/badge-role.tsx",
+    "description": "User role badge with uppercase tracking for admin, member, and viewer roles",
+    "whenToUse": "User management, team lists, or any context displaying user permission roles as badges",
+    "capabilities": [
+      "role-variants",
+      "uppercase-tracking",
+      "color-coded",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-soft",
+    "file": "badges/badge-soft.tsx",
+    "description": "Soft-tinted pill badge with low-opacity background and hover intensification",
+    "whenToUse": "Subtle status labels, gentle categorization, or any badge needing a muted pastel appearance",
+    "capabilities": [
+      "soft-tint",
+      "hover-intensify",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-step",
+    "file": "badges/badge-step.tsx",
+    "description": "Circular step indicator badge with pending, active, and complete states",
+    "whenToUse": "Step wizards, progress indicators, or any numbered sequence where step state needs visual feedback",
+    "capabilities": [
+      "step-number",
+      "state-variants",
+      "active-ring",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-streak",
+    "file": "badges/badge-streak.tsx",
+    "description": "Streak counter badge with fire icon and intensity-based color escalation",
+    "whenToUse": "Gamification elements, daily streaks, or any counter where intensity/magnitude drives visual treatment",
+    "capabilities": [
+      "streak-counter",
+      "intensity-variants",
+      "fire-icon",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-time-ago",
+    "file": "badges/badge-time-ago.tsx",
+    "description": "Relative time badge displaying human-readable time-ago text with clock icon",
+    "whenToUse": "Activity feeds, comment timestamps, or any badge showing when something happened in relative terms",
+    "capabilities": [
+      "relative-time",
+      "clock-icon",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-trending",
+    "file": "badges/badge-trending.tsx",
+    "description": "Trending badge with directional arrow icon for up, down, and flat trends",
+    "whenToUse": "Analytics dashboards, stock tickers, or any badge showing directional trend with percentage change",
+    "capabilities": [
+      "direction-variants",
+      "trend-arrow",
+      "color-coded",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-verified",
+    "file": "badges/badge-verified.tsx",
+    "description": "Verified badge with checkmark icon and trust-signaling color treatment",
+    "whenToUse": "User profiles, verified accounts, or any context where a verified/trusted status needs visual confirmation",
+    "capabilities": [
+      "checkmark-icon",
+      "trust-signal",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "badge-version",
+    "file": "badges/badge-version.tsx",
+    "description": "Version number badge with monospace font, inset ring, and semantic versioning display",
+    "whenToUse": "Software version labels, API version indicators, or any badge displaying a version string",
+    "capabilities": [
+      "monospace-font",
+      "inset-ring",
+      "color-options",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "testIds": [
+      "badge"
+    ]
+  },
+  {
+    "id": "toggle-switch",
+    "file": "toggles/toggle-switch.tsx",
+    "description": "iOS-style toggle switch with sliding thumb and smooth color transition",
+    "whenToUse": "Boolean settings, feature flags, or any on/off toggle where a sliding switch metaphor is intuitive",
+    "capabilities": [
+      "switch-role",
+      "sliding-thumb",
+      "keyboard-accessible",
+      "label",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-switch"
+    ]
+  },
+  {
+    "id": "toggle-checkbox",
+    "file": "toggles/toggle-checkbox.tsx",
+    "description": "Animated checkbox with stroke-dash check mark draw-in animation",
+    "whenToUse": "Multi-select lists, task completion, terms acceptance, or any boolean toggle needing a checkbox affordance",
+    "capabilities": [
+      "check-animation",
+      "stroke-dash",
+      "keyboard-accessible",
+      "label",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-checkbox"
+    ]
+  },
+  {
+    "id": "toggle-radio",
+    "file": "toggles/toggle-radio.tsx",
+    "description": "Radio button with scaling dot indicator and smooth transition",
+    "whenToUse": "Single-select option groups, survey questions, or any mutually exclusive choice set",
+    "capabilities": [
+      "radio-group",
+      "scale-animation",
+      "keyboard-accessible",
+      "label",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-radio"
+    ]
+  },
+  {
+    "id": "toggle-accordion",
+    "file": "toggles/toggle-accordion.tsx",
+    "description": "Accordion panel with animated height expand/collapse and chevron rotation",
+    "whenToUse": "FAQ sections, settings groups, or any content that should be expandable/collapsible with a title trigger",
+    "capabilities": [
+      "animated-height",
+      "chevron-rotation",
+      "default-open",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-accordion"
+    ]
+  },
+  {
+    "id": "toggle-bookmark",
+    "file": "toggles/toggle-bookmark.tsx",
+    "description": "Bookmark toggle button with fill animation and bounce effect on activation",
+    "whenToUse": "Save/bookmark actions, reading lists, or any context where users save items for later",
+    "capabilities": [
+      "bookmark-icon",
+      "fill-animation",
+      "bounce-effect",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-bookmark"
+    ]
+  },
+  {
+    "id": "toggle-button-group",
+    "file": "toggles/toggle-button-group.tsx",
+    "description": "Segmented button group with radio semantics and joined border treatment",
+    "whenToUse": "View mode selectors, alignment toggles, or any single-select group of adjacent buttons",
+    "capabilities": [
+      "radio-group",
+      "joined-borders",
+      "active-highlight",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-button-group"
+    ]
+  },
+  {
+    "id": "toggle-chip",
+    "file": "toggles/toggle-chip.tsx",
+    "description": "Multi-select chip group with check icon on selected chips and wrap layout",
+    "whenToUse": "Filter chips, tag selection, or any multi-select context using pill-shaped toggleable chips",
+    "capabilities": [
+      "multi-select",
+      "check-icon",
+      "wrap-layout",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-chip"
+    ]
+  },
+  {
+    "id": "toggle-color-picker",
+    "file": "toggles/toggle-color-picker.tsx",
+    "description": "Color swatch picker with check mark on selected color and circular swatches",
+    "whenToUse": "Theme selectors, color customization, or any context where users pick from a set of color options",
+    "capabilities": [
+      "color-swatches",
+      "selected-check",
+      "circular-options",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-color-picker"
+    ]
+  },
+  {
+    "id": "toggle-combobox-headless",
+    "file": "toggles/toggle-combobox-headless.tsx",
+    "description": "Headless combobox with search input, filtered dropdown, and check on selected",
+    "whenToUse": "Searchable select fields, command palettes, or any context needing type-ahead filtering of options",
+    "capabilities": [
+      "search-filter",
+      "dropdown-list",
+      "selected-check",
+      "keyboard-navigation",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-combobox"
+    ]
+  },
+  {
+    "id": "toggle-disclosure",
+    "file": "toggles/toggle-disclosure.tsx",
+    "description": "Disclosure widget with inline caret rotation and animated content reveal",
+    "whenToUse": "Show/hide details, progressive disclosure, or any compact content toggle with a minimal trigger",
+    "capabilities": [
+      "caret-rotation",
+      "content-reveal",
+      "default-open",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-disclosure"
+    ]
+  },
+  {
+    "id": "toggle-drawer",
+    "file": "toggles/toggle-drawer.tsx",
+    "description": "Slide-in drawer panel with backdrop overlay and close button",
+    "whenToUse": "Side panels, mobile navigation, or any off-canvas content that slides in from the edge",
+    "capabilities": [
+      "slide-animation",
+      "backdrop-overlay",
+      "close-button",
+      "body-scroll-lock",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-drawer"
+    ]
+  },
+  {
+    "id": "toggle-dropdown",
+    "file": "toggles/toggle-dropdown.tsx",
+    "description": "Dropdown menu with trigger button, animated panel, and outside-click dismiss",
+    "whenToUse": "Action menus, overflow menus, or any toggle-triggered dropdown panel",
+    "capabilities": [
+      "dropdown-panel",
+      "outside-click-dismiss",
+      "chevron-rotation",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-dropdown"
+    ]
+  },
+  {
+    "id": "toggle-emoji",
+    "file": "toggles/toggle-emoji.tsx",
+    "description": "Emoji reaction picker with toggleable emoji buttons and bounce animation",
+    "whenToUse": "Reaction bars, feedback widgets, or any context where users react with emoji toggles",
+    "capabilities": [
+      "emoji-options",
+      "multi-select",
+      "bounce-animation",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-emoji"
+    ]
+  },
+  {
+    "id": "toggle-expand",
+    "file": "toggles/toggle-expand.tsx",
+    "description": "Expand/collapse button with rotating chevron and accessible aria-expanded",
+    "whenToUse": "Show more/less triggers, collapsible sections, or any standalone expand/collapse toggle button",
+    "capabilities": [
+      "chevron-rotation",
+      "aria-expanded",
+      "label-prop",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-expand"
+    ]
+  },
+  {
+    "id": "toggle-favorite",
+    "file": "toggles/toggle-favorite.tsx",
+    "description": "Heart-shaped favorite toggle with fill animation and bounce on activation",
+    "whenToUse": "Like buttons, wishlist toggles, or any context where users mark items as favorites",
+    "capabilities": [
+      "heart-icon",
+      "fill-animation",
+      "bounce-effect",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-favorite"
+    ]
+  },
+  {
+    "id": "toggle-listbox",
+    "file": "toggles/toggle-listbox.tsx",
+    "description": "Listbox select with trigger button, scrollable dropdown, and check on selected",
+    "whenToUse": "Custom select dropdowns, option pickers, or any context needing a styled alternative to native select",
+    "capabilities": [
+      "listbox-pattern",
+      "scrollable-dropdown",
+      "selected-check",
+      "outside-click-dismiss",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-listbox"
+    ]
+  },
+  {
+    "id": "toggle-menu",
+    "file": "toggles/toggle-menu.tsx",
+    "description": "Context menu with vertical dots trigger, item list, and danger item styling",
+    "whenToUse": "Row actions, card menus, or any context needing a three-dot overflow menu with action items",
+    "capabilities": [
+      "dots-trigger",
+      "action-items",
+      "danger-variant",
+      "outside-click-dismiss",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-menu"
+    ]
+  },
+  {
+    "id": "toggle-modal",
+    "file": "toggles/toggle-modal.tsx",
+    "description": "Modal dialog with backdrop overlay, close button, and body scroll lock",
+    "whenToUse": "Confirmation dialogs, detail views, or any content that should appear in a centered overlay",
+    "capabilities": [
+      "modal-overlay",
+      "backdrop-blur",
+      "close-button",
+      "body-scroll-lock",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-modal"
+    ]
+  },
+  {
+    "id": "toggle-password-vis",
+    "file": "toggles/toggle-password-vis.tsx",
+    "description": "Password visibility toggle button with eye/eye-slash icon swap",
+    "whenToUse": "Password fields, secret inputs, or any context needing a show/hide toggle for sensitive text",
+    "capabilities": [
+      "eye-icon-swap",
+      "aria-pressed",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-password-vis"
+    ]
+  },
+  {
+    "id": "toggle-pill-group",
+    "file": "toggles/toggle-pill-group.tsx",
+    "description": "Pill-shaped segmented control with animated sliding indicator behind selected option",
+    "whenToUse": "Tab-like navigation, view mode selectors, or any segmented control where a sliding pill indicator is desired",
+    "capabilities": [
+      "sliding-indicator",
+      "pill-shape",
+      "animated-transition",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "toggle-pill-group"
+    ]
+  },
+  {
+    "id": "toggle-popover",
+    "file": "toggles/toggle-popover.tsx",
+    "description": "Popover panel triggered by a button with outside-click dismiss and smooth animation",
+    "whenToUse": "Info tooltips, contextual help, or any small overlay panel triggered by a button click",
+    "capabilities": [
+      "popover-panel",
+      "outside-click-dismiss",
+      "smooth-animation",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-popover"
+    ]
+  },
+  {
+    "id": "toggle-size-picker",
+    "file": "toggles/toggle-size-picker.tsx",
+    "description": "Size selector with radio-group buttons for XS through XL sizes",
+    "whenToUse": "Product size selection, clothing size pickers, or any context with a fixed set of size options",
+    "capabilities": [
+      "size-options",
+      "radio-group",
+      "selected-highlight",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-size-picker"
+    ]
+  },
+  {
+    "id": "toggle-slider",
+    "file": "toggles/toggle-slider.tsx",
+    "description": "Slider control with filled track, thumb, and optional value label display",
+    "whenToUse": "Volume controls, brightness sliders, or any continuous value selection needing a draggable slider",
+    "capabilities": [
+      "filled-track",
+      "thumb-control",
+      "value-label",
+      "min-max-step",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-slider"
+    ]
+  },
+  {
+    "id": "toggle-star-rating",
+    "file": "toggles/toggle-star-rating.tsx",
+    "description": "Star rating toggle with hover preview and click-to-set interaction",
+    "whenToUse": "Review ratings, feedback forms, or any context where users rate with a star-based scale",
+    "capabilities": [
+      "star-icons",
+      "hover-preview",
+      "click-to-set",
+      "configurable-max",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-star-rating"
+    ]
+  },
+  {
+    "id": "toggle-stepper",
+    "file": "toggles/toggle-stepper.tsx",
+    "description": "Numeric stepper with minus/plus buttons and min/max boundaries",
+    "whenToUse": "Quantity selectors, cart item counts, or any context needing a compact increment/decrement control",
+    "capabilities": [
+      "increment-decrement",
+      "min-max-bounds",
+      "step-value",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-stepper"
+    ]
+  },
+  {
+    "id": "toggle-switch-icon",
+    "file": "toggles/toggle-switch-icon.tsx",
+    "description": "Toggle switch with embedded sun/moon icons for light/dark mode switching",
+    "whenToUse": "Theme toggles, dark mode switches, or any toggle where icons inside the track communicate the states",
+    "capabilities": [
+      "embedded-icons",
+      "sun-moon",
+      "switch-role",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-switch-icon"
+    ]
+  },
+  {
+    "id": "toggle-switch-labeled",
+    "file": "toggles/toggle-switch-labeled.tsx",
+    "description": "Toggle switch with ON/OFF text labels embedded inside the track",
+    "whenToUse": "Settings where explicit on/off labeling inside the switch adds clarity beyond color alone",
+    "capabilities": [
+      "embedded-labels",
+      "on-off-text",
+      "switch-role",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-switch-labeled"
+    ]
+  },
+  {
+    "id": "toggle-tab",
+    "file": "toggles/toggle-tab.tsx",
+    "description": "Tab bar with animated underline indicator that slides to the active tab",
+    "whenToUse": "Tab navigation, content sections, or any context where tabs with a sliding underline indicator are needed",
+    "capabilities": [
+      "sliding-underline",
+      "animated-indicator",
+      "tab-options",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "toggle-tab"
+    ]
+  },
+  {
+    "id": "toggle-thumbs",
+    "file": "toggles/toggle-thumbs.tsx",
+    "description": "Thumbs up/down toggle pair for binary feedback with independent toggle states",
+    "whenToUse": "Feedback widgets, content voting, or any context where binary thumbs-up/down voting is needed",
+    "capabilities": [
+      "thumbs-pair",
+      "independent-toggle",
+      "color-feedback",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "toggle-thumbs"
+    ]
+  },
+  {
+    "id": "toggle-tooltip",
+    "file": "toggles/toggle-tooltip.tsx",
+    "description": "Hover-triggered tooltip with configurable position and smooth fade animation",
+    "whenToUse": "Help text, label hints, or any element needing a tooltip on hover for additional context",
+    "capabilities": [
+      "hover-trigger",
+      "configurable-position",
+      "fade-animation",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "toggle-tooltip"
+    ]
+  },
+  {
+    "id": "avatar-initials",
+    "file": "avatars/avatar-initials.tsx",
+    "description": "Circular avatar showing computed initials with deterministic color based on name hash",
+    "whenToUse": "User lists, comments, or profiles where no image is available and initials serve as a fallback",
+    "capabilities": [
+      "initials-extraction",
+      "deterministic-color",
+      "multiple-sizes",
+      "hover-scale"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-initials"
+    ]
+  },
+  {
+    "id": "avatar-image",
+    "file": "avatars/avatar-image.tsx",
+    "description": "Image avatar with loading skeleton and automatic initials fallback on error",
+    "whenToUse": "User profiles, team directories, or any avatar display where an image is available but may fail to load",
+    "capabilities": [
+      "image-loading",
+      "skeleton-placeholder",
+      "initials-fallback",
+      "multiple-sizes",
+      "hover-ring"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "avatar-image"
+    ]
+  },
+  {
+    "id": "avatar-group",
+    "file": "avatars/avatar-group.tsx",
+    "description": "Stacked avatar group with overlap, max count, and +N remainder indicator",
+    "whenToUse": "Team displays, shared document indicators, or any context showing multiple users in compact space",
+    "capabilities": [
+      "stacked-overlap",
+      "max-count",
+      "remainder-badge",
+      "multiple-sizes",
+      "hover-scale"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "avatar-group"
+    ]
+  },
+  {
+    "id": "avatar-badge",
+    "file": "avatars/avatar-badge.tsx",
+    "description": "Avatar with numeric notification badge overlay showing count with 99+ overflow",
+    "whenToUse": "Notification avatars, unread message counts, or any avatar needing a numeric badge indicator",
+    "capabilities": [
+      "notification-badge",
+      "count-overflow",
+      "multiple-sizes",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-badge"
+    ]
+  },
+  {
+    "id": "avatar-compact",
+    "file": "avatars/avatar-compact.tsx",
+    "description": "Extra-small 24px avatar for inline use in dense layouts with initials fallback",
+    "whenToUse": "Inline mentions, dense lists, or any context needing the smallest possible avatar representation",
+    "capabilities": [
+      "compact-size",
+      "initials-fallback",
+      "image-support"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-compact"
+    ]
+  },
+  {
+    "id": "avatar-connection",
+    "file": "avatars/avatar-connection.tsx",
+    "description": "Two avatars connected by a dashed line indicating a relationship or connection",
+    "whenToUse": "Social connections, team pairings, or any context showing a relationship between two users",
+    "capabilities": [
+      "dual-avatar",
+      "connecting-line",
+      "hover-scale",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-connection"
+    ]
+  },
+  {
+    "id": "avatar-crop",
+    "file": "avatars/avatar-crop.tsx",
+    "description": "Avatar with crop overlay grid for image editing preview mode",
+    "whenToUse": "Avatar editing flows, image crop previews, or any context showing a cropping state on an avatar",
+    "capabilities": [
+      "crop-overlay",
+      "editing-mode",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-crop"
+    ]
+  },
+  {
+    "id": "avatar-editable",
+    "file": "avatars/avatar-editable.tsx",
+    "description": "Avatar with camera icon overlay on hover for triggering edit/upload action",
+    "whenToUse": "Profile editing, account settings, or any avatar that users can click to change their photo",
+    "capabilities": [
+      "camera-overlay",
+      "hover-reveal",
+      "click-handler",
+      "multiple-sizes",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "avatar-editable"
+    ]
+  },
+  {
+    "id": "avatar-emoji",
+    "file": "avatars/avatar-emoji.tsx",
+    "description": "Emoji avatar displaying a single emoji character in a circular container",
+    "whenToUse": "Fun user representations, placeholder avatars, or any context where emoji replaces a photo",
+    "capabilities": [
+      "emoji-display",
+      "hover-scale",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-emoji"
+    ]
+  },
+  {
+    "id": "avatar-flag",
+    "file": "avatars/avatar-flag.tsx",
+    "description": "Avatar with small country flag badge in the corner",
+    "whenToUse": "International user lists, region indicators, or any avatar needing a country/locale flag overlay",
+    "capabilities": [
+      "flag-badge",
+      "corner-position",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-flag"
+    ]
+  },
+  {
+    "id": "avatar-gradient",
+    "file": "avatars/avatar-gradient.tsx",
+    "description": "Initials avatar with gradient background based on deterministic name hash",
+    "whenToUse": "Colorful user lists, modern UIs, or any avatar fallback where gradient adds visual variety",
+    "capabilities": [
+      "gradient-bg",
+      "deterministic-color",
+      "initials",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-gradient"
+    ]
+  },
+  {
+    "id": "avatar-grid",
+    "file": "avatars/avatar-grid.tsx",
+    "description": "Grid layout of avatars in configurable 3 or 4 columns",
+    "whenToUse": "Team grids, participant lists, or any context displaying multiple avatars in a structured grid",
+    "capabilities": [
+      "grid-layout",
+      "configurable-columns",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-grid"
+    ]
+  },
+  {
+    "id": "avatar-icon",
+    "file": "avatars/avatar-icon.tsx",
+    "description": "Avatar with generic icon (default: User) instead of image or initials",
+    "whenToUse": "Anonymous users, system accounts, or any avatar placeholder using an icon instead of personal data",
+    "capabilities": [
+      "icon-display",
+      "custom-icon-prop",
+      "hover-scale",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "avatar-icon"
+    ]
+  },
+  {
+    "id": "avatar-pair",
+    "file": "avatars/avatar-pair.tsx",
+    "description": "Two overlapping avatars showing a primary and secondary user pair",
+    "whenToUse": "Shared items, collaboration indicators, or any context showing two users associated with one item",
+    "capabilities": [
+      "dual-avatar",
+      "overlap-layout",
+      "ring-separator",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-pair"
+    ]
+  },
+  {
+    "id": "avatar-placeholder",
+    "file": "avatars/avatar-placeholder.tsx",
+    "description": "Generic silhouette avatar placeholder with subtle background",
+    "whenToUse": "Loading states, empty user slots, or any avatar position that needs a generic placeholder",
+    "capabilities": [
+      "silhouette-icon",
+      "hover-scale",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-placeholder"
+    ]
+  },
+  {
+    "id": "avatar-popover",
+    "file": "avatars/avatar-popover.tsx",
+    "description": "Avatar that reveals a popover card with name, subtitle, and bio on click",
+    "whenToUse": "User directories, team pages, or any avatar that should reveal profile details in a popover",
+    "capabilities": [
+      "click-popover",
+      "profile-card",
+      "outside-click-dismiss",
+      "multiple-sizes",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "avatar-popover"
+    ]
+  },
+  {
+    "id": "avatar-presence",
+    "file": "avatars/avatar-presence.tsx",
+    "description": "Avatar with colored ring indicating live/offline presence and optional pulse",
+    "whenToUse": "Live streaming indicators, active session displays, or any avatar needing a presence ring",
+    "capabilities": [
+      "presence-ring",
+      "live-indicator",
+      "pulse-animation",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-presence"
+    ]
+  },
+  {
+    "id": "avatar-ring",
+    "file": "avatars/avatar-ring.tsx",
+    "description": "Avatar wrapped with a customizable colored ring that expands on hover",
+    "whenToUse": "Highlighted users, selected avatars, or any avatar needing a prominent ring decoration",
+    "capabilities": [
+      "custom-ring-color",
+      "hover-expand",
+      "ring-offset",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-ring"
+    ]
+  },
+  {
+    "id": "avatar-role-badge",
+    "file": "avatars/avatar-role-badge.tsx",
+    "description": "Avatar with bottom role badge showing admin, mod, or member role label",
+    "whenToUse": "User management, forum displays, or any avatar needing a role indicator badge",
+    "capabilities": [
+      "role-badge",
+      "role-variants",
+      "bottom-position",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-role-badge"
+    ]
+  },
+  {
+    "id": "avatar-selector",
+    "file": "avatars/avatar-selector.tsx",
+    "description": "Selectable avatar grid with radio-group semantics and check overlay on selected",
+    "whenToUse": "Avatar pickers, user assignment, or any context where one avatar must be selected from a group",
+    "capabilities": [
+      "radio-group",
+      "check-overlay",
+      "selectable",
+      "multiple-sizes",
+      "forward-ref"
+    ],
+    "complexity": "medium",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "avatar-selector"
+    ]
+  },
+  {
+    "id": "avatar-skeleton",
+    "file": "avatars/avatar-skeleton.tsx",
+    "description": "Loading skeleton avatar with pulse animation for placeholder states",
+    "whenToUse": "Loading states, skeleton screens, or any avatar position shown while data is being fetched",
+    "capabilities": [
+      "pulse-animation",
+      "aria-hidden",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-skeleton"
+    ]
+  },
+  {
+    "id": "avatar-square",
+    "file": "avatars/avatar-square.tsx",
+    "description": "Square-shaped avatar with rounded corners and initials fallback",
+    "whenToUse": "Organization logos, workspace icons, or any avatar context where a square shape is preferred",
+    "capabilities": [
+      "square-shape",
+      "rounded-corners",
+      "initials-fallback",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-square"
+    ]
+  },
+  {
+    "id": "avatar-stack-overlap",
+    "file": "avatars/avatar-stack-overlap.tsx",
+    "description": "Horizontally stacked avatars with negative margin overlap and hover pop-out",
+    "whenToUse": "Participant lists, collaborator displays, or any horizontal avatar stack without a max-count limit",
+    "capabilities": [
+      "horizontal-stack",
+      "negative-overlap",
+      "hover-pop-out",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-stack-overlap"
+    ]
+  },
+  {
+    "id": "avatar-status",
+    "file": "avatars/avatar-status.tsx",
+    "description": "Avatar with corner status dot indicating online, offline, away, or busy state",
+    "whenToUse": "Chat user lists, team directories, or any avatar needing a small status dot for availability",
+    "capabilities": [
+      "status-dot",
+      "status-variants",
+      "corner-position",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-status"
+    ]
+  },
+  {
+    "id": "avatar-team-row",
+    "file": "avatars/avatar-team-row.tsx",
+    "description": "Horizontal row of avatars with names below each for team member display",
+    "whenToUse": "Team sections, about pages, or any horizontal avatar display with name labels",
+    "capabilities": [
+      "horizontal-layout",
+      "name-labels",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-team-row"
+    ]
+  },
+  {
+    "id": "avatar-tooltip",
+    "file": "avatars/avatar-tooltip.tsx",
+    "description": "Avatar that shows the user name in a tooltip on hover",
+    "whenToUse": "Compact avatar lists, icon-only displays, or any avatar where name context appears on hover",
+    "capabilities": [
+      "hover-tooltip",
+      "name-display",
+      "multiple-sizes",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-tooltip"
+    ]
+  },
+  {
+    "id": "avatar-upload",
+    "file": "avatars/avatar-upload.tsx",
+    "description": "Avatar-shaped upload button with dashed border and upload icon for file selection",
+    "whenToUse": "Profile creation, avatar upload forms, or any context where users upload an avatar image",
+    "capabilities": [
+      "upload-trigger",
+      "dashed-border",
+      "file-accept",
+      "multiple-sizes",
+      "forward-ref"
+    ],
+    "complexity": "low",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "testIds": [
+      "avatar-upload"
+    ]
+  },
+  {
+    "id": "avatar-vertical-stack",
+    "file": "avatars/avatar-vertical-stack.tsx",
+    "description": "Vertically stacked avatars with negative margin overlap and hover pop-out",
+    "whenToUse": "Sidebar user lists, vertical activity feeds, or any vertical avatar stack display",
+    "capabilities": [
+      "vertical-stack",
+      "negative-overlap",
+      "hover-pop-out",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-vertical-stack"
+    ]
+  },
+  {
+    "id": "avatar-with-name",
+    "file": "avatars/avatar-with-name.tsx",
+    "description": "Avatar paired with name and optional subtitle text in a horizontal layout",
+    "whenToUse": "User cards, comment headers, or any context where avatar and name appear side by side",
+    "capabilities": [
+      "name-display",
+      "subtitle-text",
+      "horizontal-layout",
+      "multiple-sizes"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-with-name"
+    ]
+  },
+  {
+    "id": "avatar-xl",
+    "file": "avatars/avatar-xl.tsx",
+    "description": "Extra-large avatar for profile hero sections with image and initials fallback",
+    "whenToUse": "Profile pages, hero sections, or any context needing an oversized avatar display",
+    "capabilities": [
+      "xl-size",
+      "image-support",
+      "initials-fallback",
+      "hover-scale"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "avatar-xl"
+    ]
   }
 ]

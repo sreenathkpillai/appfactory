@@ -1,0 +1,61 @@
+[
+  {
+    "id": "error-illustrated",
+    "file": "error-illustrated.tsx",
+    "description": "Illustrated error page with a floating astronaut SVG animation, massive display error code, playful heading, and floating particle/star background. Dual CTA buttons for navigation.",
+    "whenToUse": "When the brand voice is friendly and approachable. Best for consumer apps, creative tools, or any product that wants error pages to feel warm rather than clinical.",
+    "capabilities": [
+      "animated-svg-illustration",
+      "floating-particles",
+      "error-code-display",
+      "dual-cta-buttons",
+      "atmospheric-background",
+      "responsive-layout",
+      "configurable-content"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "error-page"
+    ]
+  },
+  {
+    "id": "error-minimal",
+    "file": "error-minimal.tsx",
+    "description": "Stark editorial error page with an enormous gradient error code (20vw), generous whitespace, and a mouse parallax effect on the number. Single CTA button with refined typography.",
+    "whenToUse": "When the brand aesthetic is clean, editorial, or luxury. Best for portfolios, agencies, design-forward SaaS, or any product where restraint signals sophistication.",
+    "capabilities": [
+      "giant-gradient-text",
+      "mouse-parallax",
+      "editorial-typography",
+      "single-cta",
+      "responsive-layout",
+      "configurable-content"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "error-page"
+    ]
+  },
+  {
+    "id": "error-interactive",
+    "file": "error-interactive.tsx",
+    "description": "Playful interactive error page where the error code is made of particles that scatter on mouse movement and magnetically reform. Includes a fun 'while you are here' element and CTA.",
+    "whenToUse": "When you want error pages to be memorable and delightful. Best for developer tools, gaming platforms, creative products, or any brand that embraces playfulness.",
+    "capabilities": [
+      "canvas-particle-system",
+      "mouse-interaction",
+      "particle-scatter-reform",
+      "fun-element",
+      "atmospheric-background",
+      "responsive-layout",
+      "configurable-content"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "error-page"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "data-import",
+  "name": "Data Import",
+  "version": "1.0.0",
+  "description": "Data import components with multi-step wizards, direct paste/upload, and external source connectors for CSV, JSON, XLSX, and API integrations.",
+  "useCases": ["I need data import", "I need CSV upload", "I need to import records", "I need to connect external data sources", "I need bulk data entry"],
+  "keywords": ["import", "data", "csv", "json", "xlsx", "upload", "connector", "mapping", "migration", "bulk"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard", "crud-model"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/import/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/import"],
+    "components": ["DataImport"],
+    "navItems": [{"label": "Import", "icon": "CloudArrowUp", "href": "/import", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

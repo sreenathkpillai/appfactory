@@ -1,0 +1,26 @@
+{
+  "id": "pricing",
+  "name": "Pricing Page",
+  "version": "1.0.0",
+  "description": "Pricing page with plan comparison, feature lists, billing toggle, and conversion-optimized CTAs.",
+  "useCases": ["I need a pricing page", "I need plan comparison", "I need subscription tiers", "I need a billing page"],
+  "keywords": ["pricing", "plans", "billing", "subscription", "tiers", "comparison"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["landing-page"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(public)/pricing/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/pricing"],
+    "components": [],
+    "navItems": [{"label": "Pricing", "icon": "CurrencyDollar", "href": "/pricing", "group": "Public"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

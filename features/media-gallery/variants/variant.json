@@ -1,0 +1,71 @@
+[
+  {
+    "id": "gallery-grid",
+    "file": "gallery-grid.tsx",
+    "description": "Responsive masonry-style image gallery with hover overlays, lightbox viewer, filter bar, view toggle, select mode with bulk actions, and lazy-load shimmer placeholders. Uses CSS columns for organic masonry layout.",
+    "whenToUse": "When you need a visual-first browsing experience for images or media. Best for portfolios, asset libraries, content management, or any interface where images are the primary content.",
+    "capabilities": [
+      "masonry-grid",
+      "hover-overlay",
+      "lightbox",
+      "filter-bar",
+      "view-toggle",
+      "select-mode",
+      "bulk-actions",
+      "lazy-load-shimmer",
+      "responsive-columns",
+      "keyboard-navigation"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "media-gallery"
+    ]
+  },
+  {
+    "id": "gallery-carousel",
+    "file": "gallery-carousel.tsx",
+    "description": "Featured media carousel with large hero image, thumbnail strip, auto-play with progress bar, crossfade transitions, keyboard navigation, and caption overlays. Responsive with dot indicators on mobile.",
+    "whenToUse": "When you need a focused, one-at-a-time media viewing experience. Best for featured content, product showcases, hero sections, or image slideshows.",
+    "capabilities": [
+      "hero-image",
+      "thumbnail-strip",
+      "auto-play",
+      "progress-bar",
+      "crossfade-transition",
+      "keyboard-navigation",
+      "caption-overlay",
+      "dot-indicators",
+      "prev-next-arrows",
+      "image-counter"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "media-gallery"
+    ]
+  },
+  {
+    "id": "gallery-table",
+    "file": "gallery-table.tsx",
+    "description": "File manager table view for media assets with sortable columns, search, type filtering, bulk select, inline actions, storage usage bar, and upload zone indicator. Includes grid/list view toggle.",
+    "whenToUse": "When you need a structured, data-driven media management experience. Best for admin panels, DAM systems, file managers, or any interface where metadata and actions are as important as visual preview.",
+    "capabilities": [
+      "sortable-table",
+      "search",
+      "type-filter",
+      "bulk-select",
+      "inline-actions",
+      "storage-bar",
+      "upload-zone",
+      "view-toggle",
+      "file-type-icons",
+      "row-hover-actions"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "media-gallery"
+    ]
+  }
+]

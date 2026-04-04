@@ -1,0 +1,26 @@
+{
+  "id": "tags-labels",
+  "name": "Tags & Labels",
+  "version": "1.0.0",
+  "description": "Tag management, tag picker assignment, and tag cloud explorer for organizing and categorizing content.",
+  "useCases": ["I need tags", "I need labels", "I need categories", "I need a tag picker", "I need a tag cloud", "I need content organization"],
+  "keywords": ["tags", "labels", "categories", "tagging", "picker", "cloud", "organize", "classify", "filter"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/tags/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/tags"],
+    "components": [],
+    "navItems": [{"label": "Tags", "icon": "Tag", "href": "/tags", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

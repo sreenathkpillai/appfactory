@@ -1,0 +1,26 @@
+{
+  "id": "custom-fields",
+  "name": "Custom Fields",
+  "version": "1.0.0",
+  "description": "Configurable custom field definitions, dynamic form rendering, and data table integration with type-aware display and inline editing.",
+  "useCases": ["I need custom fields", "I need dynamic forms", "I need configurable attributes", "I need user-defined fields", "I need extensible data models"],
+  "keywords": ["custom-fields", "dynamic-form", "field-builder", "metadata", "attributes", "configurable", "extensible", "schema"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["crud-model", "settings", "data-import"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/custom-fields/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/custom-fields"],
+    "components": [],
+    "navItems": [{"label": "Custom Fields", "icon": "Sliders", "href": "/custom-fields", "group": "Settings"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

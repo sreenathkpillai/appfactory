@@ -1,714 +1,288 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
+import * as React from "react";
+import {
+  Lightning,
+  ShieldCheck,
+  Gauge,
+  ArrowUp,
+  CaretDown,
+  Sparkle,
+  Rocket,
+} from "@phosphor-icons/react";
 
-// ---------------------------------------------------------------------------
-// Animated counter — rAF-driven, Intersection Observer triggered, no deps
-// ---------------------------------------------------------------------------
+/* ------------------------------------------------------------------ */
+/*  Types                                                              */
+/* ------------------------------------------------------------------ */
 
-function AnimatedCounter({
-  target,
-  suffix = "",
-  prefix = "",
-  duration = 1800,
-}: {
-  target: number;
-  suffix?: string;
-  prefix?: string;
-  duration?: number;
-}) {
-  const [count, setCount] = useState(0);
-  const spanRef = useRef<HTMLSpanElement>(null);
-  const hasRun = useRef(false);
-
-  useEffect(() => {
-    const el = spanRef.current;
-    if (!el) return;
-
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      setCount(target);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasRun.current) {
-          hasRun.current = true;
-          const start = performance.now();
-
-          function tick(now: number) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // Cubic ease-out
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(eased * target));
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.4 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target, duration]);
-
-  return (
-    <span ref={spanRef}>
-      {prefix}
-      {count.toLocaleString()}
-      {suffix}
-    </span>
-  );
+interface LandingPageProps {
+  appName?: string;
 }
 
-// ---------------------------------------------------------------------------
-// Scroll-reveal hook — adds a CSS class when element enters the viewport
-// ---------------------------------------------------------------------------
+/* ------------------------------------------------------------------ */
+/*  Design tokens & keyframes                                          */
+/* ------------------------------------------------------------------ */
 
-function useReveal(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+const SPRING = "cubic-bezier(0.16,1,0.3,1)";
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+const KF = `
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bounce-chevron{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.97)}}
+@keyframes fade-up{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes count-in{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pill-shine{0%{background-position:-200% 0}100%{background-position:200% 0}}`;
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ------------------------------------------------------------------ */
+/*  Dot grid SVG background                                            */
+/* ------------------------------------------------------------------ */
 
-    if (prefersReduced) {
-      setVisible(true);
-      return;
-    }
+const dotGrid = `url("data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='%236b728040'/%3E%3C/svg%3E")`;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
+/* ------------------------------------------------------------------ */
+/*  Animated counter hook                                              */
+/* ------------------------------------------------------------------ */
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return { ref, visible };
+function useCounter(target: number, duration: number, trigger: boolean) {
+  const [value, setValue] = React.useState(0);
+  React.useEffect(() => {
+    if (!trigger) return;
+    let start = 0;
+    const step = Math.ceil(target / (duration / 16));
+    const id = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        setValue(target);
+        clearInterval(id);
+      } else {
+        setValue(start);
+      }
+    }, 16);
+    return () => clearInterval(id);
+  }, [target, duration, trigger]);
+  return value;
 }
 
-// ---------------------------------------------------------------------------
-// SVG icon set — inline, no external icon library dependency
-// ---------------------------------------------------------------------------
+/* ------------------------------------------------------------------ */
+/*  Stats data                                                         */
+/* ------------------------------------------------------------------ */
 
-function IconZap({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-    </svg>
-  );
-}
+const STATS = [
+  { label: "Teams shipping", value: 10000, suffix: "+", prefix: "" },
+  { label: "Uptime", value: 99.9, suffix: "%", prefix: "", decimal: true },
+  { label: "Components built", value: 4200, suffix: "+", prefix: "" },
+  { label: "Deploy time", value: 15, suffix: "s", prefix: "<" },
+] as const;
 
-function IconLayers({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <polygon points="12 2 2 7 12 12 22 7 12 2" />
-      <polyline points="2 17 12 22 22 17" />
-      <polyline points="2 12 12 17 22 12" />
-    </svg>
-  );
-}
-
-function IconShield({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    </svg>
-  );
-}
-
-function IconCode({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-  );
-}
-
-function IconArrowRight({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <line x1="5" y1="12" x2="19" y2="12" />
-      <polyline points="12 5 19 12 12 19" />
-    </svg>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Feature card data
-// ---------------------------------------------------------------------------
+/* ------------------------------------------------------------------ */
+/*  Feature data                                                       */
+/* ------------------------------------------------------------------ */
 
 const FEATURES = [
   {
-    icon: IconZap,
-    title: "Deploy in seconds",
-    description:
-      "From YAML config to a running Next.js app — complete with auth, database schema, API routes, and a polished UI. No boilerplate, no guesswork.",
-    accent: "primary",
+    icon: Lightning,
+    title: "Instant Assembly",
+    body: "Describe what you need and watch a production-ready app materialize in seconds. No boilerplate, no scaffolding scripts, no wasted sprint cycles.",
   },
   {
-    icon: IconLayers,
-    title: "Composable by design",
-    description:
-      "Every generated module is independent. Swap the auth layer, extend a model, or drop in a new feature without touching the rest of the system.",
-    accent: "secondary",
+    icon: ShieldCheck,
+    title: "Enterprise Auth Built In",
+    body: "Every generated project ships with role-based access control, session management, and secure credential handling from the first commit.",
   },
   {
-    icon: IconShield,
-    title: "Production ready",
-    description:
-      "Role-based access control, Zod-validated APIs, Prisma with Neon serverless Postgres, and Core Web Vitals optimized output — out of the box.",
-    accent: "accent",
+    icon: Gauge,
+    title: "Performance by Default",
+    body: "Server components, optimized bundles, and edge-ready deployments are not opt-in features. They are the baseline for every project.",
   },
-  {
-    icon: IconCode,
-    title: "Your code, your rules",
-    description:
-      "The output is clean, readable TypeScript — no magic strings or hidden abstractions. Read it, modify it, and own it from day one.",
-    accent: "primary",
-  },
-] as const;
+];
 
-// ---------------------------------------------------------------------------
-// Stat data
-// ---------------------------------------------------------------------------
+/* ------------------------------------------------------------------ */
+/*  Component                                                          */
+/* ------------------------------------------------------------------ */
 
-const STATS = [
-  { label: "Apps generated", target: 2400, suffix: "+" },
-  { label: "Hours saved", target: 18000, suffix: "+" },
-  { label: "Uptime SLA", target: 99.9, suffix: "%", isDecimal: true },
-  { label: "Developer satisfaction", target: 97, suffix: "%" },
-] as const;
+export default function LandingPageHeroCentered({
+  appName = "AppFactory",
+}: LandingPageProps) {
+  const [statsVisible, setStatsVisible] = React.useState(false);
+  const statsRef = React.useRef<HTMLDivElement>(null);
 
-// ---------------------------------------------------------------------------
-// Feature card component
-// ---------------------------------------------------------------------------
-
-function FeatureCard({
-  icon: Icon,
-  title,
-  description,
-  accent,
-  delay,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  description: string;
-  accent: "primary" | "secondary" | "accent";
-  delay: number;
-}) {
-  const { ref, visible } = useReveal(0.1);
-
-  const iconBg = {
-    primary: "bg-primary-500/10 text-primary-500",
-    secondary: "bg-secondary-500/10 text-secondary-500",
-    accent: "bg-accent-500/10 text-accent-500",
-  }[accent];
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={cn(
-        "group relative rounded-2xl border border-border bg-surface p-6",
-        "transition-all duration-500 ease-out",
-        "hover:border-border-strong hover:shadow-lg",
-        "hover:-translate-y-0.5",
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      )}
-    >
-      {/* Subtle hover glow — uses a pseudo-element via inline style trick */}
-      <div
-        className={cn(
-          "absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100",
-          "transition-opacity duration-500 pointer-events-none",
-          "bg-gradient-to-br from-primary-500/5 to-transparent"
-        )}
-        aria-hidden="true"
-      />
-
-      <div
-        className={cn(
-          "relative mb-4 inline-flex items-center justify-center",
-          "h-10 w-10 rounded-xl",
-          iconBg
-        )}
-      >
-        <Icon className="h-5 w-5" />
-      </div>
-
-      <h3 className="relative text-base font-semibold text-text-primary mb-2 tracking-tight">
-        {title}
-      </h3>
-      <p className="relative text-sm text-text-secondary leading-relaxed">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Background decoration — CSS-only gradient orbs + dot grid
-// ---------------------------------------------------------------------------
-
-function BackgroundDecor() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      {/* Gradient orb — top left */}
-      <div
-        className="absolute -top-[20%] -left-[10%] h-[60vw] w-[60vw] max-h-[800px] max-w-[800px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at center, color-mix(in srgb, var(--primary-500) 18%, transparent), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      {/* Gradient orb — bottom right */}
-      <div
-        className="absolute -bottom-[20%] -right-[10%] h-[50vw] w-[50vw] max-h-[600px] max-w-[600px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at center, color-mix(in srgb, var(--accent-500) 12%, transparent), transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
-      {/* Dot grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, var(--text-primary) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Pill badge
-// ---------------------------------------------------------------------------
-
-function AnnouncementPill() {
-  return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-primary-500/30 bg-primary-500/8 px-4 py-1.5 text-xs font-medium text-primary-500 mb-8 select-none">
-      <span
-        className="relative flex h-2 w-2"
-        aria-hidden="true"
-      >
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-500 opacity-60" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-500" />
-      </span>
-      Now in production — v2.0 released
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Hero section
-// ---------------------------------------------------------------------------
-
-function HeroSection() {
-  const { ref, visible } = useReveal(0);
-
-  return (
-    <section
-      className="relative flex min-h-[90vh] items-center justify-center pt-24 pb-16"
-      aria-labelledby="hero-heading"
-    >
-      <BackgroundDecor />
-
-      <div
-        ref={ref}
-        className={cn(
-          "relative z-10 mx-auto max-w-4xl px-6 text-center",
-          "transition-all duration-700 ease-out",
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}
-        data-testid="landing-hero"
-      >
-        <AnnouncementPill />
-
-        {/* Main headline */}
-        <h1
-          id="hero-heading"
-          data-testid="landing-heading"
-          className={cn(
-            "text-[clamp(3rem,7vw+0.5rem,6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]",
-            "text-text-primary"
-          )}
-        >
-          Ship faster.{" "}
-          <span
-            className="text-gradient"
-            style={{
-              // Explicit fallback for environments where .text-gradient isn't loaded yet
-              display: "inline-block",
-            }}
-          >
-            Build smarter.
-          </span>
-        </h1>
-
-        {/* Sub-headline */}
-        <p
-          className={cn(
-            "mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed",
-            "text-text-secondary"
-          )}
-          style={{ transitionDelay: "100ms" }}
-        >
-          Stop scaffolding. Start shipping. App Factory turns a single YAML
-          config into a complete, production-grade Next.js application — auth,
-          database, API, and UI included.
-        </p>
-
-        {/* CTA row */}
-        <div
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
-          style={{ transitionDelay: "180ms" }}
-        >
-          <a
-            href="/login"
-            data-testid="landing-cta-primary"
-            className={cn(
-              "inline-flex items-center justify-center gap-2",
-              "rounded-xl bg-primary-500 px-7 py-3.5",
-              "text-sm font-semibold text-white",
-              "shadow-lg shadow-primary-500/25",
-              "hover:bg-primary-600 hover:shadow-primary-500/35 hover:-translate-y-px",
-              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-              "active:translate-y-0 active:shadow-none",
-              "transition-all duration-150 ease-out"
-            )}
-          >
-            Start building free
-            <IconArrowRight className="h-4 w-4" />
-          </a>
-
-          <a
-            href="#features"
-            className={cn(
-              "inline-flex items-center justify-center gap-2",
-              "rounded-xl border border-border bg-surface px-7 py-3.5",
-              "text-sm font-semibold text-text-primary",
-              "hover:bg-surface-elevated hover:border-border-strong hover:-translate-y-px",
-              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-              "active:translate-y-0",
-              "transition-all duration-150 ease-out"
-            )}
-          >
-            See how it works
-          </a>
-        </div>
-
-        {/* Trust nudge */}
-        <p className="mt-6 text-xs text-text-tertiary">
-          No credit card required &middot; Setup in under 60 seconds
-        </p>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Stats section
-// ---------------------------------------------------------------------------
-
-function StatsSection() {
-  const { ref, visible } = useReveal(0.2);
-
-  return (
-    <section
-      aria-label="Platform statistics"
-      data-testid="landing-stats"
-      className="relative py-16 border-y border-border"
-    >
-      {/* Subtle background fill */}
-      <div className="absolute inset-0 bg-surface opacity-60 pointer-events-none" aria-hidden="true" />
-
-      <div
-        ref={ref}
-        className={cn(
-          "relative z-10 mx-auto max-w-5xl px-6",
-          "transition-all duration-700 ease-out",
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        )}
-      >
-        <div className="grid grid-cols-2 md:grid-cols-4 divide-x-0 md:divide-x divide-border">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={cn(
-                "flex flex-col items-center py-8 px-6 text-center",
-                // Add top border on mobile for rows 2+
-                i >= 2 && "border-t border-border md:border-t-0"
-              )}
-            >
-              <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gradient leading-none tabular-nums">
-                {"isDecimal" in stat && stat.isDecimal ? (
-                  // Decimal stats show final value directly once in view — no rAF flicker
-                  <DecimalStat target={stat.target} suffix={stat.suffix} />
-                ) : (
-                  <AnimatedCounter
-                    target={stat.target}
-                    suffix={stat.suffix}
-                    duration={1600}
-                  />
-                )}
-              </p>
-              <p className="mt-2 text-sm font-medium text-text-secondary">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// Simple reveal-on-scroll for decimal values (99.9%) — no rAF counting needed
-function DecimalStat({ target, suffix }: { target: number; suffix?: string }) {
-  const spanRef = useRef<HTMLSpanElement>(null);
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const el = spanRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShow(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
+  React.useEffect(() => {
+    if (!statsRef.current) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) setStatsVisible(true); },
+      { threshold: 0.3 },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+    obs.observe(statsRef.current);
+    return () => obs.disconnect();
   }, []);
 
   return (
-    <span ref={spanRef}>
-      {show ? target : 0}
-      {suffix}
-    </span>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Features section
-// ---------------------------------------------------------------------------
-
-function FeaturesSection() {
-  const { ref, visible } = useReveal(0.1);
-
-  return (
-    <section
-      id="features"
-      aria-labelledby="features-heading"
-      data-testid="landing-features"
-      className="relative py-24"
+    <div
+      data-testid="landing-page"
+      className="relative min-h-screen bg-primary-50 dark:bg-primary-950 text-primary-900 dark:text-primary-50 overflow-x-hidden"
     >
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Section header */}
+      <style dangerouslySetInnerHTML={{ __html: KF }} />
+
+      {/* ---- Background layer ---- */}
+      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+        <div className="absolute inset-0" style={{ backgroundImage: dotGrid, backgroundSize: "32px 32px" }} />
         <div
-          ref={ref}
-          className={cn(
-            "mx-auto mb-16 max-w-2xl text-center",
-            "transition-all duration-700 ease-out",
-            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          )}
+          className="absolute top-[-10%] left-[15%] w-[40vw] h-[40vw] rounded-full bg-accent-400/15 dark:bg-accent-500/10 blur-[120px]"
+          style={{ animation: "drift 18s ease-in-out infinite" }}
+        />
+        <div
+          className="absolute bottom-[-5%] right-[10%] w-[35vw] h-[35vw] rounded-full bg-secondary-400/10 dark:bg-secondary-500/8 blur-[100px]"
+          style={{ animation: "drift 22s ease-in-out infinite reverse" }}
+        />
+      </div>
+
+      {/* ---- Hero ---- */}
+      <section className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 pt-24 pb-32 text-center">
+        {/* Announcement pill */}
+        <div
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-accent-300/50 dark:border-accent-600/40 bg-accent-50/80 dark:bg-accent-900/30 px-4 py-1.5 text-xs font-medium text-accent-700 dark:text-accent-300 backdrop-blur-sm"
+          style={{ animation: `fade-up 0.6s ${SPRING} both`, animationDelay: "0.1s" }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary-500 mb-3">
-            Why App Factory
-          </p>
-          <h2
-            id="features-heading"
-            className="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary"
-          >
-            Everything production apps need.
-            <br />
-            <span className="text-gradient">Nothing they don&apos;t.</span>
-          </h2>
-          <p className="mt-4 text-base text-text-secondary leading-relaxed">
-            Built for engineers who respect their time. Every decision in the
-            generated output has been made intentionally — you pick up from
-            a strong foundation, not a starting gun.
-          </p>
+          <Sparkle weight="fill" className="w-3.5 h-3.5" />
+          <span>New: Bento grid layouts just shipped</span>
         </div>
 
-        {/* Feature grid */}
-        <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((feature, i) => (
-            <FeatureCard
-              key={feature.title}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-              accent={feature.accent}
-              delay={i * 80}
-            />
+        {/* Heading */}
+        <h1
+          className="max-w-3xl text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]"
+          style={{ animation: `fade-up 0.7s ${SPRING} both`, animationDelay: "0.2s" }}
+        >
+          <span className="bg-gradient-to-br from-primary-900 via-accent-600 to-accent-500 dark:from-primary-50 dark:via-accent-400 dark:to-accent-300 bg-clip-text text-transparent">
+            Ship faster.
+          </span>
+          <br />
+          Build smarter.
+        </h1>
+
+        {/* Subheading */}
+        <p
+          className="mt-6 max-w-xl text-lg text-primary-600 dark:text-primary-300 leading-relaxed"
+          style={{ animation: `fade-up 0.7s ${SPRING} both`, animationDelay: "0.35s" }}
+        >
+          {appName} assembles production-ready apps from a conversation.
+          Describe your product, get a deployed prototype with auth, database,
+          and polished UI in under a minute.
+        </p>
+
+        {/* CTAs */}
+        <div
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          style={{ animation: `fade-up 0.7s ${SPRING} both`, animationDelay: "0.5s" }}
+        >
+          <button
+            className={[
+              "group relative inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold text-white",
+              "bg-gradient-to-r from-accent-600 to-accent-500 dark:from-accent-500 dark:to-accent-400",
+              "shadow-lg shadow-accent-500/25 dark:shadow-accent-400/20",
+              `transition-all duration-300 [transition-timing-function:${SPRING}]`,
+              "hover:shadow-xl hover:shadow-accent-500/30 hover:-translate-y-0.5",
+              "active:translate-y-0 active:shadow-md",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-50 dark:focus-visible:ring-offset-primary-950",
+            ].join(" ")}
+          >
+            <Rocket weight="bold" className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            Start Building
+          </button>
+          <button
+            className={[
+              "inline-flex items-center gap-2 rounded-xl border border-primary-300 dark:border-primary-700 px-7 py-3 text-sm font-semibold",
+              "text-primary-700 dark:text-primary-200 bg-white/60 dark:bg-primary-900/40 backdrop-blur-sm",
+              `transition-all duration-300 [transition-timing-function:${SPRING}]`,
+              "hover:border-accent-400 dark:hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 hover:-translate-y-0.5",
+              "active:translate-y-0",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400",
+            ].join(" ")}
+          >
+            See how it works
+          </button>
+        </div>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-primary-400 dark:text-primary-500"
+          style={{ animation: "bounce-chevron 2s ease-in-out infinite" }}
+        >
+          <span className="text-[10px] uppercase tracking-widest font-medium">Scroll</span>
+          <CaretDown weight="bold" className="w-4 h-4" />
+        </div>
+      </section>
+
+      {/* ---- Feature cards — zig-zag ---- */}
+      <section className="relative z-10 max-w-5xl mx-auto px-6 pb-32">
+        {FEATURES.map((f, i) => {
+          const isOdd = i % 2 !== 0;
+          return (
+            <div
+              key={f.title}
+              className={[
+                "flex flex-col gap-6 mb-20 last:mb-0",
+                isOdd ? "md:flex-row-reverse md:text-right" : "md:flex-row",
+                "md:items-center",
+              ].join(" ")}
+              style={{
+                animation: `fade-up 0.7s ${SPRING} both`,
+                animationDelay: `${0.15 * i}s`,
+              }}
+            >
+              {/* Icon block */}
+              <div
+                className={[
+                  "shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center",
+                  "bg-accent-100 dark:bg-accent-900/40 text-accent-600 dark:text-accent-400",
+                  "shadow-sm",
+                ].join(" ")}
+                style={{ animation: `float 4s ease-in-out infinite`, animationDelay: `${i * 0.5}s` }}
+              >
+                <f.icon weight="duotone" className="w-7 h-7" />
+              </div>
+
+              {/* Text */}
+              <div className={isOdd ? "md:mr-6" : "md:ml-6"}>
+                <h3 className="text-xl font-bold tracking-tight mb-2">{f.title}</h3>
+                <p className="text-primary-600 dark:text-primary-400 leading-relaxed max-w-md">
+                  {f.body}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* ---- Stats bar ---- */}
+      <section
+        ref={statsRef}
+        className="relative z-10 border-y border-primary-200/60 dark:border-primary-800/60 bg-white/50 dark:bg-primary-900/30 backdrop-blur-sm"
+      >
+        <div className="max-w-5xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+          {STATS.map((s, i) => (
+            <StatCell key={s.label} stat={s} index={i} visible={statsVisible} />
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Final CTA band
-// ---------------------------------------------------------------------------
-
-function CtaBand() {
-  const { ref, visible } = useReveal(0.2);
-
-  return (
-    <section
-      aria-label="Call to action"
-      className="relative py-24 overflow-hidden"
-    >
-      {/* Gradient fill */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--primary-500) 10%, transparent), transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-surface opacity-40 pointer-events-none" aria-hidden="true" />
-
-      <div
-        ref={ref}
-        className={cn(
-          "relative z-10 mx-auto max-w-2xl px-6 text-center",
-          "transition-all duration-700 ease-out",
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        )}
-      >
-        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary mb-4">
-          Your next app is{" "}
-          <span className="text-gradient">one config away.</span>
-        </h2>
-        <p className="text-base text-text-secondary mb-8 leading-relaxed">
-          Join thousands of engineers who stopped writing boilerplate and
-          started shipping products.
-        </p>
-        <a
-          href="/login"
-          className={cn(
-            "inline-flex items-center justify-center gap-2",
-            "rounded-xl bg-primary-500 px-8 py-4",
-            "text-sm font-semibold text-white",
-            "shadow-lg shadow-primary-500/30",
-            "hover:bg-primary-600 hover:shadow-primary-500/40 hover:-translate-y-px",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            "active:translate-y-0",
-            "transition-all duration-150 ease-out"
-          )}
-        >
-          Get started free
-          <IconArrowRight className="h-4 w-4" />
-        </a>
-        <p className="mt-4 text-xs text-text-tertiary">
-          Open beta &middot; Free while we build &middot; No card required
-        </p>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Root layout wrapper
-// ---------------------------------------------------------------------------
-
-function HeroCenteredLanding() {
-  return (
-    <div className="relative min-h-screen bg-background text-foreground antialiased overflow-x-hidden">
-      <HeroSection />
-      <StatsSection />
-      <FeaturesSection />
-      <CtaBand />
+      </section>
     </div>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Page-compatible default export — no custom props, satisfies Next.js
-// ---------------------------------------------------------------------------
-export default function LandingPage() {
-  return <HeroCenteredLanding />;
+function StatCell({ stat, index, visible }: { stat: (typeof STATS)[number]; index: number; visible: boolean }) {
+  const target = stat.decimal ? Math.floor(stat.value * 10) : stat.value;
+  const raw = useCounter(target, 1400, visible);
+  const display = stat.decimal ? (raw / 10).toFixed(1) : raw.toLocaleString();
+  return (
+    <div
+      className="flex flex-col items-center gap-1"
+      style={{ animation: visible ? `count-in 0.5s ${SPRING} both` : "none", animationDelay: `${index * 0.1}s` }}
+    >
+      <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-accent-600 dark:text-accent-400">
+        {stat.prefix}{display}{stat.suffix}
+      </span>
+      <span className="text-xs uppercase tracking-widest font-medium text-primary-500 dark:text-primary-400">
+        {stat.label}
+      </span>
+    </div>
+  );
 }

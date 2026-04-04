@@ -1,0 +1,70 @@
+[
+  {
+    "id": "notifications-inbox",
+    "file": "notifications-inbox.tsx",
+    "description": "Email-style inbox layout with left notification list, unread dot indicators, expandable notification detail, filter tabs (All/Unread/Mentions/System), bulk actions (Mark all read, Clear all), and empty state with bell illustration.",
+    "whenToUse": "When users need a structured, email-like notification experience with expandable detail views and bulk management. Best for productivity apps, admin panels, and enterprise tools.",
+    "capabilities": [
+      "inbox-layout",
+      "unread-indicators",
+      "expandable-detail",
+      "filter-tabs",
+      "bulk-actions",
+      "type-colored-icons",
+      "timestamp-display",
+      "avatar-badges",
+      "empty-state",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "notifications-page"
+    ]
+  },
+  {
+    "id": "notifications-feed",
+    "file": "notifications-feed.tsx",
+    "description": "Social media-style notification feed grouped by date (Today/Yesterday/This Week), with avatar + action text format, hover quick actions, unread left border accent, load-more pagination, and count badge in header.",
+    "whenToUse": "When users need a chronological, social-style notification feed with date grouping. Best for social platforms, collaboration tools, and community apps.",
+    "capabilities": [
+      "date-grouping",
+      "social-feed-layout",
+      "avatar-action-text",
+      "hover-quick-actions",
+      "unread-border-accent",
+      "load-more-pagination",
+      "count-badge",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "notifications-page"
+    ]
+  },
+  {
+    "id": "notifications-panel",
+    "file": "notifications-panel.tsx",
+    "description": "Slide-over panel from right edge with fixed header, scrollable notification cards, category tabs (All/Comments/Mentions/System/Security), swipe-to-dismiss visual hint, and footer link to full notifications view.",
+    "whenToUse": "When notifications should overlay the current view as a slide-over panel. Best for messaging apps, real-time dashboards, and Slack/Discord-style interfaces.",
+    "capabilities": [
+      "slide-over-panel",
+      "fixed-header",
+      "category-tabs",
+      "scrollable-body",
+      "notification-cards",
+      "swipe-dismiss-hint",
+      "footer-link",
+      "close-button",
+      "glassmorphism",
+      "slide-animation"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "notifications-page"
+    ]
+  }
+]

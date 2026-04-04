@@ -1,0 +1,86 @@
+[
+  {
+    "id": "invoices-table",
+    "file": "invoices-table.tsx",
+    "description": "Invoice list with filterable table, status badges, search, bulk actions, sortable columns, and expandable row details showing line item summaries.",
+    "whenToUse": "When users need to manage many invoices with filtering, searching, and bulk operations. Best for accounts receivable dashboards and invoice tracking.",
+    "capabilities": [
+      "invoice-table",
+      "status-badges",
+      "quick-filters",
+      "search",
+      "bulk-select",
+      "sort-columns",
+      "expandable-rows",
+      "outstanding-total"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "invoices-page",
+      "invoices-outstanding-card",
+      "invoices-filter-bar",
+      "invoices-search",
+      "invoices-table",
+      "invoices-bulk-actions",
+      "invoices-row-expand"
+    ]
+  },
+  {
+    "id": "invoices-detail",
+    "file": "invoices-detail.tsx",
+    "description": "Professional invoice detail view with printable layout, line items table, tax and discount calculations, payment status, and action bar for sending, downloading, and marking as paid.",
+    "whenToUse": "When users need to view, print, or share a single invoice with full detail. Best for invoice preview pages and PDF generation views.",
+    "capabilities": [
+      "invoice-header",
+      "bill-to-ship-to",
+      "line-items-table",
+      "tax-discount-totals",
+      "payment-status",
+      "action-bar",
+      "print-layout"
+    ],
+    "complexity": "medium",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "invoice-detail-page",
+      "invoice-header",
+      "invoice-addresses",
+      "invoice-line-items",
+      "invoice-totals",
+      "invoice-status-badge",
+      "invoice-action-bar"
+    ]
+  },
+  {
+    "id": "invoices-create",
+    "file": "invoices-create.tsx",
+    "description": "Invoice creation form with client selector, dynamic line items, live running totals, tax and discount fields, and preview toggle to see formatted output before sending.",
+    "whenToUse": "When users need to create new invoices with line items, tax calculations, and preview before sending. Best for freelancer tools, agency billing, and B2B invoicing.",
+    "capabilities": [
+      "client-selector",
+      "auto-invoice-number",
+      "date-pickers",
+      "dynamic-line-items",
+      "live-totals",
+      "tax-calculation",
+      "discount-toggle",
+      "notes-field",
+      "preview-mode"
+    ],
+    "complexity": "high",
+    "dependencies": ["@phosphor-icons/react"],
+    "testIds": [
+      "invoice-create-page",
+      "invoice-client-select",
+      "invoice-line-items",
+      "invoice-add-line",
+      "invoice-totals",
+      "invoice-tax-input",
+      "invoice-discount-toggle",
+      "invoice-preview-toggle",
+      "invoice-save-draft",
+      "invoice-send"
+    ]
+  }
+]

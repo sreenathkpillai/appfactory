@@ -1,0 +1,65 @@
+[
+  {
+    "id": "prefs-matrix",
+    "file": "prefs-matrix.tsx",
+    "description": "Notification preference matrix with rows for notification types (New Message, Team Invite, Payment, System Alert, etc.) and columns for channels (Email, Push, SMS, In-App). Features collapsible category grouping, Mute All toggle, quiet hours with time pickers, and unsaved changes indicator with save/discard.",
+    "whenToUse": "When users need granular per-type per-channel control in a spreadsheet-like grid. Best for power users, enterprise dashboards, and admin panels with many notification types.",
+    "capabilities": [
+      "preference-matrix",
+      "channel-toggles",
+      "category-grouping",
+      "collapsible-sections",
+      "mute-all",
+      "quiet-hours",
+      "time-pickers",
+      "unsaved-changes",
+      "save-discard",
+      "spring-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["notification-prefs-page"]
+  },
+  {
+    "id": "prefs-cards",
+    "file": "prefs-cards.tsx",
+    "description": "Card-based notification preferences with each category as an expandable card showing channel toggles, priority slider (None to Urgent), sample notification preview, quick presets (Essential Only, All, Custom), and email digest frequency selector.",
+    "whenToUse": "When users need a friendly, visual preference editor with preview capabilities. Best for consumer apps, SaaS products, and platforms where notification categories are well-defined.",
+    "capabilities": [
+      "category-cards",
+      "expandable-detail",
+      "channel-toggles",
+      "priority-slider",
+      "notification-preview",
+      "quick-presets",
+      "digest-frequency",
+      "spring-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["notification-prefs-page"]
+  },
+  {
+    "id": "prefs-channels",
+    "file": "prefs-channels.tsx",
+    "description": "Channel-centric notification preferences with tab per channel (Email, Push, SMS, In-App). Each tab shows all notification types with toggles, channel verification status, delivery schedule options, test notification button, and unsubscribe link.",
+    "whenToUse": "When the primary mental model is channels rather than notification types. Best for multi-channel platforms, messaging apps, and tools where channel verification and management is important.",
+    "capabilities": [
+      "channel-tabs",
+      "notification-toggles",
+      "verification-status",
+      "delivery-schedule",
+      "test-notification",
+      "unsubscribe-link",
+      "add-change-channel",
+      "browser-permission",
+      "spring-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": ["notification-prefs-page"]
+  }
+]

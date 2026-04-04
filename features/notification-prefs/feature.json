@@ -1,0 +1,26 @@
+{
+  "id": "notification-prefs",
+  "name": "Notification Preferences",
+  "version": "1.0.0",
+  "description": "Notification preference management with matrix, card-based, and channel-centric views for controlling delivery channels, quiet hours, and digest frequency.",
+  "useCases": ["I need notification settings", "I need preference controls", "I need to manage notification channels", "I need quiet hours settings"],
+  "keywords": ["notifications", "preferences", "settings", "channels", "email", "push", "sms", "quiet-hours", "digest"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["notifications", "settings"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/notification-prefs/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/notification-prefs"],
+    "components": [],
+    "navItems": [{"label": "Notification Preferences", "icon": "BellRinging", "href": "/notification-prefs", "group": "Settings"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

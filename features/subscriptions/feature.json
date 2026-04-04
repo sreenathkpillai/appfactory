@@ -1,0 +1,26 @@
+{
+  "id": "subscriptions",
+  "name": "Subscription Management",
+  "version": "1.0.0",
+  "description": "Subscription management with plan overview, plan comparison/upgrade, and checkout flow for SaaS products.",
+  "useCases": ["I need subscription management", "I need plan upgrades", "I need checkout flow", "I need subscription billing"],
+  "keywords": ["subscriptions", "plans", "checkout", "upgrade", "billing", "payment", "pricing"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["billing", "pricing"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/subscriptions/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/subscriptions"],
+    "components": [],
+    "navItems": [{"label": "Subscriptions", "icon": "CreditCard", "href": "/subscriptions", "group": "Management"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

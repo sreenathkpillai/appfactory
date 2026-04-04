@@ -1,0 +1,26 @@
+{
+  "id": "status-page",
+  "name": "Status Page",
+  "version": "1.0.0",
+  "description": "Public-facing status page showing system health, active incidents, uptime history, and admin management for service monitoring.",
+  "useCases": ["I need a status page", "I need system health monitoring", "I need incident tracking", "I need uptime reporting"],
+  "keywords": ["status", "uptime", "incidents", "monitoring", "health", "outage", "maintenance", "sla"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard", "landing-page"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(public)/status/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/status"],
+    "components": [],
+    "navItems": [{"label": "Status", "icon": "Heartbeat", "href": "/status", "group": "Public"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

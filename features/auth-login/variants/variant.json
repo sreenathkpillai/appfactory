@@ -1,5 +1,27 @@
 [
   {
+    "id": "email-password",
+    "file": "email-password.tsx",
+    "description": "Split-screen email/password login with gradient mesh brand panel, spring-physics micro-animations, shimmer loading state, shake error feedback, and full dark mode support. Production-grade luxury SaaS aesthetic.",
+    "whenToUse": "When the login page should feel premium and polished. Best for client-facing SaaS products, agency tools, or any app where first impressions matter.",
+    "capabilities": [
+      "email-password-signin",
+      "error-display",
+      "inline-field-validation",
+      "loading-shimmer",
+      "shake-error-feedback",
+      "password-visibility-toggle",
+      "remember-me",
+      "success-animation",
+      "split-screen-layout",
+      "gradient-mesh-background",
+      "dark-mode"
+    ],
+    "complexity": "medium",
+    "dependencies": ["next-auth", "bcryptjs", "@phosphor-icons/react"],
+    "testIds": ["auth-login-form"]
+  },
+  {
     "id": "email-password-basic",
     "file": "email-password-basic.tsx",
     "description": "Simple email and password login form with NextAuth credentials provider. Clean, focused interface with error handling and loading states.",
@@ -48,5 +70,26 @@
     "complexity": "high",
     "dependencies": ["next-auth", "bcryptjs"],
     "testIds": ["auth-login-container", "auth-login-form", "auth-login-email-input", "auth-login-password-input", "auth-login-submit", "auth-login-google-btn", "auth-login-github-btn", "auth-login-error"]
+  },
+  {
+    "id": "magic-link",
+    "file": "magic-link.tsx",
+    "description": "Passwordless magic-link / email verification login. Multi-step flow: email entry, 6-digit OTP code input with auto-advance and paste support, and animated success state. Warm editorial aesthetic with serif headings.",
+    "whenToUse": "When passwordless authentication is preferred. Best for consumer apps, creative tools, or any product prioritizing frictionless onboarding without password management.",
+    "capabilities": [
+      "passwordless-signin",
+      "email-verification",
+      "otp-code-input",
+      "auto-advance-otp",
+      "paste-support",
+      "resend-cooldown",
+      "multi-step-flow",
+      "loading-state",
+      "error-display",
+      "spring-animations"
+    ],
+    "complexity": "medium",
+    "dependencies": ["next-auth", "framer-motion", "@phosphor-icons/react"],
+    "testIds": ["auth-login-form"]
   }
 ]

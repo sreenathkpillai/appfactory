@@ -1,0 +1,26 @@
+{
+  "id": "team-management",
+  "name": "Team Management",
+  "version": "1.0.0",
+  "description": "Team member management with invitations, role assignments, and member directory.",
+  "useCases": ["I need team management", "I need user invitations", "I need role management", "I need a member directory"],
+  "keywords": ["team", "members", "invite", "roles", "permissions", "directory", "organization"],
+  "category": "page",
+  "requires": ["design-system", "auth-login"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/team/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/team"],
+    "components": [],
+    "navItems": [{"label": "Team", "icon": "Users", "href": "/team", "group": "Management"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

@@ -20,7 +20,7 @@ export const composeConfigSchema = z.object({
   colors: z.object({
     primary: z.string(),
     secondary: z.string(),
-    accent: z.string(),
+    tertiary: z.string(),
   }),
   features: z.array(composeFeatureSelectionSchema).min(1),
 });

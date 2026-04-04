@@ -1,0 +1,66 @@
+[
+  {
+    "id": "activity-timeline",
+    "file": "activity-timeline.tsx",
+    "description": "Vertical timeline with events on alternating sides, color-coded event type icons (created/updated/deleted/commented/deployed), user avatars, date separators (Today/Yesterday/date), and load-more pagination at the bottom.",
+    "whenToUse": "When users need a chronological, visually rich activity history with clear date grouping. Best for project management, CMS dashboards, and DevOps tools.",
+    "capabilities": [
+      "vertical-timeline",
+      "alternating-layout",
+      "color-coded-events",
+      "date-separators",
+      "user-avatars",
+      "load-more-pagination",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "activity-page"
+    ]
+  },
+  {
+    "id": "activity-table",
+    "file": "activity-table.tsx",
+    "description": "Tabular log viewer with columns for timestamp, user, action, resource, and details. Includes date range and action type filters, expandable rows showing full detail JSON-like view, color-coded action badges, monospace timestamps, and an export button.",
+    "whenToUse": "When users need a structured, searchable audit trail with filtering and export capabilities. Best for enterprise apps, compliance dashboards, and admin panels.",
+    "capabilities": [
+      "table-layout",
+      "date-range-filters",
+      "action-type-filters",
+      "expandable-rows",
+      "color-coded-badges",
+      "monospace-timestamps",
+      "export-button",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "activity-page"
+    ]
+  },
+  {
+    "id": "activity-feed",
+    "file": "activity-feed.tsx",
+    "description": "Social feed-style activity log (GitHub-like) with grouped user actions, avatar + action + relative time format, quick filters (My Activity/All/System), unread indicator for new events since last visit, and staggered entry animations.",
+    "whenToUse": "When users need a social, GitHub-style activity feed with grouped actions and unread tracking. Best for collaboration tools, team dashboards, and developer platforms.",
+    "capabilities": [
+      "social-feed-layout",
+      "grouped-user-actions",
+      "avatar-action-text",
+      "quick-filters",
+      "unread-indicator",
+      "expandable-groups",
+      "relative-timestamps",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "activity-page"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "referrals",
+  "name": "Referrals & Affiliate",
+  "version": "1.0.0",
+  "description": "Referral program with dashboard, invite flow, and gamified leaderboard for driving user growth through word-of-mouth.",
+  "useCases": ["I need a referral program", "I need affiliate tracking", "I need invite-a-friend", "I need referral rewards"],
+  "keywords": ["referrals", "affiliate", "invite", "rewards", "leaderboard", "growth", "sharing"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/referrals/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/referrals"],
+    "components": [],
+    "navItems": [{"label": "Referrals", "icon": "UserPlus", "href": "/referrals", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "profile-header-card",
+    "file": "profile-header-card.tsx",
+    "description": "Large header card with cover gradient and avatar overlay, stat row with animated counters for posts/followers/following, tabbed activity section, and inline edit mode toggle.",
+    "whenToUse": "When you need a social-media-style profile with prominent header imagery, engagement metrics, and activity history. Best for community platforms, social apps, or creator dashboards.",
+    "capabilities": [
+      "cover-gradient",
+      "avatar-overlay",
+      "animated-counters",
+      "stat-row",
+      "inline-editing",
+      "activity-tabs",
+      "bio-display",
+      "location-info",
+      "join-date"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "profile-page"
+    ]
+  },
+  {
+    "id": "profile-sidebar",
+    "file": "profile-sidebar.tsx",
+    "description": "Split layout with a left sidebar containing avatar, name, role, social links, and stats, plus a right content area with tabbed sections for Activity, Projects, and Settings.",
+    "whenToUse": "When the profile needs to serve as a hub with multiple content sections. Best for project management tools, developer platforms, or professional networks where users have portfolios.",
+    "capabilities": [
+      "sidebar-layout",
+      "tabbed-content",
+      "activity-timeline",
+      "project-cards",
+      "social-links",
+      "stat-display",
+      "avatar-large",
+      "role-badge"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "profile-page"
+    ]
+  },
+  {
+    "id": "profile-minimal",
+    "file": "profile-minimal.tsx",
+    "description": "Minimal editorial-style profile with centered layout, generous whitespace, serif typography for the name, mono role tag, quote-styled bio, horizontal stats with dividers, and a clean activity feed.",
+    "whenToUse": "When you want an elegant, content-focused profile that prioritizes readability over density. Best for blogs, editorial platforms, personal sites, or apps with a refined aesthetic.",
+    "capabilities": [
+      "centered-layout",
+      "serif-typography",
+      "mono-role-tag",
+      "quote-bio",
+      "horizontal-stats",
+      "stat-dividers",
+      "activity-feed",
+      "generous-whitespace"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "profile-page"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "content-editor",
+  "name": "Content Editor",
+  "version": "1.0.0",
+  "description": "Rich content editing interfaces with block-based, markdown split-pane, and WYSIWYG editor variants.",
+  "useCases": ["I need a content editor", "I need a CMS", "I need a markdown editor", "I need a block editor", "I need a rich text editor", "I need a WYSIWYG editor"],
+  "keywords": ["editor", "content", "cms", "markdown", "wysiwyg", "block", "rich-text", "writing"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/editor/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/editor"],
+    "components": [],
+    "navItems": [{"label": "Editor", "icon": "NotePencil", "href": "/editor", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

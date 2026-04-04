@@ -1,0 +1,26 @@
+{
+  "id": "changelog",
+  "name": "Changelog",
+  "version": "1.0.0",
+  "description": "Product changelog and announcement feed showing version history, release notes, and what's-new updates.",
+  "useCases": ["I need a changelog", "I need release notes", "I need announcements", "I need a what's new page"],
+  "keywords": ["changelog", "releases", "announcements", "updates", "whats-new", "version-history", "release-notes"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard", "landing-page"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(public)/changelog/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/changelog"],
+    "components": [],
+    "navItems": [{"label": "Changelog", "icon": "Megaphone", "href": "/changelog", "group": "Public"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

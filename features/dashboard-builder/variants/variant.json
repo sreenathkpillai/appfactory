@@ -1,0 +1,75 @@
+[
+  {
+    "id": "builder-grid",
+    "file": "builder-grid.tsx",
+    "description": "Drag-and-drop Grafana-style dashboard builder with a 4-column grid, resizable widget placeholders (1x1, 2x1, 1x2, 2x2), widget toolbar on hover (resize, move, configure, remove), glassmorphism config panel, add-widget modal, grid snap lines in edit mode, and save/view toggle.",
+    "whenToUse": "When users need to build custom dashboards by placing and configuring widgets on a grid. Best for admin panels, analytics platforms, or any app where users compose their own views.",
+    "capabilities": [
+      "grid-layout",
+      "widget-placeholders",
+      "add-widget-modal",
+      "widget-toolbar",
+      "resize-toggle",
+      "config-panel",
+      "edit-view-toggle",
+      "grid-snap-lines",
+      "save-layout",
+      "glassmorphism",
+      "staggered-animations",
+      "hover-lift"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "dashboard-builder"
+    ]
+  },
+  {
+    "id": "builder-templates",
+    "file": "builder-templates.tsx",
+    "description": "Dashboard template gallery with 6 pre-built templates (Sales, Engineering, Marketing, Support, Executive, Design System), category filters, search, favorites, full-size preview modal, recently-created dashboards list, and start-from-scratch option.",
+    "whenToUse": "When you want users to quickly bootstrap dashboards from curated templates rather than building from zero. Best for onboarding flows, multi-tenant platforms, or role-based dashboard setups.",
+    "capabilities": [
+      "template-gallery",
+      "category-filter",
+      "search",
+      "template-preview",
+      "use-template",
+      "start-from-scratch",
+      "favorites",
+      "recent-dashboards",
+      "popular-badges",
+      "staggered-animations",
+      "hover-lift"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "dashboard-builder"
+    ]
+  },
+  {
+    "id": "builder-widgets",
+    "file": "builder-widgets.tsx",
+    "description": "Categorized widget palette with sidebar navigation, 15 built-in widgets across 4 categories (Charts, Data, Metrics, Utility), search, hover preview, drag indicators, popular widget section, custom widget creation form, and size option badges.",
+    "whenToUse": "When the dashboard builder needs a browsable component library. Best paired with builder-grid as the widget source panel users drag from to compose dashboards.",
+    "capabilities": [
+      "widget-catalog",
+      "category-sidebar",
+      "search",
+      "hover-preview",
+      "drag-indicator",
+      "popular-widgets",
+      "custom-widget-creation",
+      "size-options",
+      "create-widget-form",
+      "staggered-animations",
+      "hover-lift"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "dashboard-builder"
+    ]
+  }
+]

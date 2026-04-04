@@ -1,0 +1,66 @@
+[
+  {
+    "id": "onboarding-stepper",
+    "file": "onboarding-stepper.tsx",
+    "description": "Multi-step onboarding wizard with horizontal step progress bar. Walks users through Welcome, Profile Setup, Preferences, and Completion with slide transitions and spring physics. Features avatar upload zone, toggle preference cards, and confetti-style success animation.",
+    "whenToUse": "When you need a structured, guided onboarding experience that collects profile information and preferences step by step. Best for SaaS products, admin portals, or apps requiring initial configuration.",
+    "capabilities": [
+      "horizontal-stepper",
+      "multi-step-wizard",
+      "slide-transitions",
+      "avatar-upload-zone",
+      "toggle-cards",
+      "confetti-animation",
+      "spring-physics",
+      "progress-tracking",
+      "back-next-navigation"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "onboarding-page"
+    ]
+  },
+  {
+    "id": "onboarding-carousel",
+    "file": "onboarding-carousel.tsx",
+    "description": "Full-screen carousel onboarding with geometric SVG illustrations, dot navigation, and a final setup form. Features smooth spring-based slide transitions, swipe/arrow navigation, and large visual storytelling panels.",
+    "whenToUse": "When onboarding is primarily about introducing the product before collecting minimal user info. Best for consumer apps, creative tools, or products with strong visual identity.",
+    "capabilities": [
+      "full-screen-carousel",
+      "dot-navigation",
+      "svg-illustrations",
+      "swipe-navigation",
+      "spring-transitions",
+      "form-slide",
+      "geometric-art",
+      "arrow-controls"
+    ],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": [
+      "onboarding-page"
+    ]
+  },
+  {
+    "id": "onboarding-checklist",
+    "file": "onboarding-checklist.tsx",
+    "description": "Persistent floating checklist overlay in the bottom-right corner. Non-blocking onboarding that tracks completion of key setup tasks with progress bar, checkboxes, and collapse/expand toggle. Dismissible with 'Skip for now'.",
+    "whenToUse": "When onboarding should be non-intrusive and self-paced. Best for productivity tools, project management apps, or platforms where users want to explore freely while being guided.",
+    "capabilities": [
+      "floating-card",
+      "checklist-items",
+      "progress-bar",
+      "collapse-expand",
+      "dismiss-option",
+      "completion-tracking",
+      "strikethrough-animation",
+      "spring-physics"
+    ],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": [
+      "onboarding-page"
+    ]
+  }
+]

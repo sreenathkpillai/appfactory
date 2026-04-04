@@ -1,0 +1,26 @@
+{
+  "id": "chat",
+  "name": "Chat & Messaging",
+  "version": "1.0.0",
+  "description": "Real-time chat and messaging interfaces with messenger, floating widget, and threaded conversation variants.",
+  "useCases": ["I need a chat feature", "I need messaging", "I need a chat widget", "I need threaded conversations", "I need a messenger layout"],
+  "keywords": ["chat", "messaging", "messenger", "threads", "conversations", "widget", "bubble"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/chat/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/chat"],
+    "components": [],
+    "navItems": [{"label": "Chat", "icon": "ChatCircle", "href": "/chat", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

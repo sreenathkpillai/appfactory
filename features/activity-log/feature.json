@@ -1,0 +1,26 @@
+{
+  "id": "activity-log",
+  "name": "Activity Log",
+  "version": "1.0.0",
+  "description": "Activity log and audit trail showing user actions, system events, and change history.",
+  "useCases": ["I need an activity log", "I need audit trail", "I need event history", "I need change log"],
+  "keywords": ["activity", "log", "audit", "trail", "history", "events", "changelog"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/activity/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/activity"],
+    "components": [],
+    "navItems": [{"label": "Activity", "icon": "ClockCounterClockwise", "href": "/activity", "group": "Main"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

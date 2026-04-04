@@ -31,11 +31,10 @@ export const skinEntrySchema = z.object({
   compatibleWith: z.array(z.string()).min(1, "Skins must declare at least one compatible variant or structure type"),
 });
 
-// --- skin.json: array of skin entries, capped at 15 per feature ---
+// --- skin.json: array of skin entries ---
 export const skinFileSchema = z
   .array(skinEntrySchema)
-  .min(1, "skin.json must contain at least one skin")
-  .max(15, "Skin count capped at 15 per feature to maintain quality and coherence");
+  .min(1, "skin.json must contain at least one skin");
 
 export type SkinEntry = z.infer<typeof skinEntrySchema>;
 export type SkinFile = z.infer<typeof skinFileSchema>;

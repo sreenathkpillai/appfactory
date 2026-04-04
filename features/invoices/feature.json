@@ -1,0 +1,26 @@
+{
+  "id": "invoices",
+  "name": "Invoices",
+  "version": "1.0.0",
+  "description": "Invoice management with table view, detail preview, and creation form for professional billing workflows.",
+  "useCases": ["I need invoices", "I need invoice management", "I need billing documents", "I need to send invoices"],
+  "keywords": ["invoices", "billing", "payments", "accounts receivable", "line items", "invoice creation"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["billing", "dashboard"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/invoices/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/invoices"],
+    "components": [],
+    "navItems": [{"label": "Invoices", "icon": "Receipt", "href": "/invoices", "group": "Management"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

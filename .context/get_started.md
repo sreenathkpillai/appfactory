@@ -1,114 +1,99 @@
 # App Factory — Getting Started
 
-## What This Project Is
+## What This Is
 
-App Factory is an **AI-driven component factory** — a living library of functional component templates and visual skins that AI draws from (via RAG) to generate working applications during stakeholder conversations.
+App Factory is a **Claude Code orchestration framework** — a set of markdown skills and a feature library that Claude Code uses to autonomously build, select, and assemble production-ready Next.js applications.
 
-It is NOT a CRUD scaffolder (that was its v1 identity). It is a component library that AI assembles from.
+It is NOT a traditional CLI tool. The intelligence lives in **skills** (markdown instructions), not coded AI modules. Claude Code IS the AI — skills tell it how to operate.
 
-## Before You Start Any Work
+## How It Works
 
-1. **Read the implementation plan:** `.context/build/component-factory-implementation.md`
-2. **Read the latest phase handoff:** `.context/build/handoffs/<latest-phase#>-handoff.md`
-3. **Read the project CLAUDE.md:** `CLAUDE.md` in the project root
-4. **Read the audit findings:** `docs/analysis/2026-04-03-plan-audit.md`
+```
+Stakeholder conversation (Plaude transcribes to .context/meetings/)
+  → Claude Code detects transcript update
+  → Reads transcript, extracts feature requirements
+  → Matches requirements to feature library (features/)
+  → Selects best variant + skin per feature
+  → Researches client brand (web search) for colors/style
+  → Generates compose YAML config
+  → Runs assembler pipeline (copy template, merge features, install)
+  → Deploys working prototype
+```
 
-## Execution Rules
+## Architecture
 
-### Plan Execution
-- **Always use subagent-driven development** (`superpowers:subagent-driven-development`)
-- Dispatch a fresh subagent per task, review between tasks
-- Sequential execution when phases share dependencies — do not parallelize phases
+### Skills (the brain) — `skills/`
+Markdown instructions that tell Claude Code what to do. These use Claude Code's native capabilities (file ops, web search, Playwright MCP, frontend-design skill).
 
-### Devil's Advocate Protocol
-Run a devil's advocate audit at **two gates per phase** using **ultrathink depth**:
+| Skill | Purpose |
+|-------|---------|
+| `feature-selector` | Match requirements → feature library, output compose YAML |
+| `brand-research` | Web search for client brand info, extract colors/tone |
+| `meeting-listener` | Watch transcripts, extract requirements, invoke pipeline |
+| `feature-research` | Research modern implementations, write feature briefs |
+| `component-designer` | Design components via frontend-design + Playwright loop |
+| `library-growth` | Autonomous loop: find gaps → research → design → test → commit |
+| `session-orchestrator` | Full client session: pre-meeting → during → post → deploy |
 
-**Pre-phase audit:**
-1. Before starting a phase, launch a subagent with adversarial instructions
-2. The subagent must use ultrathink/superthink depth for maximum reasoning
-3. It challenges all assumptions in the upcoming phase's tasks
-4. Findings saved to `.context/build/handoffs/<phase#>-pre-audit.md`
-5. Incorporate findings before starting implementation
+### Feature Library (the catalog) — `features/`
+Pre-built, tested components organized as features with functional variants and visual skins. Structure documented in `docs/component-standard.md`.
 
-**Post-phase audit:**
-1. After completing a phase, launch a subagent with adversarial instructions
-2. Same ultrathink depth — exhaustive review of completed work
-3. It reviews all completed work against the plan, checks for regressions, validates quality gates
-4. Findings saved to `.context/build/handoffs/<phase#>-post-audit.md`
-5. **MANDATORY: Fix ALL critical and high findings in the code before writing the handoff.** Do not proceed with gaps. Medium findings fix if under 30 min effort, otherwise document as tech debt in the handoff.
-6. When starting the next phase, check the previous handoff's **unresolved items** — if any deferred findings affect the upcoming work, fix them first
+### Assembler (the muscle) — `src/compose/`
+TypeScript pipeline that copies the template, generates CSS from colors, copies variant files, merges Prisma schemas, merges middleware, and installs dependencies. ~15s assembly time.
 
-### Phase Handoff Protocol
-After each phase (and after the post-audit), write a handoff document to `.context/build/handoffs/<phase#>-handoff.md` containing:
+### Template (the skeleton) — `template/`
+Bundled Next.js 16 project with React 19, Tailwind CSS 4, NextAuth v5, Prisma + Neon.
 
-- **What was built** — files created/modified with paths
-- **Key decisions** — any choices made during implementation
-- **Deviations** — where you departed from the plan and why
-- **Audit findings** — summary of pre-audit and post-audit results, what was addressed
-- **Codebase state** — what works, what doesn't yet, what can be verified
-- **Prerequisites for next phase** — what the next agent needs before starting
-- **Open questions** — anything unresolved that the next agent should be aware of
+## Directory Structure
 
-The next agent MUST read this handoff before starting their phase.
-
-## Current State
-
-### What Exists (Day 1 — completed)
-- `src/compose/schema.ts` — Zod schema for `feature.json` manifests (Zod 4 compatible)
-- `src/compose/catalog.ts` — Catalog loader + AI-readable prompt serializer
-- `features/` — 7 feature directories with `feature.json` manifests:
-  - `core-nextjs`, `auth-credentials`, `design-system`, `crud-model`, `dashboard`, `landing-page`, `sidebar-nav`
-- `scripts/validate-catalog.ts` — Validation script (run: `npx tsx scripts/validate-catalog.ts`)
-- All 7 features load and validate. Catalog prompt is ~1,562 tokens.
-
-### What Needs to Happen Next
-Phase 1 of the implementation plan: variant/skin schemas + catalog update.
-
-Note: The existing `features/auth-credentials/` directory will be renamed to `features/auth-login/` in Phase 2 (Task 3) when the first complete feature is built.
-
-## Code Quality Standards
-
-- **No file over 300 lines** unless absolutely necessary. If a file approaches 300 lines, split it by responsibility.
-- **One clear responsibility per file.** If you can't describe what a file does in one sentence, it's doing too much.
-- **Lean directory structure.** Don't create directories speculatively. A directory earns its existence by having 3+ related files.
-- **No dead code, no commented-out code, no placeholder functions.** Every line ships or it doesn't exist.
-- **Imports at the top, exports at the bottom, logic in between.**
-- **Name files for what they do, not what they are.** `resolve-dependencies.ts` over `resolver.ts`. `merge-prisma-schemas.ts` over `utils.ts`.
-
-## Key Architecture Decisions
-
-1. **Tailwind 4 color system:** Uses `@theme inline` + CSS custom properties from `palette.ts`. NOT `tailwind.config.ts` (that's Tailwind 3). This was a critical audit finding.
-2. **Variant + skin composition:** Merged at generation time via AI RAG. AI reads both files, generates a single unified component. No runtime composition.
-3. **Backend code:** Lives in `server/` within each feature directory. Prisma fragments, API routes, middleware patterns.
-4. **Preview harness:** Vite (not Next.js) for ~1s startup. Used by autonomous design loop.
-5. **Skin compatibility:** Skins declare `compatibleWith` — no cartesian product assumption.
-6. **Post-generation validation:** 5-step quality gate (TypeScript, imports, Tailwind classes, data-testid, Prisma).
+```
+appfactory/
+├── skills/                    # Markdown skills for Claude Code
+├── features/                  # Feature library (variants + skins)
+├── src/compose/               # Assembler pipeline (TypeScript)
+├── template/                  # Next.js project skeleton
+├── harness/                   # Vite preview gallery
+├── bin/appfactory.ts          # CLI entry point
+├── .context/
+│   ├── meetings/              # Plaude drops transcripts here
+│   ├── clients/               # Brand briefs per client
+│   ├── compose/               # Generated compose configs
+│   ├── reports/               # R&D cycle reports
+│   └── get_started.md         # This file
+├── docs/
+│   ├── component-standard.md  # Feature library structure spec
+│   └── analysis/              # Historical audit docs
+└── CLAUDE.md                  # Project instructions
+```
 
 ## Quick Reference
 
 ```bash
-# Validate the catalog
+# Compose from YAML config (existing)
+npx tsx bin/appfactory.ts compose -c compose.yaml -o ./output
+
+# Validate the feature catalog
 npx tsx scripts/validate-catalog.ts
 
-# Type check the factory
-npx tsc --noEmit
+# Type check
+pnpm typecheck
 
-# Run the existing generator (v1, still works)
-npx tsx bin/appfactory.ts generate -c examples/appfactory.config.yaml -o ./output
-
-# Future: compose from component library
-appfactory compose -c compose.yaml -o ./output
+# Preview components in gallery
+pnpm --filter harness dev
 ```
 
-## Key Files
+## Current State
 
-| File | Purpose |
-|---|---|
-| `.context/build/component-factory-implementation.md` | Full implementation plan |
-| `.context/build/handoffs/` | Phase handoffs + audit results |
-| `docs/analysis/2026-04-03-plan-audit.md` | Devil's advocate audit of the plan |
-| `docs/analysis/2026-04-02-initial-spec-analysis.md` | Analysis of the original spec |
-| `src/compose/` | Composition engine code |
-| `features/` | Component library (variants + skins) |
-| `src/generators/` | Legacy generators (reference during migration) |
-| `CLAUDE.md` | Project-level instructions |
+### What Works
+- Feature library: 6 features, 24 variants, 11 skins
+- Compose pipeline: YAML config → assembled project in ~15s
+- Color system: arbitrary hex → full Tailwind token scales
+- Template: Next.js 16 + React 19 + Tailwind 4 + Prisma + Neon
+- Harness: Vite-based component gallery
+
+### What's Being Built
+- Skills layer: markdown instructions for autonomous operation
+- Meeting pipeline: transcript → feature selection → assembly
+- Brand research: web search → color/style extraction
+- Library growth: autonomous design + test loop
+- Deployment: assembled project → GitHub repo → live URL

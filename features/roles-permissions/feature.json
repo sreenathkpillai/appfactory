@@ -1,0 +1,34 @@
+{
+  "id": "roles-permissions",
+  "name": "Roles & Permissions",
+  "version": "1.0.0",
+  "description": "Role-based access control management with permission matrices, card-based role views, and split-panel role editors for granular access configuration.",
+  "useCases": [
+    "I need to manage user roles and permissions",
+    "I need an RBAC management interface",
+    "I need a permission matrix for role configuration",
+    "I need to assign roles to users",
+    "I need to create custom roles with specific permissions",
+    "I need to visualize role hierarchies",
+    "I need a role editor with permission toggles"
+  ],
+  "keywords": ["roles", "permissions", "RBAC", "access-control", "matrix", "authorization", "role-editor", "user-roles"],
+  "category": "page",
+  "requires": ["design-system"],
+  "enhances": ["dashboard", "auth-credentials"],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/app/(portal)/roles/page.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/roles"],
+    "components": [],
+    "navItems": [{"label": "Roles & Permissions", "icon": "ShieldCheck", "href": "/roles", "group": "Settings"}]
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

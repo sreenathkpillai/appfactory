@@ -1,239 +1,261 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { signOut } from "next-auth/react";
-import { cn } from "@/lib/utils";
-import { ThemeToggle } from "@/components/theme-toggle";
+import * as React from "react";
 import {
-  Menu,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  LogOut,
-  LayoutDashboard,
-  Settings,
-} from "lucide-react";
+  House,
+  ChartBar,
+  Users,
+  Gear,
+  SignOut,
+  CaretLeft,
+  CaretRight,
+  Stack,
+} from "@phosphor-icons/react";
+
+/* ------------------------------------------------------------------ */
+/*  Types                                                              */
+/* ------------------------------------------------------------------ */
 
 interface NavItem {
-  href: string;
   label: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon?: string;
+  href: string;
+  active?: boolean;
 }
 
-interface NavGroup {
-  label: string | null;
-  items: NavItem[];
+interface SidebarNavProps {
+  appName?: string;
+  navItems?: NavItem[];
 }
 
-interface SidebarProps {
-  user: { name?: string | null; email?: string | null };
-  role?: string;
-  navGroups: NavGroup[];
+/* ------------------------------------------------------------------ */
+/*  Icon registry                                                      */
+/* ------------------------------------------------------------------ */
+
+const ICON_MAP: Record<string, React.ElementType> = {
+  House, ChartBar, Users, Gear, SignOut, Stack,
+};
+
+function NavIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = ICON_MAP[name] ?? House;
+  return <Icon weight="regular" className={className} />;
 }
 
-/**
- * Sidebar Collapsible
- *
- * Full sidebar with collapse toggle, nav groups, active state animation,
- * user footer with sign out, and mobile drawer overlay.
- * Uses Tailwind semantic tokens — no hardcoded colors.
- *
- * Required wiring:
- * - NextAuth session for user prop and signOut
- * - navGroups built from composed features
- * - ThemeToggle component from design-system
- */
-export default function SidebarCollapsible({ user, role, navGroups }: SidebarProps) {
-  const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+/* ------------------------------------------------------------------ */
+/*  Defaults                                                           */
+/* ------------------------------------------------------------------ */
 
-  const handleSignOut = useCallback(() => {
-    signOut({ callbackUrl: "/login" });
-  }, []);
+const DEFAULT_ITEMS: NavItem[] = [
+  { label: "Dashboard", icon: "House", href: "/dashboard", active: true },
+  { label: "Analytics", icon: "ChartBar", href: "/analytics" },
+  { label: "Users", icon: "Users", href: "/users" },
+  { label: "Settings", icon: "Gear", href: "/settings" },
+];
 
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
-  }, []);
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
 
-  const allGroups =
-    role === "ADMIN"
-      ? [
-          ...navGroups,
-          {
-            label: "Admin",
-            items: [{ href: "/admin", label: "Admin Panel", icon: Settings }],
-          },
-        ]
-      : navGroups;
+const SPRING = "cubic-bezier(0.16,1,0.3,1)";
+const EXPANDED_W = "250px";
+const COLLAPSED_W = "64px";
 
-  const sidebarContent = (
-    <div
-      data-testid="sidebar-container"
-      className={cn(
-        "flex flex-col h-full sidebar-gradient text-[var(--sidebar-text)]",
-        collapsed ? "w-16" : "w-64",
-        "transition-all duration-300"
-      )}
+/* ------------------------------------------------------------------ */
+/*  Tooltip                                                            */
+/* ------------------------------------------------------------------ */
+
+function Tooltip({ label, visible }: { label: string; visible: boolean }) {
+  return (
+    <span
+      role="tooltip"
+      className={[
+        "pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2",
+        "whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium",
+        "bg-primary-900 dark:bg-primary-100 text-primary-50 dark:text-primary-900",
+        "shadow-lg transition-all duration-200",
+        visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-1",
+      ].join(" ")}
+      style={{ transitionTimingFunction: SPRING }}
     >
-      {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-white/10">
-        {!collapsed && (
-          <span className="text-sm font-bold tracking-tight truncate">
-            App
-          </span>
+      {label}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Component                                                          */
+/* ------------------------------------------------------------------ */
+
+export default function SidebarCollapsible({
+  appName = "App Factory",
+  navItems = DEFAULT_ITEMS,
+}: SidebarNavProps) {
+  const [collapsed, setCollapsed] = React.useState(false);
+  const [hoveredIdx, setHoveredIdx] = React.useState<number | null>(null);
+
+  const mainItems = navItems.filter((i) => i.icon !== "Gear");
+  const mgmtItems = navItems.filter((i) => i.icon === "Users" || i.icon === "Gear");
+
+  /* Use full list when groups overlap — keep it simple for consumers */
+  const useGroups = mgmtItems.length > 0 && mainItems.length !== navItems.length;
+
+  return (
+    <aside
+      data-testid="sidebar-nav"
+      style={{
+        width: collapsed ? COLLAPSED_W : EXPANDED_W,
+        transitionTimingFunction: SPRING,
+      }}
+      className={[
+        "flex flex-col h-screen border-r",
+        "bg-white dark:bg-primary-950",
+        "border-primary-100 dark:border-primary-800",
+        "transition-[width] duration-500",
+      ].join(" ")}
+    >
+      {/* ---- Header ---- */}
+      <div className="flex items-center gap-3 px-4 h-16 shrink-0 overflow-hidden">
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-500 dark:bg-accent-400 shrink-0">
+          <Stack weight="bold" className="w-4 h-4 text-white dark:text-primary-950" />
+        </div>
+        <span
+          className={[
+            "text-sm font-semibold text-primary-900 dark:text-primary-50 truncate",
+            "transition-opacity duration-300",
+            collapsed ? "opacity-0" : "opacity-100",
+          ].join(" ")}
+          style={{ transitionTimingFunction: SPRING }}
+        >
+          {appName}
+        </span>
+      </div>
+
+      {/* ---- Navigation ---- */}
+      <nav className="flex-1 overflow-y-auto px-2 py-4 space-y-1" aria-label="Main navigation">
+        {!useGroups && (
+          <NavGroup
+            items={navItems}
+            collapsed={collapsed}
+            hoveredIdx={hoveredIdx}
+            onHover={setHoveredIdx}
+            idxOffset={0}
+          />
         )}
+        {useGroups && (
+          <>
+            <GroupLabel label="Main" collapsed={collapsed} />
+            <NavGroup items={mainItems} collapsed={collapsed} hoveredIdx={hoveredIdx} onHover={setHoveredIdx} idxOffset={0} />
+            <div className="my-3 mx-2 border-t border-primary-100 dark:border-primary-800" />
+            <GroupLabel label="Management" collapsed={collapsed} />
+            <NavGroup items={mgmtItems} collapsed={collapsed} hoveredIdx={hoveredIdx} onHover={setHoveredIdx} idxOffset={100} />
+          </>
+        )}
+      </nav>
+
+      {/* ---- Footer ---- */}
+      <div className="px-2 pb-3 space-y-1">
+        <div className="mx-2 border-t border-primary-100 dark:border-primary-800 mb-3" />
+        <a
+          href="/logout"
+          className={[
+            "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm",
+            "text-primary-500 dark:text-primary-400",
+            "hover:text-error-600 dark:hover:text-error-400",
+            "hover:bg-error-50 dark:hover:bg-error-950/50",
+            "transition-colors duration-200",
+          ].join(" ")}
+          onMouseEnter={() => setHoveredIdx(-1)}
+          onMouseLeave={() => setHoveredIdx(null)}
+        >
+          <SignOut weight="regular" className="w-5 h-5 shrink-0" />
+          <span className={collapsed ? "sr-only" : "truncate"}>Sign out</span>
+          {collapsed && <Tooltip label="Sign out" visible={hoveredIdx === -1} />}
+        </a>
+
+        {/* Collapse toggle */}
         <button
-          data-testid="sidebar-collapse-toggle"
-          onClick={() => setCollapsed(!collapsed)}
-          className="p-1.5 rounded-lg hover:bg-[var(--sidebar-hover)] transition-colors hidden md:block"
+          onClick={() => setCollapsed((c) => !c)}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className={[
+            "flex items-center justify-center w-full rounded-lg py-2",
+            "text-primary-400 dark:text-primary-500",
+            "hover:bg-primary-50 dark:hover:bg-primary-900",
+            "hover:text-primary-700 dark:hover:text-primary-200",
+            "transition-colors duration-200",
+          ].join(" ")}
         >
           {collapsed ? (
-            <ChevronRight className="h-4 w-4" />
+            <CaretRight weight="bold" className="w-4 h-4" />
           ) : (
-            <ChevronLeft className="h-4 w-4" />
+            <CaretLeft weight="bold" className="w-4 h-4" />
           )}
         </button>
       </div>
-
-      {/* Navigation */}
-      <nav data-testid="sidebar-nav" className="flex-1 overflow-y-auto py-4 px-2 space-y-6">
-        {allGroups.map((group, gi) => (
-          <div key={gi}>
-            {group.label && !collapsed && (
-              <p className="px-3 mb-2 text-[10px] uppercase tracking-widest font-semibold text-white/40">
-                {group.label}
-              </p>
-            )}
-            <div className="space-y-0.5">
-              {group.items.map((item) => {
-                const isActive =
-                  pathname === item.href ||
-                  pathname.startsWith(item.href + "/");
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMobile}
-                    className={cn(
-                      "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all relative",
-                      isActive
-                        ? "bg-[var(--sidebar-active)] text-white"
-                        : "text-white/60 hover:text-white hover:bg-[var(--sidebar-hover)]"
-                    )}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="sidebar-active"
-                        className="absolute inset-0 rounded-lg bg-[var(--sidebar-active)]"
-                        transition={{
-                          type: "spring",
-                          stiffness: 350,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    <item.icon
-                      className={cn(
-                        "h-4 w-4 shrink-0 relative z-10",
-                        collapsed && "mx-auto"
-                      )}
-                    />
-                    {!collapsed && (
-                      <span className="relative z-10 truncate">
-                        {item.label}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      {/* Footer */}
-      <div className="border-t border-white/10 p-4 space-y-3">
-        <ThemeToggle />
-        <div
-          data-testid="sidebar-user-section"
-          className={cn(
-            "flex items-center",
-            collapsed ? "justify-center" : "justify-between"
-          )}
-        >
-          {!collapsed && (
-            <div className="min-w-0">
-              <p className="text-xs font-semibold truncate">
-                {user.name ?? "User"}
-              </p>
-              <p className="text-[10px] text-white/40 truncate">
-                {user.email}
-              </p>
-            </div>
-          )}
-          <button
-            data-testid="sidebar-signout"
-            onClick={handleSignOut}
-            className="p-1.5 rounded-lg hover:bg-[var(--sidebar-hover)] transition-colors shrink-0"
-            title="Sign out"
-            aria-label="Sign out"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-    </div>
+    </aside>
   );
+}
 
+/* ------------------------------------------------------------------ */
+/*  Group label                                                        */
+/* ------------------------------------------------------------------ */
+
+function GroupLabel({ label, collapsed }: { label: string; collapsed: boolean }) {
+  return (
+    <span
+      className={[
+        "block px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest",
+        "text-primary-400 dark:text-primary-500",
+        "transition-opacity duration-300",
+        collapsed ? "opacity-0 h-0 overflow-hidden" : "opacity-100",
+      ].join(" ")}
+    >
+      {label}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  NavGroup                                                           */
+/* ------------------------------------------------------------------ */
+
+function NavGroup({
+  items,
+  collapsed,
+  hoveredIdx,
+  onHover,
+  idxOffset,
+}: {
+  items: NavItem[];
+  collapsed: boolean;
+  hoveredIdx: number | null;
+  onHover: (idx: number | null) => void;
+  idxOffset: number;
+}) {
   return (
     <>
-      {/* Mobile hamburger */}
-      <button
-        onClick={() => setMobileOpen(true)}
-        className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-lg glass"
-        aria-label="Open navigation menu"
-      >
-        <Menu className="h-5 w-5" />
-      </button>
-
-      {/* Mobile overlay + drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
-              onClick={closeMobile}
-            />
-            <motion.div
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed left-0 top-0 bottom-0 z-50 md:hidden"
-            >
-              <button
-                onClick={closeMobile}
-                className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/10 z-10"
-                aria-label="Close navigation menu"
-              >
-                <X className="h-4 w-4 text-white" />
-              </button>
-              {sidebarContent}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* Desktop sidebar */}
-      <div className="hidden md:block shrink-0">{sidebarContent}</div>
+      {items.map((item, i) => {
+        const idx = idxOffset + i;
+        return (
+          <a
+            key={item.href}
+            href={item.href}
+            aria-current={item.active ? "page" : undefined}
+            className={[
+              "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
+              "transition-colors duration-200",
+              item.active
+                ? "bg-primary-100 dark:bg-primary-800 text-primary-900 dark:text-primary-50"
+                : "text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900 hover:text-primary-900 dark:hover:text-primary-100",
+            ].join(" ")}
+            onMouseEnter={() => onHover(idx)}
+            onMouseLeave={() => onHover(null)}
+          >
+            {item.icon && <NavIcon name={item.icon} className="w-5 h-5 shrink-0" />}
+            <span className={collapsed ? "sr-only" : "truncate"}>{item.label}</span>
+            {collapsed && <Tooltip label={item.label} visible={hoveredIdx === idx} />}
+          </a>
+        );
+      })}
     </>
   );
 }

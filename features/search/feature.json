@@ -1,0 +1,26 @@
+{
+  "id": "search",
+  "name": "Search & Command Palette",
+  "version": "1.0.0",
+  "description": "Global search with command palette, recent searches, and filtered results across all app content.",
+  "useCases": ["I need search", "I need a command palette", "I need global search", "I need Cmd+K search"],
+  "keywords": ["search", "command-palette", "find", "filter", "cmd-k", "spotlight"],
+  "category": "ui",
+  "requires": ["design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": ["src/components/search-dialog.tsx"],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": [],
+    "components": ["SearchDialog"],
+    "navItems": []
+  },
+  "parameters": {},
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

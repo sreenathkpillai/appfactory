@@ -1,0 +1,72 @@
+[
+  {
+    "id": "forum-categories",
+    "file": "forum-categories.tsx",
+    "description": "Discourse-style forum category listing with category cards showing icon, name, description, topic count, latest post info, pinned topics section, new topic button, stats sidebar, category search, and activity indicators.",
+    "whenToUse": "When users need a forum homepage that organizes discussions into browsable categories. Best for community platforms, support forums, and knowledge sharing portals.",
+    "capabilities": [
+      "category-cards",
+      "category-colors",
+      "pinned-topics",
+      "new-topic-button",
+      "stats-sidebar",
+      "category-search",
+      "activity-indicators",
+      "subcategory-count",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "forums-page"
+    ]
+  },
+  {
+    "id": "forum-thread",
+    "file": "forum-thread.tsx",
+    "description": "Forum thread view with original post, reply list, author cards with avatars and role badges, upvote/downvote system, reply actions (quote, reply, report, bookmark), reply editor with formatting toolbar, accepted answer indicator, breadcrumbs, and edit timestamps.",
+    "whenToUse": "When users need a detailed discussion thread view with voting and moderation features. Best for Q&A forums, technical discussions, and community support.",
+    "capabilities": [
+      "original-post",
+      "reply-list",
+      "author-cards",
+      "vote-system",
+      "reply-actions",
+      "reply-editor",
+      "formatting-toolbar",
+      "accepted-answer",
+      "breadcrumbs",
+      "edit-indicator",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "forums-page"
+    ]
+  },
+  {
+    "id": "forum-profile",
+    "file": "forum-profile.tsx",
+    "description": "Forum user profile with header (avatar, name, role, bio), stats row (posts, topics, solutions, reputation), activity tabs, recent activity list, badges/achievements grid, reputation progress bar, and follow/message actions.",
+    "whenToUse": "When users need a community member profile page showing their forum activity, reputation, and achievements. Best for gamified communities and expert Q&A platforms.",
+    "capabilities": [
+      "user-header",
+      "stats-row",
+      "activity-tabs",
+      "recent-activity",
+      "badges-grid",
+      "reputation-progress",
+      "follow-message-actions",
+      "staggered-animations",
+      "glassmorphism"
+    ],
+    "complexity": "high",
+    "dependencies": [],
+    "testIds": [
+      "forums-page"
+    ]
+  }
+]
