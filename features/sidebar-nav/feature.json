@@ -1,0 +1,41 @@
+{
+  "id": "sidebar-nav",
+  "name": "Sidebar Navigation",
+  "version": "1.0.0",
+  "description": "Collapsible portal sidebar with grouped navigation links, active route highlighting, mobile drawer, user identity display, theme toggle, and sign-out button. Navigation items are aggregated from all composed features.",
+  "useCases": [
+    "I need a sidebar for the app",
+    "I need navigation between pages",
+    "I need a collapsible menu",
+    "I need a sidebar with user info and sign out",
+    "I need navigation that shows which page I'm on"
+  ],
+  "keywords": ["sidebar", "navigation", "menu", "nav", "collapsible", "drawer", "portal"],
+  "category": "ui",
+  "requires": ["core-nextjs", "design-system"],
+  "enhances": ["auth-credentials"],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/components/portal-sidebar.tsx",
+      "src/app/(portal)/layout.tsx"
+    ],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": [],
+    "components": ["PortalSidebar"],
+    "navItems": []
+  },
+  "parameters": {
+    "appName": {
+      "type": "string",
+      "description": "Application name displayed in the sidebar header",
+      "required": true
+    }
+  },
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": false
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "sidebar-collapsible",
+    "file": "sidebar-collapsible.tsx",
+    "description": "Full sidebar with collapse toggle, grouped navigation, animated active state, user info footer, and mobile drawer. The standard sidebar experience.",
+    "whenToUse": "When the app has many navigation items organized into groups and needs a rich sidebar with user identity, theme toggle, and collapsible behavior on desktop.",
+    "capabilities": [
+      "collapse-toggle",
+      "nav-groups",
+      "active-state-animation",
+      "mobile-drawer",
+      "user-footer",
+      "theme-toggle",
+      "sign-out"
+    ],
+    "complexity": "high",
+    "dependencies": ["next-auth", "lucide-react", "framer-motion"],
+    "testIds": [
+      "sidebar-container",
+      "sidebar-nav",
+      "sidebar-collapse-toggle",
+      "sidebar-user-section",
+      "sidebar-signout"
+    ]
+  },
+  {
+    "id": "sidebar-minimal",
+    "file": "sidebar-minimal.tsx",
+    "description": "Slim icon-only sidebar that expands on hover to reveal labels. Minimal footprint with tooltip support.",
+    "whenToUse": "When screen real estate is at a premium and navigation items are few enough to be recognizable by icon alone. Good for focused tools and dashboards.",
+    "capabilities": [
+      "icon-only-default",
+      "hover-expand",
+      "tooltip-labels",
+      "active-state",
+      "sign-out",
+      "mobile-drawer"
+    ],
+    "complexity": "medium",
+    "dependencies": ["next-auth", "lucide-react", "framer-motion"],
+    "testIds": [
+      "sidebar-container",
+      "sidebar-nav",
+      "sidebar-signout"
+    ]
+  },
+  {
+    "id": "sidebar-top-nav",
+    "file": "sidebar-top-nav.tsx",
+    "description": "Horizontal top navigation bar with dropdown menus for grouped items. An alternative layout that replaces the sidebar entirely.",
+    "whenToUse": "When the app has few top-level navigation items and a horizontal layout is preferred. Good for content-heavy apps, marketing dashboards, or apps that need maximum horizontal content space.",
+    "capabilities": [
+      "horizontal-nav",
+      "dropdown-menus",
+      "mobile-drawer",
+      "user-menu-dropdown",
+      "active-state",
+      "sign-out"
+    ],
+    "complexity": "medium",
+    "dependencies": ["next-auth", "lucide-react", "framer-motion"],
+    "testIds": [
+      "topnav-container",
+      "topnav-nav",
+      "topnav-user-menu",
+      "topnav-signout"
+    ]
+  }
+]
