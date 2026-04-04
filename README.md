@@ -11,7 +11,7 @@ App Factory maintains a living library of functional components — authenticati
 3. Copies selected variant implementations to the right locations
 4. Merges Prisma schemas, middleware, and package dependencies
 5. Generates a themed color system from your hex values
-6. Outputs a complete Next.js 15 project that passes `next build`
+6. Outputs a complete Next.js 16 project that passes `next build`
 
 ## Quick Start
 
@@ -261,7 +261,7 @@ features/<feature-id>/
 
 - **Runtime:** TypeScript, Node.js (ES modules)
 - **Schema validation:** Zod 3
-- **Generated projects:** Next.js 15, React 19, Tailwind CSS 4, Prisma, NextAuth v5
+- **Generated projects:** Next.js 16, React 19, Tailwind CSS 4, Prisma, NextAuth v5
 - **Package manager:** pnpm (workspaces)
 - **Preview:** Vite (harness for component isolation)
 - **Testing:** Playwright MCP (visual verification)

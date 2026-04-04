@@ -168,7 +168,7 @@ export function buildGenerationPrompt(
 
   // --- System prompt ---
   const system = [
-    "You are a React component generator for a Next.js 15 application.",
+    "You are a React component generator for a Next.js 16 application.",
     "You combine functional variants with visual skins to produce production-ready components.",
     "",
     "Rules:",
