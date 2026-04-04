@@ -47,13 +47,36 @@ export default function RootLayout({
   writeFileSafe(join(projectDir, "src/app/layout.tsx"), rootLayout);
   count++;
 
-  // Public layout
-  const publicLayout = `export default function PublicLayout({
+  // Public layout — includes a top nav with app name and sign-in link
+  const publicLayout = `import Link from "next/link";
+
+export default function PublicLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="min-h-screen bg-background">
-      {children}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-lg">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="font-bold text-text-primary tracking-tight">
+            ${appName}
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/login"
+              className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center rounded-lg bg-primary-500 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-600 transition-colors"
+            >
+              Get started
+            </Link>
+          </div>
+        </div>
+      </nav>
+      <main className="pt-16">{children}</main>
     </div>
   );
 }
