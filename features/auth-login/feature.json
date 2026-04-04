@@ -30,7 +30,7 @@
       "prisma/seed.ts"
     ],
     "npmDependencies": {
-      "next-auth": "^5.0.0",
+      "next-auth": "5.0.0-beta.25",
       "bcryptjs": "^2.4.3"
     },
     "npmDevDependencies": {

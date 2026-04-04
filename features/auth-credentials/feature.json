@@ -1,0 +1,72 @@
+{
+  "id": "auth-credentials",
+  "name": "Credential Authentication",
+  "version": "1.0.0",
+  "description": "Email/password authentication with NextAuth v5, JWT sessions, bcrypt password hashing, and role-based access control (ADMIN, MEMBER, VIEWER). Includes login page, middleware protection, and admin guard helper.",
+  "useCases": [
+    "I need user login with email and password",
+    "I need authentication for my app",
+    "Users should be able to sign in and sign out",
+    "I need role-based access control",
+    "I want admin users and regular users",
+    "I need to protect pages so only logged-in users can access them",
+    "I need user accounts with passwords",
+    "I need a login page"
+  ],
+  "keywords": ["auth", "login", "password", "credentials", "JWT", "session", "RBAC", "roles", "NextAuth", "bcrypt"],
+  "category": "auth",
+  "requires": ["core-nextjs", "design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/lib/auth.ts",
+      "src/lib/auth.config.ts",
+      "src/lib/admin-auth.ts",
+      "src/app/api/auth/[...nextauth]/route.ts",
+      "src/types/next-auth.d.ts",
+      "middleware.ts",
+      "src/app/(public)/login/page.tsx",
+      "prisma/seed.ts"
+    ],
+    "npmDependencies": {
+      "next-auth": "5.0.0-beta.25",
+      "bcryptjs": "^2.4.3"
+    },
+    "npmDevDependencies": {
+      "@types/bcryptjs": "^2.4.0"
+    },
+    "prismaModels": ["User"],
+    "apiRoutes": ["/api/auth/[...nextauth]"],
+    "pages": ["/login"],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {
+    "appSlug": {
+      "type": "string",
+      "description": "Application slug for default admin email (admin@{slug}.com)",
+      "required": true
+    },
+    "loginHeading": {
+      "type": "string",
+      "description": "Heading text on the login page",
+      "required": false,
+      "default": "Welcome back"
+    },
+    "loginSubheading": {
+      "type": "string",
+      "description": "Subheading text on the login page",
+      "required": false,
+      "default": "Sign in to your account"
+    }
+  },
+  "slots": {
+    "prismaModels": "prisma/user.prisma",
+    "middleware": "middleware.fragment.ts",
+    "envVars": {
+      "NEXTAUTH_SECRET": "Random secret for JWT signing",
+      "NEXTAUTH_URL": "Application URL"
+    }
+  }
+}
