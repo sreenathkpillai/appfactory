@@ -54,7 +54,7 @@ const badgeVariants = cva(
 type BadgeVariantProps = VariantProps<typeof badgeVariants>;
 
 interface BadgePillProps
-  extends HTMLAttributes<HTMLSpanElement>,
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "color">,
     BadgeVariantProps {}
 
 /**
