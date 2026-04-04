@@ -61,9 +61,10 @@ export default function RootLayout({
   writeFileSafe(join(projectDir, "src/app/(public)/layout.tsx"), publicLayout);
   count++;
 
-  // Portal layout
+  // Portal layout — includes sidebar when the component exists
   const portalLayout = `import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { PortalSidebarWrapper } from "@/components/portal-sidebar-wrapper";
 
 export default async function PortalLayout({
   children,
@@ -71,10 +72,16 @@ export default async function PortalLayout({
   const session = await auth();
   if (!session?.user) redirect("/login");
 
+  const user = {
+    name: session.user.name,
+    email: session.user.email,
+  };
+  const role = (session.user as unknown as { role?: string }).role;
+
   return (
     <div className="flex min-h-screen bg-background">
-      {/* Sidebar is rendered by the sidebar-nav feature */}
-      <main className="flex-1 overflow-y-auto">
+      <PortalSidebarWrapper user={user} role={role} />
+      <main className="flex-1 overflow-y-auto p-6">
         {children}
       </main>
     </div>
