@@ -10,7 +10,7 @@ import {
   BookmarkSimple,
   CheckCircle,
   PencilSimple,
-  TextBolder,
+  TextB,
   TextItalic,
   Link,
   ListBullets,
@@ -324,7 +324,7 @@ export default function ForumThread() {
   };
 
   const toolbarItems: { icon: React.ElementType; label: string }[] = [
-    { icon: TextBolder, label: "Bold" },
+    { icon: TextB, label: "Bold" },
     { icon: TextItalic, label: "Italic" },
     { icon: Code, label: "Code" },
     { icon: Link, label: "Link" },

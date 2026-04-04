@@ -14,7 +14,7 @@ import {
   Minus,
   DotsSixVertical,
   Plus,
-  TextBolder,
+  TextB,
   TextItalic,
   TextUnderline,
   LinkSimple,
@@ -246,7 +246,7 @@ export default function EditorBlock() {
           style={{ animation: `slideMenu 0.2s ${SPRING} both` }}
         >
           {[
-            { icon: TextBolder, label: "Bold" },
+            { icon: TextB, label: "Bold" },
             { icon: TextItalic, label: "Italic" },
             { icon: TextUnderline, label: "Underline" },
             { icon: LinkSimple, label: "Link" },

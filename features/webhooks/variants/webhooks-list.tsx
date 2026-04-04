@@ -67,7 +67,7 @@ const DEMO_WEBHOOKS: WebhookEndpoint[] = [
   {
     id: "wh_1",
     url: "https://api.acme.com/webhooks/inbound",
-    secret: "whsec_a1b2c3d4e5f6g7h8i9j0klmnopqrstuv",
+    secret: "whs_a1b2c3d4e5f6g7h8i9j0klmnopqrstuv",
     events: ["user.created", "user.updated", "payment.completed"],
     status: "active",
     errorCount: 0,
@@ -78,7 +78,7 @@ const DEMO_WEBHOOKS: WebhookEndpoint[] = [
   {
     id: "wh_2",
     url: "https://hooks.slack.com/services/T00000/B00000/XXXX",
-    secret: "whsec_x9y8z7w6v5u4t3s2r1q0ponmlkjihgfe",
+    secret: "whs_x9y8z7w6v5u4t3s2r1q0ponmlkjihgfe",
     events: ["payment.completed", "payment.failed"],
     status: "failing",
     errorCount: 12,
@@ -93,7 +93,7 @@ const DEMO_WEBHOOKS: WebhookEndpoint[] = [
   {
     id: "wh_3",
     url: "https://example.org/api/v2/webhook-receiver",
-    secret: "whsec_d3e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8",
+    secret: "whs_d3e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8",
     events: ["system.maintenance"],
     status: "disabled",
     errorCount: 0,
@@ -198,7 +198,7 @@ function WebhooksList() {
     const wh: WebhookEndpoint = {
       id: `wh_${Date.now()}`,
       url: newUrl.trim(),
-      secret: `whsec_${Math.random().toString(36).slice(2, 34)}`,
+      secret: `whs_${Math.random().toString(36).slice(2, 34)}`,
       events: newEvents,
       status: "active",
       errorCount: 0,

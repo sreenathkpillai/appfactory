@@ -5,7 +5,7 @@ import {
   TextHOne,
   TextHTwo,
   TextHThree,
-  TextBolder,
+  TextB,
   TextItalic,
   TextUnderline,
   TextStrikethrough,
@@ -168,7 +168,7 @@ export default function EditorWysiwyg() {
           }}
         >
           {[
-            { icon: TextBolder, label: "Bold" },
+            { icon: TextB, label: "Bold" },
             { icon: TextItalic, label: "Italic" },
             { icon: TextUnderline, label: "Underline" },
             { icon: TextStrikethrough, label: "Strikethrough" },
@@ -284,7 +284,7 @@ export default function EditorWysiwyg() {
             <div className="w-px h-5 bg-secondary-200 dark:bg-secondary-700 mx-1" />
 
             {/* Formatting */}
-            <ToolBtn icon={TextBolder} label="Bold" onClick={() => { /* demo */ }} />
+            <ToolBtn icon={TextB} label="Bold" onClick={() => { /* demo */ }} />
             <ToolBtn icon={TextItalic} label="Italic" onClick={() => { /* demo */ }} />
             <ToolBtn icon={TextUnderline} label="Underline" onClick={() => { /* demo */ }} />
             <ToolBtn icon={TextStrikethrough} label="Strikethrough" onClick={() => { /* demo */ }} />

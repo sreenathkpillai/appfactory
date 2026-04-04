@@ -5,7 +5,7 @@ import {
   TextHOne,
   TextHTwo,
   TextHThree,
-  TextBolder,
+  TextB,
   TextItalic,
   LinkSimple,
   Image,
@@ -317,7 +317,7 @@ export default function EditorMarkdown() {
             <ToolBtn icon={TextHTwo} label="Heading 2" onClick={() => insertSyntax("## ", "")} />
             <ToolBtn icon={TextHThree} label="Heading 3" onClick={() => insertSyntax("### ", "")} />
             <div className="w-px h-5 bg-secondary-200 dark:bg-secondary-700 mx-1" />
-            <ToolBtn icon={TextBolder} label="Bold" onClick={() => insertSyntax("**", "**")} />
+            <ToolBtn icon={TextB} label="Bold" onClick={() => insertSyntax("**", "**")} />
             <ToolBtn icon={TextItalic} label="Italic" onClick={() => insertSyntax("*", "*")} />
             <ToolBtn icon={LinkSimple} label="Link" onClick={() => insertSyntax("[", "](url)")} />
             <ToolBtn icon={Image} label="Image" onClick={() => insertSyntax("![alt](", ")")} />

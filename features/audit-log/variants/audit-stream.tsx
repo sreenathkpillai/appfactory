@@ -99,7 +99,7 @@ const ALL_SEVERITIES: Severity[] = ["info", "warning", "error", "critical"];
 /* ------------------------------------------------------------------ */
 
 const DEMO_EVENTS: AuditEvent[] = [
-  { id: "e1", timestamp: "2026-04-04 14:32:08.412", actor: "Amara Chen", actorInitials: "AC", action: "deleted", resource: "api-key/prod-west-2", ip: "203.0.113.42", severity: "critical", payload: { reason: "Compromised credential rotation", keyPrefix: "sk_live_9x..." } },
+  { id: "e1", timestamp: "2026-04-04 14:32:08.412", actor: "Amara Chen", actorInitials: "AC", action: "deleted", resource: "api-key/prod-west-2", ip: "203.0.113.42", severity: "critical", payload: { reason: "Compromised credential rotation", keyPrefix: "key_live_9x..." } },
   { id: "e2", timestamp: "2026-04-04 14:31:55.201", actor: "CI Pipeline", actorInitials: "CI", action: "deployed", resource: "service/auth-gateway v3.2.1", ip: "10.0.4.18", severity: "info", payload: { commit: "a4f8c21", environment: "production" } },
   { id: "e3", timestamp: "2026-04-04 14:31:22.887", actor: "David Okafor", actorInitials: "DO", action: "updated", resource: "role/billing-admin", ip: "198.51.100.7", severity: "warning", payload: { addedPermissions: "invoices.write", approvedBy: "amara.chen@acme.io" } },
   { id: "e4", timestamp: "2026-04-04 14:30:48.105", actor: "System Monitor", actorInitials: "SM", action: "detected", resource: "rate-limit/api-v2", ip: "10.0.0.1", severity: "error", payload: { threshold: "1000 req/min", actual: "2847 req/min", blocked: true } },

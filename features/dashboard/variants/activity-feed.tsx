@@ -10,7 +10,7 @@ import {
   MagnifyingGlass,
   ArrowUp,
   ArrowDown,
-  Activity,
+  Pulse,
   CheckCircle,
 } from "@phosphor-icons/react";
 
@@ -159,7 +159,7 @@ export default function DashboardActivityFeed({ appName = "Activity" }: Dashboar
           <div className="rounded-xl bg-white/70 dark:bg-primary-900/50 backdrop-blur-sm border border-primary-200/60 dark:border-primary-800/60 p-6">
             {/* Feed Header */}
             <div className="flex items-center gap-2 mb-5">
-              <Activity weight="duotone" className="w-4.5 h-4.5 text-accent-500 dark:text-accent-400" />
+              <Pulse weight="duotone" className="w-4.5 h-4.5 text-accent-500 dark:text-accent-400" />
               <h2 className="text-sm font-semibold text-primary-800 dark:text-primary-100">Live Feed</h2>
               <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-100 dark:bg-accent-900/40 text-[10px] font-medium text-accent-600 dark:text-accent-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-500 dark:bg-accent-400" style={{ animation: "pulse 2s ease infinite" }} />

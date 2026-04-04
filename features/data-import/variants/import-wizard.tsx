@@ -11,7 +11,7 @@ import {
   CheckCircle,
   WarningCircle,
   Table,
-  MappinSimple,
+  MapPin,
   Eye,
   Spinner,
   DownloadSimple,
@@ -70,7 +70,7 @@ const FORMATS = [
 
 const STEPS = [
   { label: "Upload", icon: CloudArrowUp },
-  { label: "Map Fields", icon: MappinSimple },
+  { label: "Map Fields", icon: MapPin },
   { label: "Preview", icon: Eye },
   { label: "Import", icon: Table },
 ] as const;

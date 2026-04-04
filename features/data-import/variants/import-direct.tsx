@@ -15,7 +15,7 @@ import {
   Trash,
   Eye,
   FileCsv,
-  Brackets,
+  BracketsCurly,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
@@ -187,7 +187,7 @@ export default function ImportDirect() {
                 )}
                 style={{ animation: `scaleIn 0.3s ${SPRING} both` }}
               >
-                {format === "CSV" ? <FileCsv weight="duotone" className="w-3.5 h-3.5" /> : <Brackets weight="duotone" className="w-3.5 h-3.5" />}
+                {format === "CSV" ? <FileCsv weight="duotone" className="w-3.5 h-3.5" /> : <BracketsCurly weight="duotone" className="w-3.5 h-3.5" />}
                 {format} detected
               </span>
             )}
@@ -341,7 +341,7 @@ export default function ImportDirect() {
                   {ri.format === "CSV" ? (
                     <FileCsv weight="duotone" className="w-4 h-4 text-tertiary-600 dark:text-tertiary-400" />
                   ) : (
-                    <Brackets weight="duotone" className="w-4 h-4 text-accent-600 dark:text-accent-400" />
+                    <BracketsCurly weight="duotone" className="w-4 h-4 text-accent-600 dark:text-accent-400" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">

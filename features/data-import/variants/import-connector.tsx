@@ -76,7 +76,7 @@ const SOURCES: Source[] = [
     description: "REST or GraphQL API",
     fields: [
       { label: "Endpoint URL", placeholder: "https://api.example.com/v1/records", type: "text" },
-      { label: "API Key", placeholder: "sk_live_...", type: "password" },
+      { label: "API Key", placeholder: "key_live_...", type: "password" },
       { label: "Auth Header", placeholder: "Authorization", type: "text" },
     ],
   },
@@ -121,7 +121,7 @@ const SOURCES: Source[] = [
     color: "tertiary",
     description: "Push data via webhook URL",
     fields: [
-      { label: "Webhook Secret", placeholder: "whsec_...", type: "password" },
+      { label: "Webhook Secret", placeholder: "whs_...", type: "password" },
     ],
   },
 ];

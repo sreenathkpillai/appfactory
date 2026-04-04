@@ -7,6 +7,7 @@
     "appfactory": "./bin/appfactory.ts"
   },
   "scripts": {
+    "dev": "pnpm --filter appfactory-harness dev",
     "generate": "tsx bin/appfactory.ts generate",
     "typecheck": "tsc --noEmit"
   },

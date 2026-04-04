@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Gear, User, Bell, Shield, Palette, Globe, Key, X, MagnifyingGlass, CaretDown, CaretRight, Sun, Moon, Desktop, Check, Floppy } from "@phosphor-icons/react";
+import { Gear, User, Bell, Shield, Palette, Globe, Key, X, MagnifyingGlass, CaretDown, CaretRight, Sun, Moon, Desktop, Check, FloppyDisk } from "@phosphor-icons/react";
 
 /* ------------------------------------------------------------------ */
 /*  Types & constants                                                  */
@@ -224,7 +224,7 @@ export default function SettingsModal({ appName = "Settings" }: SettingsPageProp
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-primary-200/60 dark:border-primary-700/60 bg-primary-50/50 dark:bg-primary-800/30">
           <button type="button" className="rounded-lg border border-primary-200 dark:border-primary-700 bg-white/50 dark:bg-primary-800/50 text-primary-700 dark:text-primary-300 px-5 py-2 text-sm font-medium hover:bg-primary-50 dark:hover:bg-primary-700/50 transition-colors">Cancel</button>
           <button type="button" className="flex items-center gap-2 rounded-lg bg-accent-500 hover:bg-accent-600 dark:bg-accent-600 dark:hover:bg-accent-500 text-white px-5 py-2 text-sm font-medium transition-colors">
-            <Floppy weight="bold" className="w-4 h-4" />Save Changes
+            <FloppyDisk weight="bold" className="w-4 h-4" />Save Changes
           </button>
         </div>
       </div>

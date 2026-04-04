@@ -25,7 +25,7 @@ import {
   Eye,
   Sparkle,
   FunnelSimple,
-  Activity,
+  Pulse,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
@@ -74,7 +74,7 @@ const WIDGETS: LibraryWidget[] = [
   // Charts
   { id: "line-chart", name: "Line Chart", description: "Trend visualization over time with multiple series support", category: "charts", icon: ChartLine, sizes: ["2x1", "2x2"], popular: true },
   { id: "bar-chart", name: "Bar Chart", description: "Comparative data with vertical or horizontal bars", category: "charts", icon: ChartBar, sizes: ["2x1", "2x2"], popular: true },
-  { id: "area-chart", name: "Area Chart", description: "Filled line chart showing volume and trends", category: "charts", icon: Activity, sizes: ["2x1", "2x2"], popular: false },
+  { id: "area-chart", name: "Area Chart", description: "Filled line chart showing volume and trends", category: "charts", icon: Pulse, sizes: ["2x1", "2x2"], popular: false },
   { id: "pie-chart", name: "Pie Chart", description: "Proportional breakdown of categorical data", category: "charts", icon: ChartPieSlice, sizes: ["1x1", "2x1"], popular: false },
   { id: "donut-chart", name: "Donut Chart", description: "Ring chart with center label for key metric", category: "charts", icon: ChartDonut, sizes: ["1x1", "2x1"], popular: true },
   // Data

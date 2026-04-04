@@ -10,7 +10,7 @@ import {
   Fire,
   ArrowsOutCardinal,
   PencilSimple,
-  ArchiveBox,
+  Archive,
   UserCircle,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
@@ -157,7 +157,7 @@ function KanbanCard({ card, delay }: { card: Card; delay: number }) {
             aria-label="Archive task"
             className="p-1 rounded-md hover:bg-primary-100 dark:hover:bg-primary-800/60 text-primary-400 dark:text-primary-500 transition-colors"
           >
-            <ArchiveBox weight="bold" className="w-3.5 h-3.5" />
+            <Archive weight="bold" className="w-3.5 h-3.5" />
           </button>
         </div>
         <ArrowsOutCardinal
