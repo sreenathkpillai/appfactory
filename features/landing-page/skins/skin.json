@@ -1,0 +1,59 @@
+[
+  {
+    "id": "glassmorphism",
+    "file": "glassmorphism.tsx",
+    "description": "Glass cards with gradient mesh background, frosted blur effects, and translucent surfaces for a modern premium feel.",
+    "mood": "modern",
+    "style": "glassmorphism",
+    "bestFor": [
+      "SaaS products",
+      "creative tools",
+      "modern consumer apps",
+      "apps with strong brand colors"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-secondary-500",
+      "--color-accent-500"
+    ],
+    "compatibleWith": ["hero-centered", "hero-split", "hero-video"]
+  },
+  {
+    "id": "minimal-light",
+    "file": "minimal-light.tsx",
+    "description": "Clean white background with subtle shadows, crisp borders, and generous whitespace. No visual effects — relies on typography and spacing.",
+    "mood": "minimal",
+    "style": "minimal",
+    "bestFor": [
+      "enterprise apps",
+      "developer tools",
+      "documentation sites",
+      "apps prioritizing readability and accessibility"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-surface"
+    ],
+    "compatibleWith": ["hero-centered", "hero-split", "hero-video"]
+  },
+  {
+    "id": "bold-gradient",
+    "file": "bold-gradient.tsx",
+    "description": "Vibrant gradient backgrounds, bold color blocks, oversized typography, and high-contrast sections for a striking visual impact.",
+    "mood": "bold",
+    "style": "full-bleed",
+    "bestFor": [
+      "consumer apps",
+      "creative platforms",
+      "startups",
+      "apps that want to stand out with strong visual identity"
+    ],
+    "colorTokensUsed": [
+      "--color-primary-500",
+      "--color-primary-600",
+      "--color-secondary-500",
+      "--color-accent-500"
+    ],
+    "compatibleWith": ["hero-centered", "hero-split", "hero-video"]
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "hero-centered",
+    "file": "hero-centered.tsx",
+    "description": "Classic centered hero with gradient heading, dual CTA buttons, feature highlight cards, and animated stats counter section.",
+    "whenToUse": "When you want a straightforward, conversion-focused landing page. Best for SaaS products, developer tools, or any app that needs a clean hero with feature highlights.",
+    "capabilities": [
+      "hero-section",
+      "gradient-heading",
+      "dual-cta",
+      "feature-cards",
+      "stats-counter",
+      "loading-state"
+    ],
+    "complexity": "low",
+    "dependencies": ["framer-motion"],
+    "testIds": ["landing-hero", "landing-heading", "landing-cta-primary", "landing-features", "landing-stats"]
+  },
+  {
+    "id": "hero-split",
+    "file": "hero-split.tsx",
+    "description": "Split layout with text and CTAs on the left, abstract visual area on the right. Includes testimonial section and logo cloud for social proof.",
+    "whenToUse": "When the app has a corporate or B2B audience. Best for enterprise SaaS, agencies, or products that benefit from a professional, trust-building layout with social proof.",
+    "capabilities": [
+      "hero-section",
+      "split-layout",
+      "dual-cta",
+      "testimonials",
+      "logo-cloud",
+      "loading-state"
+    ],
+    "complexity": "medium",
+    "dependencies": ["framer-motion"],
+    "testIds": ["landing-hero", "landing-heading", "landing-cta-primary", "landing-visual", "landing-testimonials"]
+  },
+  {
+    "id": "hero-video",
+    "file": "hero-video.tsx",
+    "description": "Full-width video background hero with gradient overlay, large heading, video placeholder area, and floating feature cards for an immersive experience.",
+    "whenToUse": "When you want a bold, immersive first impression. Best for creative tools, media apps, or products with strong visual identity that benefit from a dramatic above-the-fold experience.",
+    "capabilities": [
+      "hero-section",
+      "video-background",
+      "gradient-overlay",
+      "floating-cards",
+      "dual-cta",
+      "loading-state"
+    ],
+    "complexity": "medium",
+    "dependencies": ["framer-motion"],
+    "testIds": ["landing-hero", "landing-heading", "landing-cta-primary", "landing-video-area", "landing-features"]
+  }
+]

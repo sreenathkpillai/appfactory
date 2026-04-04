@@ -1,0 +1,54 @@
+{
+  "id": "dashboard",
+  "name": "Dashboard",
+  "version": "1.0.0",
+  "description": "Authenticated dashboard page with stat cards, animated counters, activity feeds, and optional charts. Serves as the landing page for logged-in users at /dashboard.",
+  "useCases": [
+    "I need a dashboard for logged-in users",
+    "I need a home page after login",
+    "I need stat cards showing key metrics",
+    "I need an overview page with counts",
+    "I need a main page for the portal",
+    "I need an activity feed showing recent actions",
+    "I need a dashboard with charts"
+  ],
+  "keywords": ["dashboard", "stats", "overview", "home", "portal", "metrics", "counters", "activity", "feed", "charts"],
+  "category": "page",
+  "requires": ["core-nextjs", "auth-credentials", "design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/app/(portal)/dashboard/page.tsx",
+      "src/app/(portal)/dashboard/dashboard-client.tsx",
+      "src/lib/dashboard-data.ts"
+    ],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/dashboard"],
+    "components": [],
+    "navItems": [
+      {
+        "href": "/dashboard",
+        "label": "Dashboard",
+        "icon": "LayoutDashboard",
+        "group": "Main"
+      }
+    ]
+  },
+  "parameters": {
+    "appName": {
+      "type": "string",
+      "description": "Application name displayed in the dashboard greeting",
+      "required": true
+    }
+  },
+  "slots": {
+    "middleware": "middleware.fragment.ts"
+  },
+  "hasVariants": true,
+  "hasSkins": true,
+  "serverDir": "server"
+}

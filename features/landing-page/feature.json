@@ -1,0 +1,47 @@
+{
+  "id": "landing-page",
+  "name": "Landing Page",
+  "version": "1.0.0",
+  "description": "Public-facing landing page with hero section, feature highlights, stat counters, and call-to-action. No authentication required. Includes the public layout wrapper with navigation.",
+  "useCases": [
+    "I need a marketing landing page",
+    "I need a public home page",
+    "I need a page visitors see before logging in",
+    "I need a hero section with a call to action",
+    "I need a public-facing website for the app"
+  ],
+  "keywords": ["landing", "hero", "marketing", "public", "homepage", "CTA"],
+  "category": "page",
+  "requires": ["core-nextjs", "design-system"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/app/(public)/page.tsx",
+      "src/app/(public)/layout.tsx"
+    ],
+    "npmDependencies": {},
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": ["/"],
+    "components": [],
+    "navItems": []
+  },
+  "parameters": {
+    "appName": {
+      "type": "string",
+      "description": "Application name for the hero section",
+      "required": true
+    },
+    "appDescription": {
+      "type": "string",
+      "description": "Tagline or description for the hero section",
+      "required": false,
+      "default": ""
+    }
+  },
+  "slots": {},
+  "hasVariants": true,
+  "hasSkins": true
+}
