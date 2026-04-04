@@ -1,0 +1,97 @@
+{
+  "id": "design-system",
+  "name": "Design System",
+  "version": "1.0.0",
+  "description": "Complete design system with CSS custom property color scales (50-950), dark mode, glassmorphism utilities, CVA-based UI components (Button, Card, Input, Badge), theme toggle, and responsive typography.",
+  "useCases": [
+    "I need a design system with consistent colors",
+    "I need UI components like buttons, cards, and inputs",
+    "I need dark mode support",
+    "I need a theme toggle",
+    "I want a polished, modern visual style",
+    "I need glassmorphism effects",
+    "I need branded colors throughout the app",
+    "I need a component library"
+  ],
+  "keywords": ["design", "components", "UI", "colors", "dark-mode", "glassmorphism", "tailwind", "CVA", "theme", "button", "card", "input", "badge"],
+  "category": "ui",
+  "requires": ["core-nextjs"],
+  "enhances": [],
+  "conflicts": [],
+  "provides": {
+    "files": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/theme-toggle.tsx",
+      "src/components/animated-counter.tsx"
+    ],
+    "npmDependencies": {
+      "class-variance-authority": "^0.7.0",
+      "next-themes": "^0.4.0",
+      "lucide-react": "^0.400.0"
+    },
+    "npmDevDependencies": {},
+    "prismaModels": [],
+    "apiRoutes": [],
+    "pages": [],
+    "components": ["Button", "Card", "CardHeader", "CardTitle", "CardDescription", "CardContent", "CardFooter", "Input", "Badge", "ThemeToggle", "AnimatedCounter"],
+    "navItems": []
+  },
+  "parameters": {
+    "primaryColor": {
+      "type": "color",
+      "description": "Primary brand color (hex)",
+      "required": true
+    },
+    "secondaryColor": {
+      "type": "color",
+      "description": "Secondary brand color (hex)",
+      "required": true
+    },
+    "accentColor": {
+      "type": "color",
+      "description": "Accent color for highlights (hex)",
+      "required": true
+    },
+    "successColor": {
+      "type": "color",
+      "description": "Success state color (hex)",
+      "required": false,
+      "default": "#10b981"
+    },
+    "warningColor": {
+      "type": "color",
+      "description": "Warning state color (hex)",
+      "required": false,
+      "default": "#f59e0b"
+    },
+    "errorColor": {
+      "type": "color",
+      "description": "Error state color (hex)",
+      "required": false,
+      "default": "#ef4444"
+    },
+    "infoColor": {
+      "type": "color",
+      "description": "Info state color (hex)",
+      "required": false,
+      "default": "#3b82f6"
+    },
+    "bodyFont": {
+      "type": "string",
+      "description": "Google Font name for body text",
+      "required": false,
+      "default": "Plus_Jakarta_Sans"
+    },
+    "serifFont": {
+      "type": "string",
+      "description": "Google Font name for serif accent text",
+      "required": false,
+      "default": "Lora"
+    }
+  },
+  "slots": {},
+  "hasVariants": true
+}

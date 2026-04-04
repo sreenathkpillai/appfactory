@@ -1,0 +1,92 @@
+[
+  {
+    "id": "button-gradient",
+    "file": "button-gradient.tsx",
+    "description": "Gradient-filled button with shadows and shimmer effect on hover",
+    "whenToUse": "Primary call-to-action buttons in modern, visually rich interfaces that need to draw attention",
+    "capabilities": ["gradient-fill", "hover-shimmer", "multiple-sizes", "icon-only", "forward-ref"],
+    "complexity": "medium",
+    "dependencies": ["class-variance-authority"],
+    "testIds": ["button"]
+  },
+  {
+    "id": "button-outline",
+    "file": "button-outline.tsx",
+    "description": "Bordered button with transparent background and subtle hover fill",
+    "whenToUse": "Secondary actions, toolbar buttons, or any context where a lighter visual weight is appropriate",
+    "capabilities": ["border-styles", "hover-fill", "multiple-sizes", "ghost-variant", "forward-ref"],
+    "complexity": "low",
+    "dependencies": ["class-variance-authority"],
+    "testIds": ["button"]
+  },
+  {
+    "id": "button-minimal",
+    "file": "button-minimal.tsx",
+    "description": "Text-only button with no border or background, underline on hover",
+    "whenToUse": "Inline actions, breadcrumbs, tertiary actions, or when buttons should blend with surrounding text",
+    "capabilities": ["text-only", "underline-hover", "multiple-sizes", "forward-ref"],
+    "complexity": "low",
+    "dependencies": ["class-variance-authority"],
+    "testIds": ["button"]
+  },
+  {
+    "id": "card-glass",
+    "file": "card-glass.tsx",
+    "description": "Glassmorphism card with backdrop blur, hover glow, and translucent surface",
+    "whenToUse": "Modern dashboards, hero sections, or any layout needing depth and visual richness with glassmorphism",
+    "capabilities": ["glassmorphism", "backdrop-blur", "hover-glow", "compound-components"],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": ["card"]
+  },
+  {
+    "id": "card-solid",
+    "file": "card-solid.tsx",
+    "description": "Traditional solid surface card with subtle borders and shadow on hover",
+    "whenToUse": "Standard content containers, form wrappers, or data-dense layouts where clarity is more important than visual flair",
+    "capabilities": ["solid-surface", "hover-shadow", "compound-components"],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": ["card"]
+  },
+  {
+    "id": "input-standard",
+    "file": "input-standard.tsx",
+    "description": "Standard input with label above and error message below",
+    "whenToUse": "Most form contexts — simple, accessible, and predictable input layout",
+    "capabilities": ["label", "error-message", "forward-ref", "accessible"],
+    "complexity": "low",
+    "dependencies": [],
+    "testIds": ["input"]
+  },
+  {
+    "id": "input-floating",
+    "file": "input-floating.tsx",
+    "description": "Input with floating label that animates up on focus or when filled",
+    "whenToUse": "Compact forms, login screens, or Material Design-inspired interfaces where space is at a premium",
+    "capabilities": ["floating-label", "animated-transition", "error-message", "forward-ref", "accessible"],
+    "complexity": "medium",
+    "dependencies": [],
+    "testIds": ["input"]
+  },
+  {
+    "id": "badge-pill",
+    "file": "badge-pill.tsx",
+    "description": "Rounded pill badge with solid, subtle, and outline visual treatments and color options",
+    "whenToUse": "Tags, categories, status labels, or any context where small colored labels communicate state or type",
+    "capabilities": ["pill-shape", "solid-variant", "subtle-variant", "outline-variant", "color-options"],
+    "complexity": "low",
+    "dependencies": ["class-variance-authority"],
+    "testIds": ["badge"]
+  },
+  {
+    "id": "badge-dot",
+    "file": "badge-dot.tsx",
+    "description": "Compact badge with colored status dot indicator for status displays",
+    "whenToUse": "Status indicators, connection states, activity presence, or anywhere a small dot conveys live state",
+    "capabilities": ["status-dot", "compact-size", "color-variants", "dot-animation"],
+    "complexity": "low",
+    "dependencies": ["class-variance-authority"],
+    "testIds": ["badge"]
+  }
+]
