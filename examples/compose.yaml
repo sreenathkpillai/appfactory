@@ -1,0 +1,17 @@
+app:
+  name: "My SaaS App"
+  slug: "my-saas-app"
+  description: "A modern SaaS application"
+
+colors:
+  primary: "#6d28d9"
+  secondary: "#0ea5e9"
+  accent: "#f59e0b"
+
+features:
+  - feature: auth-login
+    variant: email-password-basic
+    skin: glassmorphism
+  - feature: dashboard
+  - feature: sidebar-nav
+  - feature: landing-page
