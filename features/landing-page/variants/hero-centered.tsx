@@ -517,7 +517,7 @@ function StatsSection() {
               )}
             >
               <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gradient leading-none tabular-nums">
-                {stat.isDecimal ? (
+                {"isDecimal" in stat && stat.isDecimal ? (
                   // Decimal stats show final value directly once in view — no rAF flicker
                   <DecimalStat target={stat.target} suffix={stat.suffix} />
                 ) : (
