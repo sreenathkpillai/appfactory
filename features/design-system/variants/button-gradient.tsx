@@ -27,10 +27,10 @@ const buttonVariants = cva(
           "active:from-secondary-700 active:to-secondary-800",
         ],
         danger: [
-          "bg-gradient-to-r from-error to-red-600",
+          "bg-gradient-to-r from-error to-error",
           "text-white shadow-md shadow-error/25",
-          "hover:from-red-600 hover:to-red-700 hover:shadow-lg hover:shadow-error/30",
-          "active:from-red-700 active:to-red-800",
+          "hover:shadow-lg hover:shadow-error/30",
+          "active:brightness-90",
         ],
       },
       size: {
